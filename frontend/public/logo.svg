@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#2563EB"/>
+  <path d="M22 12C16.5 12 12 16.5 12 22c0 6.8 8.3 14.3 9.4 15.2.4.3.9.3 1.2 0C23.7 36.3 32 28.8 32 22c0-5.5-4.5-10-10-10z" fill="#FFFFFF"/>
+  <circle cx="22" cy="22" r="4.5" fill="#16A34A"/>
+  <text x="52" y="33" font-family="'Plus Jakarta Sans', 'Bricolage Grotesque', system-ui, sans-serif" font-weight="500" font-size="26" fill="#0F172A" letter-spacing="-0.5">Ride<tspan font-weight="800" fill="#2563EB">Hub</tspan></text>
+</svg>
