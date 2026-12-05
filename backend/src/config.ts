@@ -27,6 +27,10 @@ function parseAllowedOrigins(): string[] {
     process.env.ALLOWED_ORIGIN || "",
     process.env.FRONTEND_URL || "",
     process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "",
+    "https://ridehub-five.vercel.app",
     "https://ridehub-teal.vercel.app",
   ]
     .join(",")
