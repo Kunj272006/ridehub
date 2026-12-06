@@ -54,8 +54,8 @@ describe("Frontend RBAC Routing & Pre-OTP Auth Validation", () => {
 
     await waitFor(() => {
       expect(window.location.pathname).toBe("/auth");
+      expect(screen.getByText(/Sign In to RideHub/i)).toBeInTheDocument();
     });
-    expect(screen.getByText(/Sign In to RideHub/i)).toBeInTheDocument();
   });
 
   it("blocks authenticated customer from accessing /dashboard with explicit 403 Unauthorized screen", async () => {

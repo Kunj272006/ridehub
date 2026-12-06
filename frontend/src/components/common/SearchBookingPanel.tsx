@@ -171,10 +171,10 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
 
   return (
     <div
-      className={`animate-hero-fade animate-hero-delay-2 bg-[#0F172A]/82 backdrop-blur-md text-white rounded-2xl border border-white/15 shadow-2xl max-w-[780px] relative z-20 ${className}`}
+      className={`animate-hero-fade animate-hero-delay-2 bg-[#F8FBFF] text-[#172B45] rounded-2xl border border-[#D4E1F0] shadow-2xl max-w-[780px] relative z-20 ${className}`}
     >
       {/* Two Primary Tabs */}
-      <div role="tablist" aria-label="Booking mode" className="flex border-b border-white/10 px-3 pt-2.5 gap-1.5">
+      <div role="tablist" aria-label="Booking mode" className="flex border-b border-[#D4E1F0] px-3 pt-2.5 gap-1.5">
         <button
           id="tab-book-ride"
           type="button"
@@ -187,11 +187,11 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
           }}
           className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 cursor-pointer ${
             modeTab === "ride"
-              ? "border-[#2563EB] bg-white/10 text-white"
-              : "border-transparent text-slate-300 hover:text-white hover:bg-white/5"
+              ? "border-[#2563EB] bg-[#DBEAFE] text-[#172B45]"
+              : "border-transparent text-[#52677F] hover:text-[#172B45] hover:bg-[#EAF2FC]"
           }`}
         >
-          <Car size={16} className={modeTab === "ride" ? "text-[#60A5FA]" : "text-slate-400"} />
+          <Car size={16} className={modeTab === "ride" ? "text-[#2563EB]" : "text-[#52677F]"} />
           <span>Book a Ride</span>
         </button>
 
@@ -207,11 +207,11 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
           }}
           className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 cursor-pointer ${
             modeTab === "rental"
-              ? "border-[#2563EB] bg-white/10 text-white"
-              : "border-transparent text-slate-300 hover:text-white hover:bg-white/5"
+              ? "border-[#2563EB] bg-[#DBEAFE] text-[#172B45]"
+              : "border-transparent text-[#52677F] hover:text-[#172B45] hover:bg-[#EAF2FC]"
           }`}
         >
-          <KeyRound size={15} className={modeTab === "rental" ? "text-[#60A5FA]" : "text-slate-400"} />
+          <KeyRound size={15} className={modeTab === "rental" ? "text-[#2563EB]" : "text-[#52677F]"} />
           <span>Rent a Vehicle</span>
         </button>
       </div>
@@ -237,12 +237,12 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
             ref={locationRef}
             className={`${modeTab === "ride" ? "lg:flex-1 lg:min-w-0" : "lg:col-span-3"} relative`}
           >
-            <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2.5 transition-colors">
-              <MapPin size={16} className="text-[#60A5FA] shrink-0" />
+            <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2.5 transition-colors">
+              <MapPin size={16} className="text-[#2563EB] shrink-0" />
               <div className="min-w-0 flex-1">
                 <label
                   htmlFor="hero-pickup-location"
-                  className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
                 >
                   Pickup Location
                 </label>
@@ -257,26 +257,26 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                     setFormError(null);
                   }}
                   placeholder="Enter city or hub"
-                  className="w-full bg-transparent text-xs sm:text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none"
+                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#172B45] placeholder:text-[#52677F] focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setIsLocationOpen((o) => !o)}
                 aria-label="Choose pickup hub"
-                className="text-slate-300 hover:text-white cursor-pointer p-1"
+                className="text-[#52677F] hover:text-[#2563EB] cursor-pointer p-1"
               >
                 <ChevronDown size={15} />
               </button>
             </div>
 
             {isLocationOpen && (
-              <div className="absolute left-0 right-0 top-15 bg-[#0F172A] border border-white/20 rounded-xl shadow-2xl p-2 z-50 space-y-1 text-white">
-                <div className="flex items-center gap-1.5 px-1.5 py-1 border-b border-white/10">
+              <div className="absolute left-0 right-0 top-15 bg-[#FFFFFF] border border-[#D4E1F0] rounded-xl shadow-2xl p-2 z-50 space-y-1 text-[#172B45]">
+                <div className="flex items-center gap-1.5 px-1.5 py-1 border-b border-[#D4E1F0]">
                   <button
                     type="button"
                     onClick={handleGpsDetect}
-                    className="flex-1 text-left text-[11px] font-semibold text-[#60A5FA] hover:bg-white/10 px-2 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer"
+                    className="flex-1 text-left text-[11px] font-semibold text-[#2563EB] hover:bg-[#EAF2FC] px-2 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer"
                   >
                     <Crosshair size={13} className={isDetectingGps ? "animate-spin" : ""} />
                     <span>{isDetectingGps ? "Detecting GPS..." : "Use current GPS"}</span>
@@ -287,7 +287,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                       setIsLocationOpen(false);
                       setIsMapModalOpen(true);
                     }}
-                    className="text-[11px] font-semibold text-slate-200 hover:bg-white/10 px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] font-semibold text-[#172B45] hover:bg-[#EAF2FC] px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer"
                   >
                     <Map size={13} /> Map
                   </button>
@@ -302,13 +302,13 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                       setIsLocationOpen(false);
                       setFormError(null);
                     }}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white/10 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#EAF2FC] flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-white truncate">{spot.name}</p>
-                      <p className="text-[11px] text-slate-300 truncate">{spot.address}</p>
+                      <p className="text-xs font-bold text-[#172B45] truncate">{spot.name}</p>
+                      <p className="text-[11px] text-[#52677F] truncate">{spot.address}</p>
                     </div>
-                    <span className="text-[10px] font-semibold text-[#60A5FA] bg-white/10 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="text-[10px] font-semibold text-[#2563EB] bg-[#DBEAFE] px-2 py-0.5 rounded-full shrink-0">
                       {spot.tag}
                     </span>
                   </button>
@@ -321,12 +321,12 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
             <>
               {/* Ride Tab: Drop Location */}
               <div className="lg:flex-1 lg:min-w-0">
-                <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2.5 transition-colors">
-                  <MapPin size={16} className="text-slate-300 shrink-0" />
+                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2.5 transition-colors">
+                  <MapPin size={16} className="text-[#52677F] shrink-0" />
                   <div className="min-w-0 flex-1">
                     <label
                       htmlFor="hero-drop-location"
-                      className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300"
+                      className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
                     >
                       Drop Location
                     </label>
@@ -339,18 +339,18 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                         setFormError(null);
                       }}
                       placeholder="Where to?"
-                      className="w-full bg-transparent text-xs sm:text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none"
+                      className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#172B45] placeholder:text-[#52677F] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Ride Tab: Date & Time */}
-              <div className="lg:w-[225px] lg:shrink-0">
-                <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2 transition-colors">
-                  <Calendar size={15} className="text-slate-300 shrink-0" />
+              <div className="lg:w-[228px] lg:shrink-0">
+                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
+                  <Calendar size={15} className="text-[#52677F] shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
                       Date &amp; Time
                     </span>
                     <div className="flex items-center gap-1 mt-0.5">
@@ -361,14 +361,14 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                         value={pickupDate}
                         min={todayIst}
                         onChange={(e) => handlePickupChange(e.target.value, pickupTime)}
-                        className="w-[108px] bg-transparent text-[11px] font-semibold text-white focus:outline-none tabular-nums [color-scheme:dark] shrink-0"
+                        className="w-[108px] bg-transparent text-[11px] font-semibold text-[#172B45] focus:outline-none tabular-nums shrink-0"
                       />
                       <select
                         id="hero-ride-time"
                         aria-label="Pickup time"
                         value={pickupTime}
                         onChange={(e) => handlePickupChange(pickupDate, e.target.value)}
-                        className="bg-[#0F172A] text-[11px] font-semibold text-white rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
+                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-[11px] font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
                       >
                         {TIME_SLOTS.map((slot) => (
                           <option key={`ride-${slot}`} value={slot}>
@@ -385,10 +385,10 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
             <>
               {/* Rental Tab: Pickup Date & Time */}
               <div className="lg:col-span-3">
-                <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2 transition-colors">
-                  <Calendar size={15} className="text-slate-300 shrink-0" />
+                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
+                  <Calendar size={15} className="text-[#52677F] shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
                       Pickup Date &amp; Time
                     </span>
                     <div className="flex items-center gap-1.5 mt-0.5">
@@ -399,14 +399,14 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                         value={pickupDate}
                         min={todayIst}
                         onChange={(e) => handlePickupChange(e.target.value, pickupTime)}
-                        className="bg-transparent text-xs font-semibold text-white focus:outline-none tabular-nums [color-scheme:dark] min-w-0"
+                        className="bg-transparent text-xs font-semibold text-[#172B45] focus:outline-none tabular-nums min-w-0"
                       />
                       <select
                         id="hero-rental-pickup-time"
                         aria-label="Rental pickup time"
                         value={pickupTime}
                         onChange={(e) => handlePickupChange(pickupDate, e.target.value)}
-                        className="bg-[#0F172A] text-xs font-semibold text-white rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
+                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-xs font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
                       >
                         {TIME_SLOTS.map((slot) => (
                           <option key={`rent-p-${slot}`} value={slot}>
@@ -421,10 +421,10 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
 
               {/* Rental Tab: Return Date & Time */}
               <div className="lg:col-span-3">
-                <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2 transition-colors">
-                  <Clock size={15} className="text-slate-300 shrink-0" />
+                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
+                  <Clock size={15} className="text-[#52677F] shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
                       Return Date &amp; Time
                     </span>
                     <div className="flex items-center gap-1.5 mt-0.5">
@@ -438,7 +438,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                           setReturnDate(e.target.value);
                           setFormError(null);
                         }}
-                        className="bg-transparent text-xs font-semibold text-white focus:outline-none tabular-nums [color-scheme:dark] min-w-0"
+                        className="bg-transparent text-xs font-semibold text-[#172B45] focus:outline-none tabular-nums min-w-0"
                       />
                       <select
                         id="hero-rental-return-time"
@@ -448,7 +448,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                           setReturnTime(e.target.value);
                           setFormError(null);
                         }}
-                        className="bg-[#0F172A] text-xs font-semibold text-white rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
+                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-xs font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
                       >
                         {TIME_SLOTS.map((slot) => (
                           <option key={`rent-r-${slot}`} value={slot}>
@@ -463,12 +463,12 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
 
               {/* Rental Tab: Vehicle Category */}
               <div className="md:col-span-2 lg:col-span-3">
-                <div className="h-full min-h-[54px] px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 focus-within:bg-white/12 border border-white/15 focus-within:border-[#60A5FA] flex items-center gap-2 transition-colors">
-                  <Bike size={15} className="text-slate-300 shrink-0" />
+                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
+                  <Bike size={15} className="text-[#52677F] shrink-0" />
                   <div className="min-w-0 flex-1">
                     <label
                       htmlFor="hero-vehicle-category"
-                      className="block text-[10px] font-semibold uppercase tracking-wider text-slate-300"
+                      className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
                     >
                       Vehicle Category
                     </label>
@@ -476,7 +476,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
                       id="hero-vehicle-category"
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="w-full bg-[#0F172A] text-xs sm:text-sm font-semibold text-white rounded px-1 py-0.5 focus:outline-none cursor-pointer mt-0.5"
+                      className="w-full bg-[#FFFFFF] border border-[#D4E1F0] text-xs sm:text-sm font-semibold text-[#172B45] rounded px-1.5 py-0.5 focus:outline-none cursor-pointer mt-0.5"
                     >
                       <option value="all">All Vehicles</option>
                       <option value="scooty">Scooties</option>
@@ -511,9 +511,9 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
         {formError && (
           <div
             role="alert"
-            className="p-2.5 rounded-xl bg-red-950/75 border border-red-400/40 text-red-200 text-xs flex items-center gap-2"
+            className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] text-xs font-medium flex items-center gap-2"
           >
-            <AlertCircle size={14} className="shrink-0 text-red-300" />
+            <AlertCircle size={14} className="shrink-0 text-[#DC2626]" />
             <span>{formError}</span>
           </div>
         )}
