@@ -106,25 +106,41 @@ export const Navbar: React.FC = () => {
       className={`${
         isHeroRoute
           ? isScrolled
-            ? "fixed top-0 inset-x-0 bg-[#0F172A]/35 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.10)]"
-            : "fixed top-0 inset-x-0 bg-transparent border-b border-transparent"
-          : "sticky top-0 bg-[#0F172A]/35 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.10)]"
-      } z-40 text-white transition-all duration-300`}
+            ? "fixed top-0 inset-x-0 bg-[#0F172A]/40 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.12)] text-white"
+            : "fixed top-0 inset-x-0 bg-transparent border-b border-transparent text-white"
+          : "sticky top-0 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-[0_2px_12px_rgba(15,23,42,0.04)] text-[#172B45]"
+      } z-40 transition-all duration-300`}
     >
-      <div className="w-full px-3 sm:px-5 lg:px-6">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Logo */}
           <div className="flex items-center gap-3 shrink-0">
             <Link to="/" className="flex items-center focus:outline-none">
-              <img src="/logo-ridehub.png" alt="RideHub Home" className="h-11 w-auto object-contain" />
+              <img
+                src={isHeroRoute ? "/logo-ridehub.png" : "/logo-ridehub-dark.png"}
+                alt="RideHub Home"
+                className="h-11 w-auto object-contain"
+              />
             </Link>
             {activeRole === "partner" && (
-              <span className="hidden sm:inline-flex items-center bg-[#1A6BFF] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase whitespace-nowrap">
+              <span
+                className={`hidden sm:inline-flex items-center text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase whitespace-nowrap ${
+                  isHeroRoute
+                    ? "bg-[#2563EB] text-white"
+                    : "bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE]"
+                }`}
+              >
                 HubX Partner
               </span>
             )}
             {activeRole === "admin" && (
-              <span className="hidden sm:inline-flex items-center bg-[#22C55E] text-[#071830] text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase whitespace-nowrap">
+              <span
+                className={`hidden sm:inline-flex items-center text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase whitespace-nowrap ${
+                  isHeroRoute
+                    ? "bg-[#16A34A] text-white"
+                    : "bg-emerald-50 text-[#16A34A] border border-emerald-200"
+                }`}
+              >
                 Admin
               </span>
             )}
@@ -152,9 +168,13 @@ export const Navbar: React.FC = () => {
                   key={link.route}
                   to={link.route}
                   className={`h-full px-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
-                    isActive
-                      ? "border-[#3B82F6] text-white font-semibold"
-                      : "border-transparent text-slate-200/90 hover:text-white"
+                    isHeroRoute
+                      ? isActive
+                        ? "border-[#3B82F6] text-white font-semibold"
+                        : "border-transparent text-slate-200/90 hover:text-white"
+                      : isActive
+                        ? "border-[#2563EB] text-[#2563EB] font-semibold"
+                        : "border-transparent text-[#334155] hover:text-[#172B45]"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -162,8 +182,10 @@ export const Navbar: React.FC = () => {
                     <span
                       className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
                         link.badge === "Verified"
-                          ? "bg-[#22C55E]/20 text-[#86EFAC]"
-                          : "bg-[#1A6BFF] text-white"
+                          ? isHeroRoute
+                            ? "bg-[#16A34A]/25 text-emerald-200"
+                            : "bg-emerald-50 text-[#16A34A] border border-emerald-200"
+                          : "bg-[#2563EB] text-white"
                       }`}
                     >
                       {link.badge}
@@ -181,13 +203,19 @@ export const Navbar: React.FC = () => {
                 <Link
                   to={currentUser.docsStatus === "Not Uploaded" ? "/verify" : "/rides"}
                   aria-label="Notifications & Active Rides"
-                  className="relative p-2 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+                  className={`relative p-2 rounded-full transition-colors ${
+                    isHeroRoute
+                      ? "text-slate-200 hover:text-white hover:bg-white/10"
+                      : "text-[#334155] hover:text-[#172B45] hover:bg-[#EAF2FC]"
+                  }`}
                 >
                   <Bell size={18} />
                   {activeRidesCount > 0 && (
                     <span
                       aria-label={`${activeRidesCount} active bookings`}
-                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#22C55E] ring-2 ring-[#0F172A]"
+                      className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#16A34A] ring-2 ${
+                        isHeroRoute ? "ring-[#0F172A]" : "ring-white"
+                      }`}
                     />
                   )}
                 </Link>
@@ -197,16 +225,20 @@ export const Navbar: React.FC = () => {
                   onClick={() => setAccountMenuOpen((o) => !o)}
                   aria-expanded={accountMenuOpen}
                   aria-label="Open account menu"
-                  className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                  className={`flex items-center gap-1.5 p-1 pr-2 rounded-full border transition-colors cursor-pointer ${
+                    isHeroRoute
+                      ? "bg-white/10 hover:bg-white/15 border-white/15"
+                      : "bg-[#F0F6FF] hover:bg-[#EAF2FC] border-[#D4E1F0]"
+                  }`}
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#1A6BFF] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold shrink-0">
                     {currentUser.name.charAt(0).toUpperCase()}
                   </div>
-                  <ChevronDown size={14} className="text-slate-200" />
+                  <ChevronDown size={14} className={isHeroRoute ? "text-slate-200" : "text-[#334155]"} />
                 </button>
 
                 {accountMenuOpen && (
-                  <div className="absolute right-0 top-12 w-60 bg-white text-[#0A213F] rounded-2xl border border-[#E2E8F0] shadow-xl py-2 z-50">
+                  <div className="absolute right-0 top-12 w-60 bg-white text-[#172B45] rounded-2xl border border-[#E2E8F0] shadow-[0_14px_34px_rgba(15,23,42,0.14)] py-2 z-50">
                     <div className="px-4 py-2 border-b border-[#E2E8F0]">
                       <p className="text-xs font-bold truncate">{currentUser.name}</p>
                       <p className="text-[11px] text-[#64748B] truncate">{currentUser.email}</p>
@@ -214,58 +246,58 @@ export const Navbar: React.FC = () => {
                     {currentUser.role === "partner" && (
                       <Link
                         to="/dashboard"
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                       >
-                        <Store size={14} className="text-[#1A6BFF]" /> Partner Control Desk
+                        <Store size={14} className="text-[#2563EB]" /> Partner Control Desk
                       </Link>
                     )}
                     {currentUser.role === "admin" && (
                       <Link
                         to="/admin"
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                       >
-                        <ShieldCheck size={14} className="text-[#1A6BFF]" /> Admin Console
+                        <ShieldCheck size={14} className="text-[#2563EB]" /> Admin Console
                       </Link>
                     )}
                     <Link
                       to="/explore"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <MapPin size={14} className="text-[#1A6BFF]" /> Explore Fleet
+                      <MapPin size={14} className="text-[#2563EB]" /> Explore Fleet
                     </Link>
                     <Link
                       to="/verify"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <FileCheck2 size={14} className="text-[#1A6BFF]" /> Verify KYC
+                      <FileCheck2 size={14} className="text-[#2563EB]" /> Verify KYC
                     </Link>
                     <Link
                       to="/rides"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <Clock size={14} className="text-[#1A6BFF]" /> My Rides & Countdown
+                      <Clock size={14} className="text-[#2563EB]" /> My Rides & Countdown
                     </Link>
                     <Link
                       to="/saved-places"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <Bookmark size={14} className="text-[#1A6BFF]" /> Saved Places
+                      <Bookmark size={14} className="text-[#2563EB]" /> Saved Places
                     </Link>
                     <Link
                       to="/payment-methods"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <CreditCard size={14} className="text-[#1A6BFF]" /> Payment Methods
+                      <CreditCard size={14} className="text-[#2563EB]" /> Payment Methods
                     </Link>
                     <Link
                       to="/preferences"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
-                      <SlidersHorizontal size={14} className="text-[#1A6BFF]" /> Ride Preferences
+                      <SlidersHorizontal size={14} className="text-[#2563EB]" /> Ride Preferences
                     </Link>
                     <Link
                       to="/rewards"
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F0F6FF]"
                     >
                       <Gift size={14} className="text-[#16A34A]" /> Rewards ({currentUser.points} pts)
                     </Link>
@@ -285,13 +317,17 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/auth"
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+                  className={`px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    isHeroRoute
+                      ? "text-slate-200 hover:text-white"
+                      : "text-[#334155] hover:text-[#172B45]"
+                  }`}
                 >
                   Log in
                 </Link>
                 <Link
                   to="/auth"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#1A6BFF] hover:bg-[#1557D6] rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-[10px] transition-colors whitespace-nowrap flex items-center gap-1.5 shadow-[0_6px_16px_rgba(37,99,235,0.22)]"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={13} />
@@ -305,7 +341,7 @@ export const Navbar: React.FC = () => {
             {!currentUser && (
               <Link
                 to="/auth"
-                className="px-3 py-1.5 text-xs font-bold text-white bg-[#1A6BFF] hover:bg-[#1557D6] rounded-full whitespace-nowrap"
+                className="px-3 py-1.5 text-xs font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-full whitespace-nowrap"
               >
                 Sign In
               </Link>
@@ -313,7 +349,11 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 rounded-lg border border-white/15 text-white hover:bg-white/10 cursor-pointer"
+              className={`p-2 rounded-[10px] border cursor-pointer transition-colors ${
+                isHeroRoute
+                  ? "border-white/20 text-white hover:bg-white/10"
+                  : "border-[#D4E1F0] text-[#172B45] hover:bg-[#F0F6FF]"
+              }`}
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -325,21 +365,39 @@ export const Navbar: React.FC = () => {
 
       {/* Responsive Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#071830] px-4 pt-3 pb-6 space-y-3 shadow-xl">
+        <div
+          className={`lg:hidden border-t px-4 pt-3 pb-6 space-y-3 shadow-xl ${
+            isHeroRoute
+              ? "border-white/10 bg-[#0F172A]/95 backdrop-blur-md text-white"
+              : "border-[#E2E8F0] bg-white text-[#172B45]"
+          }`}
+        >
           {currentUser ? (
-            <div className="p-3 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-3">
+            <div
+              className={`p-3 rounded-xl border flex items-center justify-between gap-3 ${
+                isHeroRoute
+                  ? "bg-white/10 border-white/15"
+                  : "bg-[#F0F6FF] border-[#D4E1F0]"
+              }`}
+            >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-[#1A6BFF] text-white flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-sm shrink-0">
                   {currentUser.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">{currentUser.name}</p>
-                  <p className="text-xs text-blue-200 truncate tabular-nums">
+                  <p className={`text-sm font-bold truncate ${isHeroRoute ? "text-white" : "text-[#172B45]"}`}>
+                    {currentUser.name}
+                  </p>
+                  <p className={`text-xs truncate tabular-nums ${isHeroRoute ? "text-blue-200" : "text-[#64748B]"}`}>
                     {currentUser.phone} · {currentUser.points} pts
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 bg-white/15 text-white rounded-full uppercase shrink-0">
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0 ${
+                  isHeroRoute ? "bg-white/15 text-white" : "bg-[#DBEAFE] text-[#1D4ED8]"
+                }`}
+              >
                 {currentUser.role}
               </span>
             </div>
@@ -347,7 +405,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/auth"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 px-4 bg-[#1A6BFF] hover:bg-[#1557D6] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-[10px] flex items-center justify-center gap-2"
             >
               <LogIn size={15} />
               <span>Sign In / Get Started</span>
@@ -366,8 +424,10 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between ${
                     isActive
-                      ? "bg-[#1A6BFF] text-white font-semibold"
-                      : "text-slate-200 hover:bg-white/10"
+                      ? "bg-[#2563EB] text-white font-semibold"
+                      : isHeroRoute
+                        ? "text-slate-200 hover:bg-white/10"
+                        : "text-[#172B45] hover:bg-[#F0F6FF]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -375,7 +435,15 @@ export const Navbar: React.FC = () => {
                     <span>{link.label}</span>
                   </span>
                   {"badge" in link && link.badge && (
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20">
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : isHeroRoute
+                            ? "bg-white/20 text-white"
+                            : "bg-[#DBEAFE] text-[#1D4ED8]"
+                      }`}
+                    >
                       {link.badge}
                     </span>
                   )}
@@ -388,28 +456,36 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/saved-places"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 flex items-center gap-2.5"
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 ${
+                    isHeroRoute ? "text-slate-200 hover:bg-white/10" : "text-[#172B45] hover:bg-[#F0F6FF]"
+                  }`}
                 >
                   <Bookmark size={16} /> <span>Saved Places</span>
                 </Link>
                 <Link
                   to="/payment-methods"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 flex items-center gap-2.5"
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 ${
+                    isHeroRoute ? "text-slate-200 hover:bg-white/10" : "text-[#172B45] hover:bg-[#F0F6FF]"
+                  }`}
                 >
                   <CreditCard size={16} /> <span>Payment Methods</span>
                 </Link>
                 <Link
                   to="/preferences"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 flex items-center gap-2.5"
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 ${
+                    isHeroRoute ? "text-slate-200 hover:bg-white/10" : "text-[#172B45] hover:bg-[#F0F6FF]"
+                  }`}
                 >
                   <SlidersHorizontal size={16} /> <span>Ride Preferences</span>
                 </Link>
                 <Link
                   to="/rewards"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 flex items-center gap-2.5"
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 ${
+                    isHeroRoute ? "text-slate-200 hover:bg-white/10" : "text-[#172B45] hover:bg-[#F0F6FF]"
+                  }`}
                 >
                   <Gift size={16} /> <span>Rewards ({currentUser.points} pts)</span>
                 </Link>
@@ -420,7 +496,11 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="mt-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-300 bg-red-500/15 hover:bg-red-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className={`mt-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer ${
+                  isHeroRoute
+                    ? "text-red-300 bg-red-500/15 hover:bg-red-500/25"
+                    : "text-[#DC2626] bg-red-50 hover:bg-red-100"
+                }`}
               >
                 <LogOut size={16} />
                 <span>Sign Out Safely</span>

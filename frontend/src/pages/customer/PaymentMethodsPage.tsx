@@ -98,35 +98,35 @@ export const PaymentMethodsPage: React.FC = () => {
     >
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-6">
         <div className="space-y-3">
-          <h2 className="font-heading font-bold text-lg text-[#0A213F]">My Payment Methods</h2>
+          <h2 className="font-heading font-bold text-lg text-[#172B45]">My Payment Methods</h2>
           <div className="space-y-3">
             {methods.map((m) => (
               <div
                 key={m.id}
                 className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
-                  m.isDefault ? "bg-[#EFF6FF] border-[#1A6BFF]" : "bg-[#F8FAFC] border-[#E2E8F0]"
+                  m.isDefault ? "bg-[#EAF2FC] border-[#2563EB]" : "bg-[#F8FAFC] border-[#E2E8F0]"
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#1A6BFF] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-[#2563EB] flex items-center justify-center shrink-0">
                     {m.type === "upi" ? <Smartphone size={18} /> : <CreditCard size={18} />}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-heading font-bold text-sm text-[#0A213F]">{m.title}</p>
+                    <p className="font-heading font-bold text-sm text-[#172B45]">{m.title}</p>
                     <p className="text-xs text-[#64748B] font-mono truncate">{m.subtitle}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   {m.isDefault ? (
-                    <span className="px-2.5 py-1 rounded-full bg-white text-[#1A6BFF] border border-blue-200 text-[11px] font-bold flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-full bg-white text-[#2563EB] border border-blue-200 text-[11px] font-bold flex items-center gap-1">
                       <CheckCircle2 size={12} /> Default
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => handleSetDefault(m.id)}
-                      className="px-3 py-1 bg-white hover:bg-slate-50 border border-[#E2E8F0] rounded-lg text-xs font-bold text-[#0A213F] cursor-pointer"
+                      className="px-3 py-1 bg-white hover:bg-slate-50 border border-[#E2E8F0] rounded-lg text-xs font-bold text-[#172B45] cursor-pointer"
                     >
                       Set Default
                     </button>
@@ -147,7 +147,7 @@ export const PaymentMethodsPage: React.FC = () => {
 
         {/* Add Payment Option Selector Tiles matching Screen 9 */}
         <div className="pt-4 border-t border-[#E2E8F0] space-y-4">
-          <h3 className="font-heading font-bold text-base text-[#0A213F]">
+          <h3 className="font-heading font-bold text-base text-[#172B45]">
             Add New Payment Method
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -166,12 +166,12 @@ export const PaymentMethodsPage: React.FC = () => {
                   onClick={() => setSelectedAddType(tile.id)}
                   className={`p-3.5 rounded-2xl border text-center space-y-1.5 transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#EFF6FF] border-[#1A6BFF]"
+                      ? "bg-[#EAF2FC] border-[#2563EB]"
                       : "bg-white border-[#E2E8F0] hover:bg-[#F8FAFC]"
                   }`}
                 >
-                  <Icon size={20} className="mx-auto text-[#1A6BFF]" />
-                  <p className="text-xs font-bold text-[#0A213F]">{tile.title}</p>
+                  <Icon size={20} className="mx-auto text-[#2563EB]" />
+                  <p className="text-xs font-bold text-[#172B45]">{tile.title}</p>
                   <p className="text-[10px] text-[#64748B]">{tile.sub}</p>
                 </button>
               );
@@ -189,7 +189,7 @@ export const PaymentMethodsPage: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#1A6BFF] hover:bg-[#1557D6] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Plus size={14} /> Add UPI Handle
               </button>

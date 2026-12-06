@@ -101,7 +101,7 @@ export const SavedPlacesPage: React.FC = () => {
   };
 
   const renderIcon = (cat: SavedPlace["category"]) => {
-    if (cat === "home") return { icon: Home, bg: "bg-blue-50 text-[#1A6BFF]" };
+    if (cat === "home") return { icon: Home, bg: "bg-blue-50 text-[#2563EB]" };
     if (cat === "work") return { icon: Briefcase, bg: "bg-indigo-50 text-indigo-600" };
     if (cat === "college") return { icon: GraduationCap, bg: "bg-rose-50 text-rose-600" };
     return { icon: MapPin, bg: "bg-green-50 text-[#16A34A]" };
@@ -116,11 +116,11 @@ export const SavedPlacesPage: React.FC = () => {
     >
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
-          <h2 className="font-heading font-bold text-lg text-[#0A213F]">My Saved Places</h2>
+          <h2 className="font-heading font-bold text-lg text-[#172B45]">My Saved Places</h2>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2 bg-[#1A6BFF] hover:bg-[#1557D6] text-white text-xs font-bold rounded-full flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-full flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
             <Plus size={14} /> Add New Place
           </button>
@@ -142,7 +142,7 @@ export const SavedPlacesPage: React.FC = () => {
                     <Icon size={20} />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-sm text-[#0A213F] truncate">
+                    <h3 className="font-heading font-bold text-sm text-[#172B45] truncate">
                       {p.label}
                     </h3>
                     <p className="text-xs text-[#64748B] truncate">{p.address}</p>
@@ -153,7 +153,7 @@ export const SavedPlacesPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleQuickExplore(p.address)}
-                    className="px-3.5 py-1.5 bg-white hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#1A6BFF] text-xs font-bold text-[#1A6BFF] rounded-lg flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 bg-white hover:bg-[#EAF2FC] border border-[#E2E8F0] hover:border-[#2563EB] text-xs font-bold text-[#2563EB] rounded-lg flex items-center gap-1 cursor-pointer"
                   >
                     <span>Find Rides Here</span>
                     <ArrowRight size={12} />
@@ -182,7 +182,7 @@ export const SavedPlacesPage: React.FC = () => {
       >
         <form onSubmit={handleAddPlace} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#0A213F] mb-1">Place Label *</label>
+            <label className="block text-xs font-bold text-[#172B45] mb-1">Place Label *</label>
             <input
               type="text"
               required
@@ -193,7 +193,7 @@ export const SavedPlacesPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-[#0A213F] mb-1">Category</label>
+            <label className="block text-xs font-bold text-[#172B45] mb-1">Category</label>
             <select
               value={categoryInput}
               onChange={(e) => setCategoryInput(e.target.value as SavedPlace["category"])}
@@ -206,7 +206,7 @@ export const SavedPlacesPage: React.FC = () => {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold text-[#0A213F] mb-1">Address / Area *</label>
+            <label className="block text-xs font-bold text-[#172B45] mb-1">Address / Area *</label>
             <input
               type="text"
               required
@@ -227,7 +227,7 @@ export const SavedPlacesPage: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#1A6BFF] hover:bg-[#1557D6] text-white rounded-lg text-xs font-bold cursor-pointer"
+              className="px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-xs font-bold cursor-pointer"
             >
               Save Place
             </button>

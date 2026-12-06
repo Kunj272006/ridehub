@@ -200,8 +200,8 @@ export const ActiveRidesPage: React.FC = () => {
                 onClick={() => setGroupFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
                   groupFilter === tab.id
-                    ? "bg-[#1A6BFF] text-white"
-                    : "bg-[#F8FAFC] text-[#0A213F] border border-[#E2E8F0] hover:bg-slate-100"
+                    ? "bg-[#2563EB] text-white"
+                    : "bg-[#F8FAFC] text-[#172B45] border border-[#E2E8F0] hover:bg-slate-100"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -411,7 +411,7 @@ export const ActiveRidesPage: React.FC = () => {
       {/* History (Screen 7 Past & Cancelled Sections) */}
       {(groupFilter === "all" || groupFilter === "past" || groupFilter === "cancelled") && (
       <div className="space-y-4">
-        <h2 className="font-heading font-bold text-lg text-[#0A213F]">
+        <h2 className="font-heading font-bold text-lg text-[#172B45]">
           {groupFilter === "cancelled"
             ? `Cancelled Rides (${cancelledBookings.length})`
             : groupFilter === "past"

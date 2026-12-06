@@ -490,7 +490,7 @@ export const ShopkeeperDashboard: React.FC = () => {
             <button
               type="button"
               onClick={openAddVehicle}
-              className="px-4 py-2 bg-[#1A6BFF] hover:bg-[#1557D6] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-[10px] text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
             >
               <Plus size={15} /> Add Vehicle
             </button>

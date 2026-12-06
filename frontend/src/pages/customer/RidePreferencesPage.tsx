@@ -68,7 +68,7 @@ export const RidePreferencesPage: React.FC = () => {
       backLabel="Back to My Rides"
     >
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-        <h2 className="font-heading font-bold text-lg text-[#0A213F] pb-2 border-b border-[#E2E8F0]">
+        <h2 className="font-heading font-bold text-lg text-[#172B45] pb-2 border-b border-[#E2E8F0]">
           My Ride Preferences
         </h2>
 
@@ -76,11 +76,11 @@ export const RidePreferencesPage: React.FC = () => {
           {/* Preferred Vehicle Type */}
           <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1A6BFF] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
                 <Car size={18} />
               </div>
               <div>
-                <p className="font-heading font-bold text-sm text-[#0A213F]">
+                <p className="font-heading font-bold text-sm text-[#172B45]">
                   Preferred Vehicle Category
                 </p>
                 <p className="text-xs text-[#64748B]">Choose your default marketplace category.</p>
@@ -89,7 +89,7 @@ export const RidePreferencesPage: React.FC = () => {
             <select
               value={prefs.vehicleType}
               onChange={(e) => updatePref({ vehicleType: e.target.value })}
-              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#0A213F]"
+              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45]"
             >
               <option value="all">All Vehicles</option>
               <option value="scooty">Scooty</option>
@@ -105,7 +105,7 @@ export const RidePreferencesPage: React.FC = () => {
                 <Users size={18} />
               </div>
               <div>
-                <p className="font-heading font-bold text-sm text-[#0A213F]">
+                <p className="font-heading font-bold text-sm text-[#172B45]">
                   Preferred Passenger / Seat Capacity
                 </p>
                 <p className="text-xs text-[#64748B]">Set usual passenger capacity.</p>
@@ -114,7 +114,7 @@ export const RidePreferencesPage: React.FC = () => {
             <select
               value={prefs.seats}
               onChange={(e) => updatePref({ seats: e.target.value })}
-              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#0A213F]"
+              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45]"
             >
               <option value="2">1–2 Riders (Two-Wheeler)</option>
               <option value="4">4 Passengers</option>
@@ -129,14 +129,14 @@ export const RidePreferencesPage: React.FC = () => {
                 <IndianRupee size={18} />
               </div>
               <div>
-                <p className="font-heading font-bold text-sm text-[#0A213F]">Daily Rate Budget</p>
+                <p className="font-heading font-bold text-sm text-[#172B45]">Daily Rate Budget</p>
                 <p className="text-xs text-[#64748B]">Preferred daily rental ceiling.</p>
               </div>
             </div>
             <select
               value={prefs.priceRange}
               onChange={(e) => updatePref({ priceRange: e.target.value })}
-              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#0A213F]"
+              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45]"
             >
               <option value="300-800">₹300 – ₹800 / day</option>
               <option value="500-2000">₹500 – ₹2,000 / day</option>
@@ -182,7 +182,7 @@ export const RidePreferencesPage: React.FC = () => {
                     <Icon size={18} />
                   </div>
                   <div>
-                    <p className="font-heading font-bold text-sm text-[#0A213F]">{row.title}</p>
+                    <p className="font-heading font-bold text-sm text-[#172B45]">{row.title}</p>
                     <p className="text-xs text-[#64748B]">{row.sub}</p>
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export const RidePreferencesPage: React.FC = () => {
                   aria-checked={enabled}
                   onClick={() => updatePref({ [row.key]: !enabled })}
                   className={`w-12 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                    enabled ? "bg-[#1A6BFF]" : "bg-slate-300"
+                    enabled ? "bg-[#2563EB]" : "bg-slate-300"
                   }`}
                 >
                   <span

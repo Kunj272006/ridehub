@@ -87,7 +87,7 @@ export const RentalsLandingPage: React.FC = () => {
         title="Rent a Vehicle"
         subtitle="Flexible, affordable self-drive and chauffeur rentals for your trips, work or weekends."
       >
-        <div className="bg-white text-[#0A213F] rounded-2xl p-5 sm:p-7 border border-[#E2E8F0] shadow-xl">
+        <div className="bg-white text-[#172B45] rounded-2xl p-5 sm:p-7 border border-[#E2E8F0] shadow-xl">
           {/* Drive Mode Tabs */}
           <div className="flex flex-wrap items-center gap-2.5 mb-5">
             <button
@@ -95,8 +95,8 @@ export const RentalsLandingPage: React.FC = () => {
               onClick={() => setDriveMode("self")}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer ${
                 driveMode === "self"
-                  ? "bg-[#1A6BFF] text-white shadow-xs"
-                  : "bg-[#F2F6FC] text-[#0A213F] border border-[#E2E8F0] hover:bg-slate-100"
+                  ? "bg-[#2563EB] text-white shadow-xs"
+                  : "bg-[#F0F6FF] text-[#172B45] border border-[#E2E8F0] hover:bg-slate-100"
               }`}
             >
               <Car size={16} />
@@ -108,8 +108,8 @@ export const RentalsLandingPage: React.FC = () => {
               onClick={() => setDriveMode("driver")}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer ${
                 driveMode === "driver"
-                  ? "bg-[#1A6BFF] text-white shadow-xs"
-                  : "bg-[#F2F6FC] text-[#0A213F] border border-[#E2E8F0] hover:bg-slate-100"
+                  ? "bg-[#2563EB] text-white shadow-xs"
+                  : "bg-[#F0F6FF] text-[#172B45] border border-[#E2E8F0] hover:bg-slate-100"
               }`}
             >
               <UserCheck size={16} />
@@ -121,7 +121,7 @@ export const RentalsLandingPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
               {/* Pickup Location */}
               <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center gap-3">
-                <MapPin size={18} className="text-[#1A6BFF] shrink-0" />
+                <MapPin size={18} className="text-[#2563EB] shrink-0" />
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="rentals-location"
@@ -133,7 +133,7 @@ export const RentalsLandingPage: React.FC = () => {
                     id="rentals-location"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full bg-transparent text-sm font-bold text-[#0A213F] focus:outline-none cursor-pointer"
+                    className="w-full bg-transparent text-sm font-bold text-[#172B45] focus:outline-none cursor-pointer"
                   >
                     <option value="Goa">Panaji / Calangute, Goa</option>
                     <option value="Dehradun">Dehradun, Uttarakhand</option>
@@ -149,7 +149,7 @@ export const RentalsLandingPage: React.FC = () => {
                     htmlFor="rentals-pickup-date"
                     className="text-[11px] font-bold text-[#64748B] flex items-center gap-1"
                   >
-                    <Calendar size={12} className="text-[#1A6BFF]" /> Pickup Date
+                    <Calendar size={12} className="text-[#2563EB]" /> Pickup Date
                   </label>
                   <input
                     id="rentals-pickup-date"
@@ -157,7 +157,7 @@ export const RentalsLandingPage: React.FC = () => {
                     value={pickupDate}
                     min={todayIst}
                     onChange={(e) => setPickupDate(e.target.value)}
-                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#0A213F] focus:outline-none mt-0.5 tabular-nums"
+                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#172B45] focus:outline-none mt-0.5 tabular-nums"
                   />
                 </div>
                 <div className="min-w-0 border-l border-[#E2E8F0] pl-3">
@@ -165,13 +165,13 @@ export const RentalsLandingPage: React.FC = () => {
                     htmlFor="rentals-pickup-time"
                     className="text-[11px] font-bold text-[#64748B] flex items-center gap-1"
                   >
-                    <Clock size={12} className="text-[#1A6BFF]" /> Pickup Time
+                    <Clock size={12} className="text-[#2563EB]" /> Pickup Time
                   </label>
                   <select
                     id="rentals-pickup-time"
                     value={pickupTime}
                     onChange={(e) => setPickupTime(e.target.value)}
-                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#0A213F] focus:outline-none mt-0.5 tabular-nums"
+                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#172B45] focus:outline-none mt-0.5 tabular-nums"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -189,7 +189,7 @@ export const RentalsLandingPage: React.FC = () => {
                     htmlFor="rentals-return-date"
                     className="text-[11px] font-bold text-[#64748B] flex items-center gap-1"
                   >
-                    <Calendar size={12} className="text-[#1A6BFF]" /> Return Date
+                    <Calendar size={12} className="text-[#2563EB]" /> Return Date
                   </label>
                   <input
                     id="rentals-return-date"
@@ -197,7 +197,7 @@ export const RentalsLandingPage: React.FC = () => {
                     value={returnDate}
                     min={pickupDate || todayIst}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#0A213F] focus:outline-none mt-0.5 tabular-nums"
+                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#172B45] focus:outline-none mt-0.5 tabular-nums"
                   />
                 </div>
                 <div className="min-w-0 border-l border-[#E2E8F0] pl-3">
@@ -205,13 +205,13 @@ export const RentalsLandingPage: React.FC = () => {
                     htmlFor="rentals-return-time"
                     className="text-[11px] font-bold text-[#64748B] flex items-center gap-1"
                   >
-                    <Clock size={12} className="text-[#1A6BFF]" /> Return Time
+                    <Clock size={12} className="text-[#2563EB]" /> Return Time
                   </label>
                   <select
                     id="rentals-return-time"
                     value={returnTime}
                     onChange={(e) => setReturnTime(e.target.value)}
-                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#0A213F] focus:outline-none mt-0.5 tabular-nums"
+                    className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#172B45] focus:outline-none mt-0.5 tabular-nums"
                   >
                     {TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -236,7 +236,7 @@ export const RentalsLandingPage: React.FC = () => {
             {/* Rental Duration Radio Row + CTA */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-[#E2E8F0]">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold text-[#0A213F]">Rental Duration</span>
+                <span className="text-xs font-bold text-[#172B45]">Rental Duration</span>
                 {[
                   { id: "daily" as const, title: "Daily", sub: "(24 Hours)" },
                   { id: "hourly" as const, title: "Hourly", sub: "(Min. 4 Hours)" },
@@ -250,19 +250,19 @@ export const RentalsLandingPage: React.FC = () => {
                       onClick={() => applyPreset(opt.id)}
                       className={`px-3.5 py-2 rounded-xl border text-left flex items-center gap-2.5 transition-colors cursor-pointer ${
                         selected
-                          ? "bg-[#EFF6FF] border-[#1A6BFF]"
+                          ? "bg-[#EAF2FC] border-[#2563EB]"
                           : "bg-white border-[#E2E8F0] hover:bg-[#F8FAFC]"
                       }`}
                     >
                       <span
                         className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          selected ? "border-[#1A6BFF]" : "border-slate-300"
+                          selected ? "border-[#2563EB]" : "border-slate-300"
                         }`}
                       >
-                        {selected && <span className="w-2 h-2 rounded-full bg-[#1A6BFF]" />}
+                        {selected && <span className="w-2 h-2 rounded-full bg-[#2563EB]" />}
                       </span>
                       <span className="leading-tight">
-                        <span className="block text-xs font-bold text-[#0A213F]">{opt.title}</span>
+                        <span className="block text-xs font-bold text-[#172B45]">{opt.title}</span>
                         <span className="block text-[10px] text-[#64748B]">{opt.sub}</span>
                       </span>
                     </button>
@@ -272,7 +272,7 @@ export const RentalsLandingPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="px-7 py-3 bg-[#1A6BFF] hover:bg-[#1557D6] text-white font-heading font-bold text-sm rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="px-7 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading font-bold text-sm rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Search Rentals</span>
                 <ArrowRight size={16} />
@@ -313,10 +313,10 @@ export const RentalsLandingPage: React.FC = () => {
                 key={item.title}
                 className="p-4 flex flex-col items-center space-y-2.5"
               >
-                <div className="w-12 h-12 rounded-full bg-[#DBEAFE] text-[#1A6BFF] flex items-center justify-center shadow-xs">
+                <div className="w-12 h-12 rounded-full bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shadow-xs">
                   <Icon size={22} />
                 </div>
-                <h2 className="font-heading font-bold text-sm text-[#0A213F]">{item.title}</h2>
+                <h2 className="font-heading font-bold text-sm text-[#172B45]">{item.title}</h2>
                 <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
               </div>
             );

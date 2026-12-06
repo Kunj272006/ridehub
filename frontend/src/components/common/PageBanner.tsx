@@ -28,7 +28,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
   children,
 }) => {
   return (
-    <div className="relative overflow-hidden bg-[#0A213F] text-white">
+    <div className="relative overflow-hidden bg-[#0F172A] text-white">
       {/* Scenic twilight mountain backdrop matching RideHub screen headers */}
       <img
         src="/images/hero-mountains.jpg"
@@ -40,7 +40,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(7,24,48,0.52) 0%, rgba(10,33,63,0.22) 55%, rgba(242,246,252,1) 100%)",
+            "linear-gradient(180deg, rgba(15,23,42,0.58) 0%, rgba(23,43,69,0.28) 58%, rgba(248,250,252,1) 100%)",
         }}
       />
 
@@ -82,7 +82,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         >
           <div className={`space-y-1.5 ${centerTitle ? "max-w-2xl mx-auto" : "max-w-3xl"}`}>
             {successBadge && (
-              <div className="w-14 h-14 rounded-full bg-[#22C55E] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-white/20">
+              <div className="w-14 h-14 rounded-full bg-[#16A34A] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-white/20">
                 <Check size={28} strokeWidth={3} />
               </div>
             )}

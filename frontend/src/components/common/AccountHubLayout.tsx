@@ -81,20 +81,20 @@ export const AccountHubLayout: React.FC<AccountHubLayoutProps> = ({
                   to={item.to}
                   className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors ${
                     isActive
-                      ? "bg-[#EFF6FF] text-[#1A6BFF] font-bold"
-                      : "text-[#0A213F] hover:bg-[#F8FAFC]"
+                      ? "bg-[#DBEAFE]/75 text-[#2563EB] font-bold"
+                      : "text-[#172B45] hover:bg-[#F0F6FF]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <Icon size={16} className={isActive ? "text-[#1A6BFF]" : "text-[#64748B]"} />
+                    <Icon size={16} className={isActive ? "text-[#2563EB]" : "text-[#64748B]"} />
                     <span>{item.label}</span>
                   </span>
                   {item.badge && (
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums ${
                         isActive
-                          ? "bg-[#1A6BFF] text-white"
-                          : "bg-[#F2F6FC] text-[#0A213F] border border-[#E2E8F0]"
+                          ? "bg-[#2563EB] text-white"
+                          : "bg-[#EAF2FC] text-[#172B45] border border-[#D4E1F0]"
                       }`}
                     >
                       {item.badge}

@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#081F3E] text-white pt-14 pb-12 border-t border-white/10 mt-16">
+    <footer className="relative overflow-hidden bg-[#0F172A] text-white pt-14 pb-12 border-t border-white/10 mt-16">
       <img
         src="/images/hero-mountains.jpg"
         alt=""
@@ -23,10 +23,10 @@ export const Footer: React.FC = () => {
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-          {/* Brand Column with vertical rule on desktop matching 1.png-15.png */}
+          {/* Brand Column */}
           <div className="lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-8 space-y-4">
             <Link to="/" className="inline-flex items-center focus:outline-none">
-              <img src="/logo-white.svg" alt="RideHub Home" className="h-9 w-auto" />
+              <img src="/logo-ridehub.png" alt="RideHub Home" className="h-11 w-auto object-contain" />
             </Link>
             <p className="text-xs text-slate-300 leading-relaxed max-w-xs">
               A premium travel and mobility platform for every kind of journey.
@@ -179,12 +179,12 @@ export const Footer: React.FC = () => {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="flex-1 min-w-0 px-2.5 py-1.5 text-xs text-[#0A213F] bg-transparent focus:outline-none placeholder:text-[#64748B]"
+                  className="flex-1 min-w-0 px-2.5 py-1.5 text-xs text-[#172B45] bg-transparent focus:outline-none placeholder:text-[#64748B]"
                 />
                 <button
                   type="submit"
                   aria-label="Subscribe to newsletter"
-                  className="w-8 h-8 rounded-md bg-[#1A6BFF] hover:bg-[#1557D6] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                 >
                   <ArrowRight size={14} />
                 </button>

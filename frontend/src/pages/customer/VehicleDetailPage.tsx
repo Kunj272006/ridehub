@@ -169,7 +169,7 @@ export const VehicleDetailPage: React.FC = () => {
         ]}
       >
         {/* Top White Showcase Card matching Screen 13 */}
-        <div className="bg-white text-[#0A213F] rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="bg-white text-[#172B45] rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Gallery + 360 Walkaround Trigger */}
           <div className="lg:col-span-5 space-y-3">
             <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-[#E2E8F0]">
@@ -184,7 +184,7 @@ export const VehicleDetailPage: React.FC = () => {
                 className="w-full h-full object-cover"
               />
               {vehicle.dynamicPriceTag && (
-                <span className="absolute top-3 left-3 bg-[#0A213F] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                <span className="absolute top-3 left-3 bg-[#172B45] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
                   {vehicle.dynamicPriceTag}
                 </span>
               )}
@@ -192,7 +192,7 @@ export const VehicleDetailPage: React.FC = () => {
                 type="button"
                 onClick={() => setIsFavorited((f) => !f)}
                 aria-label="Toggle wishlist"
-                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-[#0A213F] flex items-center justify-center shadow-sm cursor-pointer"
+                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-[#172B45] flex items-center justify-center shadow-sm cursor-pointer"
               >
                 <Heart
                   size={15}
@@ -202,9 +202,9 @@ export const VehicleDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsWalkaroundOpen(true)}
-                className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#0A213F] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-md flex items-center gap-1.5 cursor-pointer"
+                className="absolute bottom-3 right-3 bg-white/95 hover:bg-white text-[#172B45] border border-[#E2E8F0] px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-md flex items-center gap-1.5 cursor-pointer"
               >
-                <Eye size={13} className="text-[#1A6BFF]" />
+                <Eye size={13} className="text-[#2563EB]" />
                 <span>360° Walkaround</span>
               </button>
             </div>
@@ -219,7 +219,7 @@ export const VehicleDetailPage: React.FC = () => {
                     aria-label={`View photo ${idx + 1}`}
                     className={`w-16 h-11 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
                       selectedImageIdx === idx
-                        ? "border-[#1A6BFF]"
+                        ? "border-[#2563EB]"
                         : "border-[#E2E8F0] opacity-75 hover:opacity-100"
                     }`}
                   >
@@ -242,7 +242,7 @@ export const VehicleDetailPage: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#0A213F]">
+                <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#172B45]">
                   {vehicle.model}
                 </h2>
                 <span className="verified-seal">
@@ -251,7 +251,7 @@ export const VehicleDetailPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                <span className="inline-flex items-center gap-1 font-bold text-[#0A213F] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                <span className="inline-flex items-center gap-1 font-bold text-[#172B45] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
                   <Star size={12} className="text-amber-500 fill-amber-500" />
                   {vehicle.rating.toFixed(1)} ({vehicle.totalTrips} trips)
                 </span>
@@ -263,15 +263,15 @@ export const VehicleDetailPage: React.FC = () => {
               <p className="text-xs text-[#475569] leading-relaxed pt-1">{vehicle.damageNotes}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 py-2 border-y border-[#E2E8F0] text-xs font-semibold text-[#0A213F]">
+            <div className="flex flex-wrap items-center gap-4 py-2 border-y border-[#E2E8F0] text-xs font-semibold text-[#172B45]">
               <span className="flex items-center gap-1.5">
-                <Fuel size={14} className="text-[#1A6BFF]" /> {vehicle.fuel}
+                <Fuel size={14} className="text-[#2563EB]" /> {vehicle.fuel}
               </span>
               <span className="flex items-center gap-1.5">
-                <Settings2 size={14} className="text-[#1A6BFF]" /> {vehicle.transmission}
+                <Settings2 size={14} className="text-[#2563EB]" /> {vehicle.transmission}
               </span>
               <span className="flex items-center gap-1.5">
-                <Gauge size={14} className="text-[#1A6BFF]" /> {vehicle.mileage}
+                <Gauge size={14} className="text-[#2563EB]" /> {vehicle.mileage}
               </span>
             </div>
 
@@ -289,10 +289,10 @@ export const VehicleDetailPage: React.FC = () => {
                   return (
                     <div
                       key={feat.label}
-                      className="p-2.5 rounded-xl bg-[#F2F6FC] border border-[#DCE6F5] flex flex-col items-center gap-1"
+                      className="p-2.5 rounded-xl bg-[#F0F6FF] border border-[#DCE6F5] flex flex-col items-center gap-1"
                     >
-                      <Icon size={15} className="text-[#1A6BFF]" />
-                      <span className="font-semibold text-[#0A213F] truncate w-full">
+                      <Icon size={15} className="text-[#2563EB]" />
+                      <span className="font-semibold text-[#172B45] truncate w-full">
                         {feat.label}
                       </span>
                     </div>
@@ -306,50 +306,50 @@ export const VehicleDetailPage: React.FC = () => {
           <div className="lg:col-span-3 bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] space-y-4">
             <div>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-heading font-extrabold text-2xl text-[#0A213F] tabular-nums">
+                <span className="font-heading font-extrabold text-2xl text-[#172B45] tabular-nums">
                   {formatINR(vehicle.pricePerDay)}
                 </span>
                 <span className="text-xs text-[#64748B]">/ day</span>
               </div>
               <p className="text-xs text-[#64748B] tabular-nums">
                 {formatINR(vehicle.pricePerHour)}/hr · Est.{" "}
-                <strong className="text-[#0A213F]">{formatINR(quote.baseAmount)}</strong> (
+                <strong className="text-[#172B45]">{formatINR(quote.baseAmount)}</strong> (
                 {formatDurationLabel(quote.durationHours)})
               </p>
             </div>
 
             <div className="space-y-2.5 pt-3 border-t border-[#E2E8F0] text-xs">
               <div className="flex items-start gap-2">
-                <MapPin size={14} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <MapPin size={14} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <span className="block text-[10px] font-bold text-[#64748B] uppercase">
                     Pickup Hub
                   </span>
-                  <span className="font-bold text-[#0A213F] truncate block">
+                  <span className="font-bold text-[#172B45] truncate block">
                     {shop ? `${shop.area}, ${shop.city}` : vehicle.shopArea || "Verified Hub"}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-2">
-                <Calendar size={14} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <Calendar size={14} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <div>
                   <span className="block text-[10px] font-bold text-[#64748B] uppercase">
                     Pickup Time
                   </span>
-                  <span className="font-semibold text-[#0A213F] tabular-nums">
+                  <span className="font-semibold text-[#172B45] tabular-nums">
                     {formatDisplayDateTime(searchState.pickupAt)}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-2">
-                <Clock size={14} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <Clock size={14} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <div>
                   <span className="block text-[10px] font-bold text-[#64748B] uppercase">
                     Return Time
                   </span>
-                  <span className="font-semibold text-[#0A213F] tabular-nums">
+                  <span className="font-semibold text-[#172B45] tabular-nums">
                     {formatDisplayDateTime(searchState.returnAt)}
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export const VehicleDetailPage: React.FC = () => {
             <div className="pt-2 border-t border-[#E2E8F0] text-[11px] text-[#64748B] space-y-1">
               <div className="flex justify-between">
                 <span>Platform Operational Fee</span>
-                <span className="font-semibold text-[#0A213F] tabular-nums">
+                <span className="font-semibold text-[#172B45] tabular-nums">
                   {formatINR(quote.platformFee)}
                 </span>
               </div>
@@ -375,7 +375,7 @@ export const VehicleDetailPage: React.FC = () => {
               type="button"
               disabled={isUnavailable}
               onClick={() => navigate(`/book/${vehicle.id}`)}
-              className="w-full py-3 bg-[#1A6BFF] hover:bg-[#1557D6] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               <span>{isUnavailable ? "Currently Unavailable" : "Book This Vehicle"}</span>
               {!isUnavailable && <ArrowRight size={15} />}
@@ -389,7 +389,7 @@ export const VehicleDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Vehicle Information */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <h3 className="font-heading font-bold text-base text-[#0A213F]">
+            <h3 className="font-heading font-bold text-base text-[#172B45]">
               Vehicle Information
             </h3>
             <dl className="divide-y divide-[#E2E8F0] text-xs">
@@ -405,7 +405,7 @@ export const VehicleDetailPage: React.FC = () => {
               ].map((row) => (
                 <div key={row.k} className="py-2 flex items-center justify-between gap-2">
                   <dt className="text-[#64748B] font-medium">{row.k}</dt>
-                  <dd className="font-bold text-[#0A213F] capitalize text-right">{row.v}</dd>
+                  <dd className="font-bold text-[#172B45] capitalize text-right">{row.v}</dd>
                 </div>
               ))}
             </dl>
@@ -413,8 +413,8 @@ export const VehicleDetailPage: React.FC = () => {
 
           {/* Card 2: Rental Inclusions */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <h3 className="font-heading font-bold text-base text-[#0A213F]">Rental Inclusions</h3>
-            <ul className="space-y-3 text-xs text-[#0A213F]">
+            <h3 className="font-heading font-bold text-base text-[#172B45]">Rental Inclusions</h3>
+            <ul className="space-y-3 text-xs text-[#172B45]">
               {[
                 "Capped daily rental billing protection",
                 "Timestamped pickup & return digital inspection",
@@ -422,7 +422,7 @@ export const VehicleDetailPage: React.FC = () => {
                 ...vehicle.accessories.map((a) => `Included: ${a}`),
               ].map((inc) => (
                 <li key={inc} className="flex items-start gap-2.5">
-                  <Check size={15} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                  <Check size={15} className="text-[#2563EB] shrink-0 mt-0.5" />
                   <span className="font-medium leading-relaxed">{inc}</span>
                 </li>
               ))}
@@ -431,10 +431,10 @@ export const VehicleDetailPage: React.FC = () => {
 
           {/* Card 3: Rental Policy */}
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-            <h3 className="font-heading font-bold text-base text-[#0A213F]">Rental Policy</h3>
-            <ul className="space-y-3 text-xs text-[#0A213F]">
+            <h3 className="font-heading font-bold text-base text-[#172B45]">Rental Policy</h3>
+            <ul className="space-y-3 text-xs text-[#172B45]">
               <li className="flex items-start gap-2.5">
-                <FileCheck2 size={15} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <FileCheck2 size={15} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <span>Valid Driving Licence & Government ID verification required</span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -444,11 +444,11 @@ export const VehicleDetailPage: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock size={15} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <Clock size={15} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <span>100% / 50% / 0% transparent lead-time cancellation refund tiers</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Truck size={15} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+                <Truck size={15} className="text-[#2563EB] shrink-0 mt-0.5" />
                 <span>Doorstep delivery optional (+₹99 to +₹449 by distance zone)</span>
               </li>
             </ul>
@@ -460,7 +460,7 @@ export const VehicleDetailPage: React.FC = () => {
           <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
               <div>
-                <h3 className="font-heading font-bold text-lg text-[#0A213F]">
+                <h3 className="font-heading font-bold text-lg text-[#172B45]">
                   Partner Garage & Verified Reviews
                 </h3>
                 <p className="text-xs text-[#64748B]">
@@ -469,7 +469,7 @@ export const VehicleDetailPage: React.FC = () => {
               </div>
               <Link
                 to={`/shop/${shop.id}`}
-                className="text-xs font-bold text-[#1A6BFF] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
               >
                 <span>Inspect Garage ({shop.trust.reviewCount} reviews)</span>
                 <ArrowRight size={13} />
@@ -487,7 +487,7 @@ export const VehicleDetailPage: React.FC = () => {
                     className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#0A213F]">{rev.author}</span>
+                      <span className="font-bold text-[#172B45]">{rev.author}</span>
                       <span className="flex items-center gap-1 text-amber-500 font-bold">
                         <Star size={12} className="fill-amber-500" /> {rev.rating}.0 ·{" "}
                         <span className="text-[#64748B] font-normal">{rev.date}</span>
@@ -519,8 +519,8 @@ export const VehicleDetailPage: React.FC = () => {
                 onClick={() => setActiveWalkaroundTab(sec.key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                   activeWalkaroundTab === sec.key
-                    ? "bg-[#1A6BFF] text-white"
-                    : "bg-[#F8FAFC] text-[#0A213F] border border-[#E2E8F0] hover:bg-slate-100"
+                    ? "bg-[#2563EB] text-white"
+                    : "bg-[#F8FAFC] text-[#172B45] border border-[#E2E8F0] hover:bg-slate-100"
                 }`}
               >
                 {sec.label}
@@ -534,7 +534,7 @@ export const VehicleDetailPage: React.FC = () => {
               alt={`${vehicle.model} - ${activeSection.label}`}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-3 left-3 bg-[#0A213F]/90 text-white text-xs font-bold px-3 py-1 rounded-lg">
+            <div className="absolute top-3 left-3 bg-[#172B45]/90 text-white text-xs font-bold px-3 py-1 rounded-lg">
               {activeSection.label}
             </div>
             <div className="absolute top-3 right-3 bg-[#16A34A] text-white text-xs font-bold px-3 py-1 rounded-lg">
@@ -543,7 +543,7 @@ export const VehicleDetailPage: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-1">
-            <span className="font-bold text-[#0A213F] block">Inspector Notes:</span>
+            <span className="font-bold text-[#172B45] block">Inspector Notes:</span>
             <p className="text-[#64748B] leading-relaxed">{activeSection.notes}</p>
           </div>
         </div>

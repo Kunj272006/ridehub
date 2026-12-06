@@ -352,7 +352,7 @@ export const BookingFlowPage: React.FC = () => {
   const PriceSummaryCard = (
     <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xs space-y-4 text-xs">
       <div className="flex justify-between items-center pb-3 border-b border-[#E2E8F0]">
-        <h2 className="font-heading font-bold text-base text-[#0A213F]">Payment Summary</h2>
+        <h2 className="font-heading font-bold text-base text-[#172B45]">Payment Summary</h2>
         {pricing.dailyCapApplied && (
           <span className="text-[10px] font-bold bg-green-50 text-[#16A34A] border border-green-200 px-2 py-0.5 rounded-full">
             Daily Cap Applied
@@ -362,19 +362,19 @@ export const BookingFlowPage: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex justify-between text-[#475569]">
           <span>Rental Charges ({formatDurationLabel(pricing.durationHours)}):</span>
-          <span className="text-[#0A213F] tabular-nums font-bold">{formatINR(pricing.baseAmount)}</span>
+          <span className="text-[#172B45] tabular-nums font-bold">{formatINR(pricing.baseAmount)}</span>
         </div>
         {deliveryOption === "doorstep" && (
           <div className="flex justify-between text-[#475569]">
             <span>Doorstep Delivery ({selectedZone.name}):</span>
-            <span className="text-[#0A213F] tabular-nums font-bold">
+            <span className="text-[#172B45] tabular-nums font-bold">
               +{formatINR(pricing.deliveryFee)}
             </span>
           </div>
         )}
         <div className="flex justify-between text-[#475569]">
           <span>Platform Operational Fee:</span>
-          <span className="text-[#0A213F] tabular-nums font-bold">
+          <span className="text-[#172B45] tabular-nums font-bold">
             +{formatINR(pricing.platformFee)}
           </span>
         </div>
@@ -383,16 +383,16 @@ export const BookingFlowPage: React.FC = () => {
           <span className="text-[#16A34A] tabular-nums font-bold">{formatINR(pricing.deposit)}</span>
         </div>
         {pricing.discountPointsUsed > 0 && (
-          <div className="flex justify-between text-[#1A6BFF] font-bold">
+          <div className="flex justify-between text-[#2563EB] font-bold">
             <span>Loyalty Points Discount ({pricing.discountPointsUsed} pts):</span>
             <span className="tabular-nums">-{formatINR(pricing.discountAmount)}</span>
           </div>
         )}
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] flex justify-between items-center">
-        <span className="font-heading font-bold text-sm text-[#0A213F]">Amount to Pay Now</span>
-        <span className="font-heading font-extrabold text-lg text-[#1A6BFF] tabular-nums">
+      <div className="p-3.5 rounded-xl bg-[#EAF2FC] border border-[#DBEAFE] flex justify-between items-center">
+        <span className="font-heading font-bold text-sm text-[#172B45]">Amount to Pay Now</span>
+        <span className="font-heading font-extrabold text-lg text-[#2563EB] tabular-nums">
           {formatINR(pricing.total)}
         </span>
       </div>
@@ -443,7 +443,7 @@ export const BookingFlowPage: React.FC = () => {
         centerTitle={currentStep === 5}
       >
         {currentStep < 5 && (
-          <div className="bg-white text-[#0A213F] rounded-2xl p-3.5 border border-[#E2E8F0] shadow-lg grid grid-cols-4 gap-2">
+          <div className="bg-white text-[#172B45] rounded-2xl p-3.5 border border-[#E2E8F0] shadow-lg grid grid-cols-4 gap-2">
             {[
               { num: 1, label: "Schedule" },
               { num: 2, label: "Delivery & Points" },
@@ -460,7 +460,7 @@ export const BookingFlowPage: React.FC = () => {
                   onClick={() => isDone && setCurrentStep(s.num)}
                   className={`flex items-center justify-center gap-2 text-xs font-bold py-2.5 px-2 rounded-xl transition-colors ${
                     isCurrent
-                      ? "bg-[#1A6BFF] text-white shadow-xs"
+                      ? "bg-[#2563EB] text-white shadow-xs"
                       : isDone
                         ? "bg-green-50 text-[#15803D] border border-green-200 cursor-pointer"
                         : "bg-[#F8FAFC] text-[#64748B]"
@@ -469,7 +469,7 @@ export const BookingFlowPage: React.FC = () => {
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 ${
                       isCurrent
-                        ? "bg-white text-[#1A6BFF]"
+                        ? "bg-white text-[#2563EB]"
                         : isDone
                           ? "bg-[#16A34A] text-white"
                           : "bg-white border border-[#E2E8F0]"
@@ -487,9 +487,9 @@ export const BookingFlowPage: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {currentUser && currentUser.docsStatus !== "Verified" && currentStep < 5 && (
-          <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-xs text-[#0A213F]">
-              <Info size={16} className="text-[#1A6BFF] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-[#EAF2FC] border border-[#DBEAFE] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-xs text-[#172B45]">
+              <Info size={16} className="text-[#2563EB] shrink-0 mt-0.5" />
               <div>
                 <strong>KYC Status: {currentUser.docsStatus}</strong>
                 <p className="text-[#64748B]">
@@ -499,7 +499,7 @@ export const BookingFlowPage: React.FC = () => {
             </div>
             <Link
               to="/verify"
-              className="text-xs font-bold bg-white hover:bg-slate-50 text-[#1A6BFF] border border-blue-200 px-3.5 py-2 rounded-xl shrink-0"
+              className="text-xs font-bold bg-white hover:bg-slate-50 text-[#2563EB] border border-blue-200 px-3.5 py-2 rounded-xl shrink-0"
             >
               Complete KYC Verification
             </Link>
@@ -520,7 +520,7 @@ export const BookingFlowPage: React.FC = () => {
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h1 className="font-heading font-bold text-base sm:text-lg text-[#0A213F] truncate">
+                      <h1 className="font-heading font-bold text-base sm:text-lg text-[#172B45] truncate">
                         {vehicle.model}
                       </h1>
                       <span className="verified-seal">Verified Partner</span>
@@ -531,7 +531,7 @@ export const BookingFlowPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="text-xs text-[#64748B] sm:text-right shrink-0">
-                  <span className="block font-bold text-[#0A213F]">{currentUser?.name}</span>
+                  <span className="block font-bold text-[#172B45]">{currentUser?.name}</span>
                   <span>KYC: {currentUser?.docsStatus}</span>
                 </div>
               </div>
@@ -672,7 +672,7 @@ export const BookingFlowPage: React.FC = () => {
               type="button"
               onClick={handleContinueStep1}
               disabled={!scheduleValidation.valid || availabilityStatus.checking || !availabilityStatus.available}
-              className="w-full py-3.5 bg-[#1A6BFF] hover:bg-[#1557D6] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Continue to Delivery & Points</span>
               <ChevronRight size={15} />
@@ -802,7 +802,7 @@ export const BookingFlowPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleContinueStep2}
-                className="flex-1 py-3 bg-[#1A6BFF] hover:bg-[#1557D6] text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Rental Agreement</span>
                 <ChevronRight size={15} />
@@ -874,7 +874,7 @@ export const BookingFlowPage: React.FC = () => {
                 type="button"
                 disabled={!agreementChecked || !gpsConsentChecked}
                 onClick={handleContinueStep3}
-                className="flex-1 py-3 bg-[#1A6BFF] hover:bg-[#1557D6] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer tabular-nums"
+                className="flex-1 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer tabular-nums"
               >
                 <span>Proceed to Payment ({formatINR(pricing.total)})</span>
                 <ChevronRight size={15} />
@@ -888,7 +888,7 @@ export const BookingFlowPage: React.FC = () => {
           <div className="space-y-6">
             <div>
               <span className="eyebrow-label block mb-1">STEP 04 / 04</span>
-              <h2 className="font-heading font-bold text-xl text-[#0A213F]">
+              <h2 className="font-heading font-bold text-xl text-[#172B45]">
                 UPI Payment & Booking Confirmation
               </h2>
               <p className="text-xs text-[#64748B] mt-1">
@@ -1019,7 +1019,7 @@ export const BookingFlowPage: React.FC = () => {
                       ? "PAYMENT VERIFIED · AWAITING PARTNER ACCEPTANCE"
                       : `RESERVATION CONFIRMED · #${confirmedBooking.booking.id}`}
                   </span>
-                  <h2 className="font-heading font-bold text-xl text-[#0A213F]">
+                  <h2 className="font-heading font-bold text-xl text-[#172B45]">
                     {confirmedBooking.booking.status === "pending_partner_acceptance"
                       ? "Booking Sent to Garage Partner"
                       : "Your Vehicle is Ready for Pickup"}
@@ -1030,12 +1030,12 @@ export const BookingFlowPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <div className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center gap-2 text-xs">
                   <span className="text-[#64748B]">Booking ID:</span>
-                  <strong className="font-mono text-[#0A213F]">{confirmedBooking.booking.id}</strong>
+                  <strong className="font-mono text-[#172B45]">{confirmedBooking.booking.id}</strong>
                   <button
                     type="button"
                     aria-label="Copy Booking ID"
                     onClick={() => void navigator.clipboard?.writeText(confirmedBooking.booking.id)}
-                    className="text-[#1A6BFF] hover:text-[#1557D6] cursor-pointer"
+                    className="text-[#2563EB] hover:text-[#1D4ED8] cursor-pointer"
                   >
                     <Copy size={13} />
                   </button>
@@ -1048,7 +1048,7 @@ export const BookingFlowPage: React.FC = () => {
               <div className="lg:col-span-8 space-y-6">
                 {/* Booking Details */}
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-                  <h3 className="font-heading font-bold text-base text-[#0A213F]">Booking Details</h3>
+                  <h3 className="font-heading font-bold text-base text-[#172B45]">Booking Details</h3>
                   <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                     <img
                       src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
@@ -1057,13 +1057,13 @@ export const BookingFlowPage: React.FC = () => {
                       className="w-full sm:w-36 h-24 rounded-xl object-cover border border-[#E2E8F0] shrink-0"
                     />
                     <div className="space-y-1 text-xs">
-                      <h4 className="font-heading font-bold text-lg text-[#0A213F]">
+                      <h4 className="font-heading font-bold text-lg text-[#172B45]">
                         {vehicle.model}
                       </h4>
                       <p className="text-[#64748B]">
                         {shop.name} · {shop.area}, {shop.city}
                       </p>
-                      <p className="font-semibold text-[#0A213F] tabular-nums pt-1">
+                      <p className="font-semibold text-[#172B45] tabular-nums pt-1">
                         {formatDisplayDateTime(confirmedBooking.booking.pickupAt)} →{" "}
                         {formatDisplayDateTime(confirmedBooking.booking.returnAt)}
                       </p>
@@ -1073,12 +1073,12 @@ export const BookingFlowPage: React.FC = () => {
 
                 {/* Payment Details */}
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-3 text-xs">
-                  <h3 className="font-heading font-bold text-base text-[#0A213F]">Payment Details</h3>
+                  <h3 className="font-heading font-bold text-base text-[#172B45]">Payment Details</h3>
                   <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 flex items-center justify-between">
                     <span className="font-bold text-[#15803D] flex items-center gap-1.5">
                       <CheckCircle2 size={15} /> Rental Payment Paid
                     </span>
-                    <strong className="font-mono text-sm text-[#0A213F]">
+                    <strong className="font-mono text-sm text-[#172B45]">
                       {formatINR(confirmedBooking.booking.total)}
                     </strong>
                   </div>
@@ -1091,7 +1091,7 @@ export const BookingFlowPage: React.FC = () => {
                     </strong>
                   </div>
                   {confirmedBooking.sandboxMode && (
-                    <p className="text-[11px] text-[#1A6BFF] font-medium flex items-center gap-1.5">
+                    <p className="text-[11px] text-[#2563EB] font-medium flex items-center gap-1.5">
                       <Sparkles size={13} /> Processed via RideHub Payment Sandbox (no real charge).
                     </p>
                   )}
@@ -1099,8 +1099,8 @@ export const BookingFlowPage: React.FC = () => {
 
                 {/* Documents Row */}
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2 font-bold text-[#0A213F]">
-                    <FileCheck2 size={16} className="text-[#1A6BFF]" />
+                  <div className="flex items-center gap-2 font-bold text-[#172B45]">
+                    <FileCheck2 size={16} className="text-[#2563EB]" />
                     <span>Identity & Driving Licence Status:</span>
                   </div>
                   <span className="verified-seal">{currentUser?.docsStatus || "Checked"}</span>
@@ -1110,7 +1110,7 @@ export const BookingFlowPage: React.FC = () => {
               {/* Right Column: Next Steps Timeline + Quick Actions matching Screen 15 */}
               <div className="lg:col-span-4 space-y-5">
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
-                  <h3 className="font-heading font-bold text-base text-[#0A213F]">Next Steps</h3>
+                  <h3 className="font-heading font-bold text-base text-[#172B45]">Next Steps</h3>
                   <ol className="space-y-4 text-xs">
                     {[
                       {
@@ -1135,14 +1135,14 @@ export const BookingFlowPage: React.FC = () => {
                         <span
                           className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
                             st.done
-                              ? "bg-[#1A6BFF] text-white"
-                              : "bg-[#F2F6FC] border border-[#DCE6F5] text-[#64748B]"
+                              ? "bg-[#2563EB] text-white"
+                              : "bg-[#F0F6FF] border border-[#DCE6F5] text-[#64748B]"
                           }`}
                         >
                           {st.done ? "✓" : idx + 1}
                         </span>
                         <div>
-                          <p className="font-bold text-[#0A213F]">{st.title}</p>
+                          <p className="font-bold text-[#172B45]">{st.title}</p>
                           <p className="text-[#64748B] mt-0.5">{st.desc}</p>
                         </div>
                       </li>
@@ -1151,11 +1151,11 @@ export const BookingFlowPage: React.FC = () => {
                 </div>
 
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-xs space-y-3">
-                  <h3 className="font-heading font-bold text-sm text-[#0A213F]">Quick Actions</h3>
+                  <h3 className="font-heading font-bold text-sm text-[#172B45]">Quick Actions</h3>
                   <button
                     type="button"
                     onClick={() => navigate("/rides")}
-                    className="w-full py-3 bg-[#1A6BFF] hover:bg-[#1557D6] text-white font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>View My Rides & Active Meter</span>
                     <ChevronRight size={15} />
@@ -1163,13 +1163,13 @@ export const BookingFlowPage: React.FC = () => {
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <Link
                       to={`/rides/${confirmedBooking.booking.id}/inspect/pickup`}
-                      className="py-2 px-2.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl font-semibold text-[#0A213F] text-center"
+                      className="py-2 px-2.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl font-semibold text-[#172B45] text-center"
                     >
                       Pickup Inspect
                     </Link>
                     <Link
                       to={`/shop/${shop.id}`}
-                      className="py-2 px-2.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl font-semibold text-[#0A213F] text-center flex items-center justify-center gap-1"
+                      className="py-2 px-2.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl font-semibold text-[#172B45] text-center flex items-center justify-center gap-1"
                     >
                       <Phone size={12} /> Contact Hub
                     </Link>

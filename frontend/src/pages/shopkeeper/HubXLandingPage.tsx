@@ -146,7 +146,7 @@ export const HubXLandingPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
       {/* Hero Banner */}
-      <section className="relative bg-[#0A213F] text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-md">
+      <section className="relative bg-[#0F172A] text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
         <img
           src="/images/hero-mountains.jpg"
           alt=""
@@ -191,8 +191,8 @@ export const HubXLandingPage: React.FC = () => {
               </button>
             )}
 
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 px-3 py-2">
-              <Lock size={14} className="text-[#16A34A]" /> Partner portals require role approval
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-200 px-3 py-2">
+              <Lock size={14} className="text-[#93C5FD]" /> Partner portals require role approval
             </span>
           </div>
         </div>
@@ -211,20 +211,20 @@ export const HubXLandingPage: React.FC = () => {
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-green-50 text-[#16A34A] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#EAF2FC] text-[#2563EB] flex items-center justify-center">
             <TrendingUp size={20} />
           </div>
-          <h2 className="font-heading font-bold text-base text-[#0F172A]">Live Revenue & Fleet Control</h2>
+          <h2 className="font-heading font-bold text-base text-[#172B45]">Live Revenue & Fleet Control</h2>
           <p className="text-xs text-[#64748B] leading-relaxed">
             Accept pickup handovers, adjust maintenance blocks, inspect vehicle condition trails, and monitor fleet telemetry per branch.
           </p>
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] shadow-xs space-y-2">
-          <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0F172A] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#F0F6FF] text-[#172B45] flex items-center justify-center">
             <Sparkles size={20} />
           </div>
-          <h2 className="font-heading font-bold text-base text-[#0F172A]">Gemini AI Fleet Intelligence</h2>
+          <h2 className="font-heading font-bold text-base text-[#172B45]">Gemini AI Fleet Intelligence</h2>
           <p className="text-xs text-[#64748B] leading-relaxed">
             Real-time rate suggestions and customer sentiment summaries grounded strictly in your actual garage inventory.
           </p>
@@ -279,8 +279,8 @@ export const HubXLandingPage: React.FC = () => {
 
                   <ul className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
                     {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2 text-xs text-[#0F172A]">
-                        <Check size={14} className="text-[#16A34A] shrink-0 mt-0.5" />
+                      <li key={feat} className="flex items-start gap-2 text-xs text-[#172B45]">
+                        <Check size={14} className="text-[#2563EB] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}

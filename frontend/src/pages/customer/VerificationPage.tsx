@@ -77,7 +77,7 @@ export const VerificationPage: React.FC = () => {
               <CheckCircle2 size={13} /> Verified (+150 Points Credited)
             </span>
           ) : currentUser.docsStatus === "Under Review" ? (
-            <span className="inline-flex items-center gap-1.5 bg-[#1A6BFF] text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm">
+            <span className="inline-flex items-center gap-1.5 bg-[#2563EB] text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm">
               <Clock size={13} /> Under Admin Review
             </span>
           ) : currentUser.docsStatus === "Rejected" ? (
@@ -125,7 +125,7 @@ export const VerificationPage: React.FC = () => {
                     key={step.num}
                     className={`p-3.5 rounded-2xl border flex items-center gap-3 ${
                       step.active
-                        ? "bg-[#EFF6FF] border-[#1A6BFF]"
+                        ? "bg-[#EAF2FC] border-[#2563EB]"
                         : step.done
                           ? "bg-green-50/70 border-green-200"
                           : "bg-[#F8FAFC] border-[#E2E8F0]"
@@ -134,7 +134,7 @@ export const VerificationPage: React.FC = () => {
                     <div
                       className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${
                         step.active
-                          ? "bg-[#1A6BFF] text-white"
+                          ? "bg-[#2563EB] text-white"
                           : step.done
                             ? "bg-[#16A34A] text-white"
                             : "bg-white border border-[#E2E8F0] text-[#64748B]"
@@ -143,7 +143,7 @@ export const VerificationPage: React.FC = () => {
                       {step.done ? <CheckCircle2 size={16} /> : <Icon size={16} />}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-heading font-bold text-xs text-[#0A213F]">{step.title}</p>
+                      <p className="font-heading font-bold text-xs text-[#172B45]">{step.title}</p>
                       <p className="text-[11px] text-[#64748B] truncate">{step.sub}</p>
                     </div>
                   </div>
@@ -151,9 +151,9 @@ export const VerificationPage: React.FC = () => {
               })}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F2F6FC] border border-[#DCE6F5] space-y-2 text-xs">
-              <div className="flex items-center gap-2 font-bold text-[#0A213F]">
-                <Lock size={14} className="text-[#1A6BFF]" />
+            <div className="p-4 rounded-2xl bg-[#F0F6FF] border border-[#DCE6F5] space-y-2 text-xs">
+              <div className="flex items-center gap-2 font-bold text-[#172B45]">
+                <Lock size={14} className="text-[#2563EB]" />
                 <span>Your documents stay protected</span>
               </div>
               <p className="text-[11px] text-[#475569] leading-relaxed">
@@ -170,7 +170,7 @@ export const VerificationPage: React.FC = () => {
           <form onSubmit={handleSubmitKyc} className="lg:col-span-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
               <div>
-                <h2 className="font-heading font-bold text-lg sm:text-xl text-[#0A213F]">
+                <h2 className="font-heading font-bold text-lg sm:text-xl text-[#172B45]">
                   Upload Required Documents
                 </h2>
                 <p className="text-xs text-[#64748B]">
@@ -179,7 +179,7 @@ export const VerificationPage: React.FC = () => {
               </div>
               <Link
                 to="/explore"
-                className="text-xs font-bold text-[#1A6BFF] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
               >
                 <span>Browse Fleet</span>
                 <ArrowRight size={13} />
@@ -217,11 +217,11 @@ export const VerificationPage: React.FC = () => {
             <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#1A6BFF] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#EAF2FC] text-[#2563EB] flex items-center justify-center shrink-0">
                     <FileCheck2 size={18} />
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-sm text-[#0A213F]">
+                    <h3 className="font-heading font-bold text-sm text-[#172B45]">
                       1. Driving Licence <span className="text-[#DC2626]">*</span>
                     </h3>
                     <p className="text-xs text-[#64748B]">
@@ -244,7 +244,7 @@ export const VerificationPage: React.FC = () => {
                   className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer ${
                     dlFile
                       ? "bg-green-50 border-green-200 text-[#15803D]"
-                      : "bg-white hover:bg-blue-50 border-[#E2E8F0] hover:border-[#1A6BFF] text-[#0A213F]"
+                      : "bg-white hover:bg-blue-50 border-[#E2E8F0] hover:border-[#2563EB] text-[#172B45]"
                   }`}
                 >
                   {dlFile ? <CheckCircle2 size={14} /> : <Upload size={14} />}
@@ -267,7 +267,7 @@ export const VerificationPage: React.FC = () => {
                   value={dlNumber}
                   onChange={(e) => setDlNumber(e.target.value)}
                   placeholder="e.g. GA01-20210012345"
-                  className="w-full px-3 py-2 bg-white border border-[#E2E8F0] rounded-lg text-xs font-mono text-[#0A213F]"
+                  className="w-full px-3 py-2 bg-white border border-[#E2E8F0] rounded-lg text-xs font-mono text-[#172B45]"
                 />
               </div>
             </div>
@@ -275,11 +275,11 @@ export const VerificationPage: React.FC = () => {
             {/* Document Item 2: Masked Govt ID */}
             <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#1A6BFF] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF2FC] text-[#2563EB] flex items-center justify-center shrink-0">
                   <ShieldCheck size={18} />
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-sm text-[#0A213F]">
+                  <h3 className="font-heading font-bold text-sm text-[#172B45]">
                     2. Government ID (Masked Aadhaar / Passport / Voter ID){" "}
                     <span className="text-[#DC2626]">*</span>
                   </h3>
@@ -303,7 +303,7 @@ export const VerificationPage: React.FC = () => {
                 className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer ${
                   idFile
                     ? "bg-green-50 border-green-200 text-[#15803D]"
-                    : "bg-white hover:bg-blue-50 border-[#E2E8F0] hover:border-[#1A6BFF] text-[#0A213F]"
+                    : "bg-white hover:bg-blue-50 border-[#E2E8F0] hover:border-[#2563EB] text-[#172B45]"
                 }`}
               >
                 {idFile ? <CheckCircle2 size={14} /> : <Upload size={14} />}
@@ -320,7 +320,7 @@ export const VerificationPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-3 bg-[#1A6BFF] hover:bg-[#1557D6] disabled:opacity-50 text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-heading font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-xs"
               >
                 <FileCheck2 size={16} />
                 <span>
