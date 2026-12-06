@@ -28,21 +28,11 @@ export const Navbar: React.FC = () => {
   const { currentUser, activeRole, bookings, logout } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   const currentRoute = location.pathname;
   const isHeroRoute = currentRoute === "/";
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -104,12 +94,8 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`${
-        isHeroRoute
-          ? isScrolled
-            ? "fixed top-0 inset-x-0 bg-[#0F172A]/92 backdrop-blur-md border-b border-white/10 shadow-sm"
-            : "fixed top-0 inset-x-0 bg-gradient-to-b from-[#0F172A]/65 via-[#0F172A]/25 to-transparent border-b border-white/10"
-          : "sticky top-0 bg-[#0F172A]/92 backdrop-blur-md border-b border-white/10"
-      } z-40 text-white transition-colors duration-200`}
+        isHeroRoute ? "fixed top-0 inset-x-0" : "sticky top-0"
+      } bg-[#0F172A]/35 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.08)] z-40 text-white`}
     >
       <div className="w-full px-3 sm:px-5 lg:px-6">
         <div className="flex items-center justify-between h-16 gap-3">

@@ -5,7 +5,8 @@ import { HeroBackground } from "../../components/hero/HeroBackground";
 import { HeroContent } from "../../components/hero/HeroContent";
 import { TrustIndicators } from "../../components/hero/TrustIndicators";
 import { SearchBookingPanel } from "../../components/common/SearchBookingPanel";
-import { ArrowRight, ArrowLeft, Car, Star, MapPin, CheckCircle2, Clock } from "lucide-react";
+import { ArrowRight, ArrowLeft, Star, CheckCircle2 } from "lucide-react";
+import { RideHubAppPlayer } from "../../components/hero/RideHubAppAnimation";
 
 const TESTIMONIALS = [
   {
@@ -224,61 +225,9 @@ export const LandingPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Front Phone: Live Ride Card Mockup */}
-              <div className="w-52 sm:w-56 rounded-[34px] bg-[#FFFFFF] text-[#172B45] p-4 border-[5px] border-[#172B45] shadow-2xl rotate-2 flex flex-col justify-between aspect-[9/17]">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-[10px] font-bold text-[#52677F] px-1">
-                    <span>9:41</span>
-                    <span className="w-12 h-3 rounded-full bg-[#172B45]" />
-                    <span className="text-[#16A34A]">5G</span>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-1">
-                    <div>
-                      <p className="font-heading font-bold text-sm leading-tight">Hi, Traveler</p>
-                      <p className="text-[10px] text-[#52677F]">Ready for pickup</p>
-                    </div>
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-green-50 text-[#16A34A] border border-green-200">
-                      ● Live
-                    </span>
-                  </div>
-
-                  {/* Active Route Mini-Card */}
-                  <div className="p-3 rounded-2xl bg-[#EAF2FC] border border-[#D4E1F0] space-y-2">
-                    <div className="flex items-start gap-2">
-                      <MapPin size={13} className="text-[#2563EB] shrink-0 mt-0.5" />
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold text-[#172B45] truncate">Panaji Hub</p>
-                        <p className="text-[9px] text-[#52677F] truncate">→ Calangute Beach</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-[10px] pt-1 border-t border-[#D4E1F0]">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#2563EB]">
-                        <Clock size={11} /> 12 mins away
-                      </span>
-                      <span className="font-bold text-[#172B45]">₹499</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <Link
-                      to="/rides"
-                      className="p-2.5 rounded-xl bg-[#2563EB] text-white text-center space-y-1 hover:bg-[#1D4ED8] transition-colors"
-                    >
-                      <Car size={15} className="mx-auto" />
-                      <span className="block text-[10px] font-bold">Book Ride</span>
-                    </Link>
-                    <Link
-                      to="/rides"
-                      className="p-2.5 rounded-xl bg-[#F8FBFF] border border-[#D4E1F0] text-center space-y-1 hover:bg-[#EAF2FC] transition-colors"
-                    >
-                      <MapPin size={15} className="mx-auto text-[#2563EB]" />
-                      <span className="block text-[10px] font-bold text-[#172B45]">My Rides</span>
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="mx-auto w-16 h-1 rounded-full bg-[#D4E1F0]" />
+              {/* Front Phone: Remotion-Animated Live Ride Flow */}
+              <div className="w-52 sm:w-56 rounded-[34px] bg-[#FFFFFF] overflow-hidden border-[5px] border-[#172B45] shadow-2xl rotate-2 aspect-[9/17]">
+                <RideHubAppPlayer />
               </div>
             </div>
           </div>
