@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Sparkles, X, Send, StopCircle, User, AlertCircle } from "lucide-react";
+import { X, Send, StopCircle, User, AlertCircle } from "lucide-react";
 import { streamAssistantReply } from "../../api/ai";
 
 interface Message {
@@ -144,12 +144,14 @@ export const AiAssistantDrawer: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] backdrop-blur-md text-[#172B45] w-12 h-12 sm:w-auto sm:h-auto sm:pl-2 sm:pr-4 sm:py-2 rounded-full shadow-[0_10px_28px_rgba(37,99,235,0.22)] border border-[#D4E1F0] flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5 cursor-pointer group"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] backdrop-blur-md text-[#172B45] w-12 h-12 sm:w-auto sm:h-auto sm:pl-1.5 sm:pr-4 sm:py-1.5 rounded-2xl shadow-[0_10px_28px_rgba(37,99,235,0.24)] border border-[#D4E1F0] flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5 cursor-pointer group"
           aria-label="Open RideHub AI Assistant"
         >
-          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
-            <Sparkles className="w-4 h-4" />
-          </span>
+          <img
+            src="/chatbot-logo.png"
+            alt=""
+            className="w-9 h-9 rounded-xl object-contain group-hover:scale-105 transition-transform shrink-0"
+          />
           <span className="hidden sm:flex items-center gap-1.5">
             <span className="font-heading font-bold text-xs text-[#172B45]">RideHub AI</span>
             <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#DBEAFE] text-[#2563EB]">
@@ -174,9 +176,11 @@ export const AiAssistantDrawer: React.FC = () => {
             }}
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/15 text-white flex items-center justify-center border border-white/20">
-                <Sparkles className="w-4 h-4" />
-              </div>
+              <img
+                src="/chatbot-logo.png"
+                alt=""
+                className="w-9 h-9 rounded-xl object-contain shadow-xs shrink-0"
+              />
               <div>
                 <h3 className="font-heading font-bold text-sm">RideHub Concierge</h3>
                 <p className="text-[11px] text-blue-100">Routes, fares, KYC &amp; trip support</p>
@@ -210,9 +214,11 @@ export const AiAssistantDrawer: React.FC = () => {
                 }`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-7 h-7 rounded-full bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 border border-[#D4E1F0] mt-0.5">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </div>
+                  <img
+                    src="/chatbot-logo.png"
+                    alt=""
+                    className="w-7 h-7 rounded-lg object-contain shrink-0 mt-0.5"
+                  />
                 )}
 
                 <div
