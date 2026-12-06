@@ -282,38 +282,38 @@ export const RentalsLandingPage: React.FC = () => {
         </div>
       </PageBanner>
 
-      {/* 4 Value Pillars below search */}
+      {/* 4 Value Pillars below search matching 11.png */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {[
             {
               icon: ShieldCheck,
               title: "Verified Vehicles",
-              desc: "Inspected, insured & well-maintained partner fleets",
+              desc: "Inspected, insured & well-maintained",
             },
             {
               icon: Repeat,
               title: "Flexible Plans",
-              desc: "Hourly, Daily & Weekly self-drive options",
+              desc: "Hourly, Daily & Weekly rentals",
             },
             {
               icon: IndianRupee,
               title: "Transparent Pricing",
-              desc: "Capped daily rates & clear escrow deposits",
+              desc: "No hidden charges",
             },
             {
               icon: Headphones,
               title: "24×7 Support",
-              desc: "Live trip meter & roadside emergency desk",
+              desc: "We're always here to help",
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs flex flex-col items-center space-y-2.5"
+                className="p-4 flex flex-col items-center space-y-2.5"
               >
-                <div className="w-12 h-12 rounded-full bg-[#EFF6FF] text-[#1A6BFF] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[#DBEAFE] text-[#1A6BFF] flex items-center justify-center shadow-xs">
                   <Icon size={22} />
                 </div>
                 <h2 className="font-heading font-bold text-sm text-[#0A213F]">{item.title}</h2>

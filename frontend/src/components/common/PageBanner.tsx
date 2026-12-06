@@ -34,13 +34,13 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         src="/images/hero-mountains.jpg"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-75 pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
       />
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(7,24,48,0.82) 0%, rgba(10,33,63,0.58) 55%, rgba(242,246,252,1) 100%)",
+            "linear-gradient(180deg, rgba(7,24,48,0.52) 0%, rgba(10,33,63,0.22) 55%, rgba(242,246,252,1) 100%)",
         }}
       />
 

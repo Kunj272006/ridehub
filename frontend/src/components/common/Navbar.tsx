@@ -80,18 +80,6 @@ export const Navbar: React.FC = () => {
               badge: currentUser && activeRidesCount > 0 ? `${activeRidesCount}` : undefined,
             },
             { label: "Rentals", route: "/rentals", icon: Bike },
-            { label: "Explore Fleet", route: "/explore", icon: MapPin },
-            {
-              label: "Verify KYC",
-              route: "/verify",
-              icon: FileCheck2,
-              badge:
-                currentUser && currentUser.docsStatus === "Verified"
-                  ? "Verified"
-                  : currentUser && currentUser.docsStatus === "Under Review"
-                    ? "Review"
-                    : undefined,
-            },
             { label: "For Partners", route: "/hubx", icon: Store },
           ];
 
@@ -103,7 +91,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#081C38]/95 backdrop-blur-md border-b border-white/10 text-white">
+    <header className="sticky top-0 z-40 bg-[#081C38]/82 backdrop-blur-md border-b border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Logo */}
@@ -123,23 +111,31 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          {/* Center Desktop Navigation (>= 1024px) */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 min-w-0 h-full">
+          {/* Center Desktop Navigation (>= 1024px) matching 1.png-15.png */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 min-w-0 h-full">
             {navLinks.map((link) => {
               const isActive =
                 link.route === "/"
                   ? currentRoute === "/"
-                  : link.route === "/dashboard"
-                    ? currentRoute === "/dashboard"
-                    : currentRoute.startsWith(link.route);
+                  : link.route === "/rentals"
+                    ? ["/rentals", "/explore", "/vehicle", "/book", "/shop"].some((p) =>
+                        currentRoute.startsWith(p)
+                      )
+                    : link.route === "/rides"
+                      ? ["/rides", "/saved-places", "/payment-methods", "/preferences"].some((p) =>
+                          currentRoute.startsWith(p)
+                        )
+                      : link.route === "/dashboard"
+                        ? currentRoute === "/dashboard"
+                        : currentRoute.startsWith(link.route);
               return (
                 <Link
                   key={link.route}
                   to={link.route}
-                  className={`h-full px-3.5 text-xs xl:text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
+                  className={`h-full px-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
                     isActive
                       ? "border-[#3B82F6] text-white font-semibold"
-                      : "border-transparent text-slate-300 hover:text-white"
+                      : "border-transparent text-slate-200/90 hover:text-white"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -178,30 +174,13 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => setAccountMenuOpen((o) => !o)}
                   aria-expanded={accountMenuOpen}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                  aria-label="Open account menu"
+                  className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#1A6BFF] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#1A6BFF] text-white flex items-center justify-center text-xs font-bold shrink-0">
                     {currentUser.name.charAt(0).toUpperCase()}
                   </div>
-                  <div className="text-left leading-tight">
-                    <p className="text-xs font-semibold text-white max-w-[110px] truncate">
-                      {currentUser.name}
-                    </p>
-                    <p className="text-[10px] text-blue-200 tabular-nums">
-                      {currentUser.points} pts · <span className="capitalize">{currentUser.role}</span>
-                    </p>
-                  </div>
-                  <ChevronDown size={14} className="text-slate-300" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  aria-label="Sign out of RideHub"
-                  className="px-3 py-1.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-red-500/20 border border-white/15 rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                >
-                  <LogOut size={13} />
-                  <span>Sign Out</span>
+                  <ChevronDown size={14} className="text-slate-200" />
                 </button>
 
                 {accountMenuOpen && (
@@ -226,6 +205,18 @@ export const Navbar: React.FC = () => {
                         <ShieldCheck size={14} className="text-[#1A6BFF]" /> Admin Console
                       </Link>
                     )}
+                    <Link
+                      to="/explore"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                    >
+                      <MapPin size={14} className="text-[#1A6BFF]" /> Explore Fleet
+                    </Link>
+                    <Link
+                      to="/verify"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
+                    >
+                      <FileCheck2 size={14} className="text-[#1A6BFF]" /> Verify KYC
+                    </Link>
                     <Link
                       to="/rides"
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold hover:bg-[#F2F6FC]"
@@ -278,7 +269,7 @@ export const Navbar: React.FC = () => {
                 </Link>
                 <Link
                   to="/auth"
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#1A6BFF] hover:bg-[#1557D6] rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 text-xs font-bold text-white bg-[#1A6BFF] hover:bg-[#1557D6] rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5 shadow-sm"
                 >
                   <span>Get Started</span>
                   <ArrowRight size={13} />
