@@ -28,10 +28,21 @@ export const Navbar: React.FC = () => {
   const { currentUser, activeRole, bookings, logout } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   const currentRoute = location.pathname;
+  const isHeroRoute = currentRoute === "/";
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -91,7 +102,15 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#081C38]/82 backdrop-blur-md border-b border-white/10 text-white">
+    <header
+      className={`${
+        isHeroRoute
+          ? isScrolled
+            ? "fixed top-0 inset-x-0 bg-[#0F172A]/92 backdrop-blur-md border-b border-white/10 shadow-sm"
+            : "fixed top-0 inset-x-0 bg-gradient-to-b from-[#0F172A]/65 via-[#0F172A]/25 to-transparent border-b border-white/10"
+          : "sticky top-0 bg-[#0F172A]/92 backdrop-blur-md border-b border-white/10"
+      } z-40 text-white transition-colors duration-200`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Logo */}
@@ -165,8 +184,11 @@ export const Navbar: React.FC = () => {
                   className="relative p-2 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <Bell size={18} />
-                  {(activeRidesCount > 0 || currentUser.docsStatus === "Not Uploaded") && (
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#22C55E] ring-2 ring-[#081C38]" />
+                  {activeRidesCount > 0 && (
+                    <span
+                      aria-label={`${activeRidesCount} active bookings`}
+                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#22C55E] ring-2 ring-[#0F172A]"
+                    />
                   )}
                 </Link>
 

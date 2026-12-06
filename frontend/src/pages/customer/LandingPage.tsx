@@ -1,44 +1,36 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SearchState } from "../../types";
+import { HeroBackground } from "../../components/hero/HeroBackground";
+import { HeroContent } from "../../components/hero/HeroContent";
+import { TrustIndicators } from "../../components/hero/TrustIndicators";
 import { SearchBookingPanel } from "../../components/common/SearchBookingPanel";
-import {
-  ArrowRight,
-  ArrowLeft,
-  ShieldCheck,
-  Zap,
-  Headphones,
-  Leaf,
-  Car,
-  KeyRound,
-  Star,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, ArrowLeft, Car, KeyRound, Star, MapPin } from "lucide-react";
 
 const TESTIMONIALS = [
   {
     name: "Aman Rawat",
     city: "Dehradun",
     quote:
-      "Smooth ride, professional driver and on-time service. RideHub makes weekend mountain trips stress-free.",
+      "Smooth pickup on Rajpur Road, spotless vehicle, and quick digital verification before heading to Mussoorie.",
   },
   {
     name: "Riya Sharma",
-    city: "Delhi",
+    city: "Goa · Panaji",
     quote:
-      "Rented a bike for my weekend trip to Mussoorie. Great experience and well-maintained vehicle.",
+      "Booked a Hunter 350 for our coastal ride. Clear pricing upfront and transparent walkaround inspection.",
   },
   {
     name: "Karan Negi",
-    city: "Rishikesh",
+    city: "Bengaluru",
     quote:
-      "Reliable, easy to use and perfect for spontaneous travel plans. Highly recommended!",
+      "Fast OTP sign-in and easy hour-by-hour scheduling. Perfect for short city hops and weekend plans.",
   },
   {
     name: "Neha Gupta",
-    city: "Goa · Candolim",
+    city: "Rishikesh",
     quote:
-      "Doorstep Activa 6G delivery right to our beach stay, plus transparent digital inspection clarity.",
+      "Trusted hubs and straightforward booking steps without hidden charges or last-minute surprises.",
   },
 ];
 
@@ -65,126 +57,53 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-14 pb-16">
-      {/* 1. Screen 1 Bright Twilight Hero Banner + 2-Tab Search + 4-Item Inline Strip */}
-      <section className="relative overflow-hidden text-white pt-10 sm:pt-14 pb-8 px-4 sm:px-6 lg:px-8">
-        <img
-          src="/images/hero-mountains.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(7,24,48,0.58) 0%, rgba(7,24,48,0.22) 52%, rgba(7,24,48,0.06) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-44 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(242,246,252,0) 0%, rgba(242,246,252,0.88) 72%, rgba(242,246,252,1) 100%)",
-          }}
-        />
+    <div className="space-y-16 pb-16">
+      {/* 1. Cinematic Full-Width Himalayan Hero (85–95vh) */}
+      <section className="relative min-h-[88vh] flex flex-col justify-center bg-[#0F172A] text-white pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <HeroBackground />
 
-        <div className="max-w-6xl mx-auto relative z-10 space-y-8">
-          <div className="max-w-xl space-y-2.5 pt-2">
-            <span className="eyebrow-label-dark block text-blue-100/95">TRAVEL BEYOND ROUTINES</span>
-            <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.06] text-white drop-shadow-sm">
-              Go where life
-              <br />
-              takes <span className="text-[#22C55E]">you.</span>
-            </h1>
-            <p className="text-white/95 text-sm sm:text-base max-w-md leading-relaxed drop-shadow-xs">
-              Rides for today. Vehicles for tomorrow. Discover a premium way to move, travel and explore.
-            </p>
-          </div>
-
+        <div className="max-w-7xl w-full mx-auto relative z-10 space-y-7">
+          <HeroContent />
           <SearchBookingPanel onSearch={handleSearchSubmit} />
-
-          {/* 4-Column Inline Value Strip directly matching 1.png */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-slate-300/70 pt-3 text-[#0A213F]">
-            {[
-              {
-                icon: Zap,
-                title: "Flexible Options",
-                sub: "Ride or self-drive, your call.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Trusted & Verified",
-                sub: "Safe journeys, always.",
-              },
-              {
-                icon: Headphones,
-                title: "Travel Support",
-                sub: "Here when you need us.",
-              },
-              {
-                icon: Leaf,
-                title: "Explore More",
-                sub: "Cars, bikes and more.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="flex items-center gap-3 px-2 lg:px-5 first:lg:pl-2"
-                >
-                  <div className="w-9 h-9 rounded-full bg-white/80 text-[#0A213F] flex items-center justify-center shrink-0 shadow-xs">
-                    <Icon size={17} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-heading font-bold text-xs sm:text-sm text-[#0A213F] truncate">
-                      {item.title}
-                    </p>
-                    <p className="text-[11px] text-[#475569] truncate">{item.sub}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <TrustIndicators />
         </div>
       </section>
 
-      {/* 2. Journeys for every plan (3 Scenic Photo Cards matching 1.png) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      {/* 2. Journeys for every plan */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="eyebrow-label block mb-1">EXPLORE YOUR WAY</span>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0A213F]">
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">
               Journeys for every plan.
             </h2>
           </div>
           <Link
             to="/explore"
-            className="text-xs sm:text-sm font-bold text-[#1A6BFF] hover:text-[#1557D6] inline-flex items-center gap-1.5"
+            className="text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1.5"
           >
             <span>Explore all options</span>
             <ArrowRight size={15} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
               title: "City Travel",
-              subtitle: "For the everyday.",
+              subtitle: "For effortless metro and daily hops.",
               image: "/images/journey-city.jpg",
               to: "/explore?type=scooty",
             },
             {
               title: "Weekend Getaways",
-              subtitle: "Short trips, bigger stories.",
+              subtitle: "Mountain passes and coastal roads.",
               image: "/images/journey-weekend.jpg",
               to: "/explore?type=bike",
             },
             {
               title: "Long Drives",
-              subtitle: "For the road that goes on.",
+              subtitle: "Open highways and self-drive SUVs.",
               image: "/images/journey-longdrive.jpg",
               to: "/explore?type=car",
             },
@@ -192,14 +111,15 @@ export const LandingPage: React.FC = () => {
             <Link
               key={card.title}
               to={card.to}
-              className="group relative rounded-2xl overflow-hidden aspect-[16/10] shadow-md block border border-white/70"
+              className="group relative rounded-2xl overflow-hidden aspect-[16/10] shadow-md block border border-[#E2E8F0]"
             >
               <img
                 src={card.image}
                 alt={card.title}
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071830]/88 via-[#071830]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3 text-white">
                 <div>
                   <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">
@@ -207,8 +127,8 @@ export const LandingPage: React.FC = () => {
                   </h3>
                   <p className="text-xs text-slate-200 mt-0.5">{card.subtitle}</p>
                 </div>
-                <span className="w-8 h-8 rounded-full bg-white/15 group-hover:bg-[#1A6BFF] border border-white/40 text-white flex items-center justify-center shrink-0 transition-colors">
-                  <ArrowRight size={14} />
+                <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-[#2563EB] border border-white/35 text-white flex items-center justify-center shrink-0 transition-colors">
+                  <ArrowRight size={15} />
                 </span>
               </div>
             </Link>
@@ -216,136 +136,114 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. The RideHub App Section (Frost Sky Card + Play/App Store + Dual iPhones matching 1.png) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. Mobile Experience Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className="rounded-3xl border border-[#DCE6F5] px-8 sm:px-12 py-8 sm:py-10 overflow-hidden relative shadow-sm"
+          className="rounded-2xl border border-[#E2E8F0] px-8 sm:px-12 py-10 overflow-hidden relative shadow-xs"
           style={{
-            background: "linear-gradient(135deg, #DCE8FA 0%, #EEF4FD 52%, #FFFFFF 100%)",
+            background: "linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 55%, #FFFFFF 100%)",
           }}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#0A213F]">
-                The <span className="text-[#1A6BFF]">RideHub</span> App
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0F172A]">
+                The <span className="text-[#2563EB]">RideHub</span> App Experience
               </h2>
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed max-w-sm">
-                Plan, book and manage your trips — anytime, anywhere.
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-md">
+                Plan routes, verify documents once, and manage every booking in real time across desktop and mobile.
               </p>
-
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to="/explore"
-                  className="bg-[#0A1322] hover:bg-[#162236] text-white px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-sm transition-colors"
+                  className="px-5 py-2.5 bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors inline-flex items-center gap-2"
                 >
-                  <span className="text-lg leading-none">▶</span>
-                  <span className="text-left leading-tight">
-                    <span className="block text-[9px] uppercase tracking-wider text-slate-300">
-                      Get it on
-                    </span>
-                    <span className="block text-xs font-bold">Google Play</span>
-                  </span>
+                  <span>Explore Fleet</span>
+                  <ArrowRight size={15} />
                 </Link>
                 <Link
                   to="/rentals"
-                  className="bg-[#0A1322] hover:bg-[#162236] text-white px-4 py-2 rounded-xl flex items-center gap-2.5 shadow-sm transition-colors"
+                  className="px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0F172A] border border-[#E2E8F0] text-xs sm:text-sm font-semibold rounded-xl transition-colors inline-flex items-center gap-2"
                 >
-                  <span className="text-base leading-none"></span>
-                  <span className="text-left leading-tight">
-                    <span className="block text-[9px] text-slate-300">Download on the</span>
-                    <span className="block text-xs font-bold">App Store</span>
-                  </span>
+                  <span>Plan a Rental</span>
                 </Link>
               </div>
             </div>
 
-            {/* Dual Overlapping Angled iPhones matching 1.png */}
             <div className="lg:col-span-6 flex items-center justify-center lg:justify-end gap-4 sm:gap-5">
-              <div className="w-40 sm:w-44 rounded-[30px] bg-gradient-to-b from-[#0A213F] to-[#061326] text-white p-4 border-4 border-[#071830] shadow-2xl -rotate-6 hidden sm:flex flex-col justify-between aspect-[9/16]">
-                <div className="flex items-center justify-between text-[9px] font-semibold text-slate-300 px-1">
-                  <span>9:41</span>
-                  <span className="w-10 h-1.5 rounded-full bg-black/50" />
-                  <span>•••</span>
-                </div>
-                <div className="flex flex-col items-center text-center space-y-2">
-                  <div className="w-11 h-11 rounded-2xl bg-[#1A6BFF] flex items-center justify-center shadow-lg shadow-blue-600/35">
+              <div className="w-40 sm:w-44 rounded-[28px] bg-[#0F172A] text-white p-4 border-4 border-slate-900 shadow-xl -rotate-3 hidden sm:flex flex-col justify-between aspect-[9/16]">
+                <div className="mx-auto w-12 h-1 rounded-full bg-white/20" />
+                <div className="flex flex-col items-center text-center space-y-2.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#2563EB] flex items-center justify-center">
                     <MapPin size={22} className="text-white" />
                   </div>
-                  <p className="font-heading font-extrabold text-lg tracking-tight">RideHub®</p>
+                  <p className="font-heading font-bold text-lg tracking-tight">RideHub</p>
                 </div>
-                <div className="mx-auto w-12 h-1 rounded-full bg-white/30" />
+                <div className="mx-auto w-12 h-1 rounded-full bg-white/25" />
               </div>
 
-              <div className="w-48 sm:w-52 rounded-[30px] bg-white text-[#0A213F] p-4 border-4 border-[#1E293B] shadow-2xl rotate-6 flex flex-col justify-between aspect-[9/16]">
+              <div className="w-48 sm:w-52 rounded-[28px] bg-white text-[#0F172A] p-4 border-4 border-[#0F172A] shadow-xl rotate-3 flex flex-col justify-between aspect-[9/16]">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-[9px] font-bold text-[#64748B] px-1">
+                  <div className="flex items-center justify-between text-[10px] font-semibold text-[#64748B]">
                     <span>9:41</span>
-                    <span className="w-10 h-1.5 rounded-full bg-slate-900" />
-                    <span>5G</span>
+                    <span className="text-[#16A34A]">● Verified</span>
                   </div>
-                  <p className="font-heading font-bold text-xs sm:text-sm leading-snug pt-1">
-                    Hello, Traveler 👋
-                    <span className="block text-[#64748B] font-normal text-[11px] mt-0.5">
-                      Where are you going?
+                  <p className="font-heading font-bold text-sm leading-snug pt-1">
+                    Ready to travel
+                    <span className="block text-[#64748B] font-normal text-xs mt-0.5">
+                      Choose your ride mode
                     </span>
                   </p>
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <Link
                       to="/rides"
-                      className="p-2.5 rounded-xl bg-[#EFF6FF] border border-blue-200 text-center space-y-1 hover:bg-blue-100 transition-colors"
+                      className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-center space-y-1 hover:bg-blue-100 transition-colors"
                     >
-                      <Car size={16} className="mx-auto text-[#1A6BFF]" />
-                      <span className="block text-[10px] font-bold text-[#0A213F] leading-tight">
-                        Book a Ride
-                      </span>
-                      <span className="block text-[8px] text-[#64748B]">With a driver</span>
+                      <Car size={16} className="mx-auto text-[#2563EB]" />
+                      <span className="block text-[10px] font-bold text-[#0F172A]">Book Ride</span>
                     </Link>
                     <Link
                       to="/rentals"
-                      className="p-2.5 rounded-xl bg-green-50 border border-green-200 text-center space-y-1 hover:bg-green-100 transition-colors"
+                      className="p-2.5 rounded-xl bg-slate-50 border border-[#E2E8F0] text-center space-y-1 hover:bg-slate-100 transition-colors"
                     >
-                      <KeyRound size={16} className="mx-auto text-[#16A34A]" />
-                      <span className="block text-[10px] font-bold text-[#0A213F] leading-tight">
-                        Rent a Vehicle
-                      </span>
-                      <span className="block text-[8px] text-[#64748B]">Self-drive</span>
+                      <KeyRound size={16} className="mx-auto text-[#0F172A]" />
+                      <span className="block text-[10px] font-bold text-[#0F172A]">Rent Self-Drive</span>
                     </Link>
                   </div>
                 </div>
-                <div className="mx-auto w-14 h-1 rounded-full bg-slate-300" />
+                <div className="mx-auto w-14 h-1 rounded-full bg-slate-200" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Become a RideHub Partner Panoramic Banner matching 1.png */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-[#071830] text-white px-8 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
+      {/* 4. Become a RideHub Partner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-2xl bg-[#0F172A] text-white px-8 py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
           <img
-            src="/images/hero-mountains.jpg"
+            src="/images/hero-himalayan-rider.jpg"
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover object-right opacity-35 -scale-x-100 pointer-events-none"
           />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(90deg, rgba(7,24,48,0.88) 0%, rgba(7,24,48,0.45) 60%, rgba(7,24,48,0.25) 100%)",
+                "linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.72) 55%, rgba(15,23,42,0.35) 100%)",
             }}
           />
-          <div className="relative z-10 max-w-md space-y-1.5">
+          <div className="relative z-10 max-w-lg space-y-1.5">
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-white">
               Become a RideHub Partner
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              List your vehicle or driving service and be part of a premium travel network.
+              List your garage fleet or driving service on HubX with automated conflict protection and digital walkaround records.
             </p>
           </div>
           <Link
             to="/hubx"
-            className="relative z-10 px-6 py-3 bg-white hover:bg-slate-100 text-[#0A213F] font-heading font-bold text-sm rounded-full transition-colors inline-flex items-center gap-2 shrink-0 shadow-sm"
+            className="relative z-10 px-6 py-3 bg-white hover:bg-slate-100 text-[#0F172A] font-heading font-bold text-sm rounded-xl transition-colors inline-flex items-center gap-2 shrink-0 shadow-sm"
           >
             <span>Partner with us</span>
             <ArrowRight size={15} />
@@ -353,12 +251,12 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Loved by people who travel (Testimonials matching 1.png) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      {/* 5. Traveler Stories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
             <span className="eyebrow-label block mb-1">TRAVELER STORIES</span>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0A213F]">
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">
               Loved by people who travel.
             </h2>
           </div>
@@ -370,7 +268,7 @@ export const LandingPage: React.FC = () => {
                 setStoryOffset((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
               }
               aria-label="Previous stories"
-              className="w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-[#E2E8F0] text-[#0A213F] flex items-center justify-center cursor-pointer shadow-xs"
+              className="w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center cursor-pointer"
             >
               <ArrowLeft size={15} />
             </button>
@@ -378,7 +276,7 @@ export const LandingPage: React.FC = () => {
               type="button"
               onClick={() => setStoryOffset((prev) => (prev + 1) % TESTIMONIALS.length)}
               aria-label="Next stories"
-              className="w-9 h-9 rounded-full bg-[#1A6BFF] hover:bg-[#1557D6] text-white flex items-center justify-center cursor-pointer shadow-sm"
+              className="w-9 h-9 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center cursor-pointer"
             >
               <ArrowRight size={15} />
             </button>
@@ -393,21 +291,21 @@ export const LandingPage: React.FC = () => {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0A213F] to-[#1A6BFF] text-white font-heading font-bold flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#0F172A] text-white font-heading font-bold flex items-center justify-center shrink-0">
                     {item.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-heading font-bold text-sm text-[#0A213F]">{item.name}</p>
+                    <p className="font-heading font-bold text-sm text-[#0F172A]">{item.name}</p>
                     <p className="text-[11px] text-[#64748B]">{item.city}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-0.5 text-[#22C55E]" aria-label="5 out of 5 stars">
+                <div className="flex items-center gap-0.5 text-[#16A34A]" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={13} className="fill-[#22C55E]" />
+                    <Star key={i} size={13} className="fill-[#16A34A]" />
                   ))}
                 </div>
               </div>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
                 &ldquo;{item.quote}&rdquo;
               </p>
             </div>
