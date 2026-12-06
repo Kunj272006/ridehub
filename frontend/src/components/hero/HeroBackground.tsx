@@ -9,7 +9,7 @@ export const HeroBackground: React.FC = () => {
         alt=""
         loading="eager"
         decoding="async"
-        className="w-full h-full object-cover object-[28%_center] sm:object-[25%_center] -scale-x-100"
+        className="w-full h-full object-cover object-[28%_center] sm:object-[25%_center] -scale-x-100 animate-hero-photo"
       />
       {/* Smooth directional dark overlay on left for text & booking readability while preserving mountain light and rider on right */}
       <div

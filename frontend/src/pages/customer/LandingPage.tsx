@@ -7,6 +7,7 @@ import { TrustIndicators } from "../../components/hero/TrustIndicators";
 import { SearchBookingPanel } from "../../components/common/SearchBookingPanel";
 import { ArrowRight, ArrowLeft, Star, CheckCircle2 } from "lucide-react";
 import { RideHubAppPlayer } from "../../components/hero/RideHubAppAnimation";
+import { Reveal } from "../../components/common/Reveal";
 
 const TESTIMONIALS = [
   {
@@ -72,21 +73,23 @@ export const LandingPage: React.FC = () => {
 
       {/* 2. Journeys for every plan */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="eyebrow-label block mb-1">EXPLORE YOUR WAY</span>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">
-              Journeys for every plan.
-            </h2>
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="eyebrow-label block mb-1">EXPLORE YOUR WAY</span>
+              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">
+                Journeys for every plan.
+              </h2>
+            </div>
+            <Link
+              to="/explore"
+              className="group text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1.5"
+            >
+              <span>Explore all options</span>
+              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
           </div>
-          <Link
-            to="/explore"
-            className="text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1.5"
-          >
-            <span>Explore all options</span>
-            <ArrowRight size={15} />
-          </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
@@ -108,37 +111,39 @@ export const LandingPage: React.FC = () => {
               image: "/images/journey-longdrive.jpg",
               to: "/explore?type=car",
             },
-          ].map((card) => (
-            <Link
-              key={card.title}
-              to={card.to}
-              className="group relative rounded-2xl overflow-hidden aspect-[16/10] shadow-md block border border-[#E2E8F0]"
-            >
-              <img
-                src={card.image}
-                alt={card.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3 text-white">
-                <div>
-                  <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-slate-200 mt-0.5">{card.subtitle}</p>
+          ].map((card, idx) => (
+            <Reveal key={card.title} delayMs={idx * 90}>
+              <Link
+                to={card.to}
+                className="group relative rounded-2xl overflow-hidden aspect-[16/10] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 block border border-[#E2E8F0]"
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3 text-white">
+                  <div>
+                    <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-slate-200 mt-0.5">{card.subtitle}</p>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-[#2563EB] border border-white/35 text-white flex items-center justify-center shrink-0 transition-all duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight size={15} />
+                  </span>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-[#2563EB] border border-white/35 text-white flex items-center justify-center shrink-0 transition-colors">
-                  <ArrowRight size={15} />
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* 3. Mobile Experience Showcase */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal delayMs={60}>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           className="rounded-3xl border border-[#D4E1F0] px-7 sm:px-12 py-10 sm:py-12 overflow-hidden relative shadow-sm"
           style={{
@@ -233,10 +238,12 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* 4. Become a RideHub Partner */}
+      <Reveal delayMs={80}>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-[#0F172A] text-white px-8 py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl bg-[#0F172A] text-white px-8 py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md hover:shadow-xl transition-shadow duration-300">
           <img
             src="/images/hero-himalayan-rider.jpg"
             alt=""
@@ -267,8 +274,10 @@ export const LandingPage: React.FC = () => {
           </Link>
         </div>
       </section>
+      </Reveal>
 
       {/* 5. Traveler Stories */}
+      <Reveal delayMs={80}>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -304,7 +313,7 @@ export const LandingPage: React.FC = () => {
           {visibleTestimonials.map((item) => (
             <div
               key={item.name}
-              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-3.5"
+              className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 space-y-3.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
@@ -329,6 +338,7 @@ export const LandingPage: React.FC = () => {
           ))}
         </div>
       </section>
+      </Reveal>
     </div>
   );
 };

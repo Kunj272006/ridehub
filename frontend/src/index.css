@@ -146,11 +146,25 @@
   animation-delay: 210ms;
 }
 
+@keyframes heroPhotoSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-photo {
+  animation: heroPhotoSettle 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-fade,
   .animate-hero-delay-1,
   .animate-hero-delay-2,
-  .animate-hero-delay-3 {
+  .animate-hero-delay-3,
+  .animate-hero-photo {
     animation: none !important;
     transition: none !important;
   }
