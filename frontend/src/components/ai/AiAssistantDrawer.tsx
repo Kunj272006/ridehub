@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Bot, X, Send, StopCircle, User, AlertCircle } from "lucide-react";
+import { Sparkles, X, Send, StopCircle, User, AlertCircle } from "lucide-react";
 import { streamAssistantReply } from "../../api/ai";
 
 interface Message {
@@ -144,11 +144,18 @@ export const AiAssistantDrawer: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#0F172A] hover:bg-slate-800 text-white w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full shadow-lg border border-slate-700 flex items-center justify-center gap-2 transition-transform hover:scale-103 cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] backdrop-blur-md text-[#172B45] w-12 h-12 sm:w-auto sm:h-auto sm:pl-2 sm:pr-4 sm:py-2 rounded-full shadow-[0_10px_28px_rgba(37,99,235,0.22)] border border-[#D4E1F0] flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5 cursor-pointer group"
           aria-label="Open RideHub AI Assistant"
         >
-          <Bot className="w-5 h-5 text-[#60A5FA]" />
-          <span className="hidden sm:inline font-heading font-bold text-xs">Ask AI</span>
+          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
+            <Sparkles className="w-4 h-4" />
+          </span>
+          <span className="hidden sm:flex items-center gap-1.5">
+            <span className="font-heading font-bold text-xs text-[#172B45]">RideHub AI</span>
+            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#DBEAFE] text-[#2563EB]">
+              Help
+            </span>
+          </span>
         </button>
       )}
 
@@ -157,17 +164,22 @@ export const AiAssistantDrawer: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="RideHub AI Assistant"
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-full sm:max-w-md bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden flex flex-col h-[520px] max-h-[82vh]"
+          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-full sm:max-w-md bg-[#FFFFFF] rounded-2xl border border-[#D4E1F0] shadow-2xl overflow-hidden flex flex-col h-[520px] max-h-[82vh]"
         >
           {/* Header */}
-          <div className="bg-[#0F172A] text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-800">
+          <div
+            className="text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10"
+            style={{
+              background: "linear-gradient(135deg, #172B45 0%, #1E3A8A 65%, #2563EB 100%)",
+            }}
+          >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#2563EB]/20 text-[#60A5FA] flex items-center justify-center border border-[#2563EB]/40">
-                <Bot className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-xl bg-white/15 text-white flex items-center justify-center border border-white/20">
+                <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-heading font-bold text-sm">RideHub Assistant</h3>
-                <p className="text-[11px] text-slate-300">Platform policy & rental guide</p>
+                <h3 className="font-heading font-bold text-sm">RideHub Concierge</h3>
+                <p className="text-[11px] text-blue-100">Routes, fares, KYC &amp; trip support</p>
               </div>
             </div>
 
@@ -175,7 +187,7 @@ export const AiAssistantDrawer: React.FC = () => {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close RideHub AI Assistant"
-              className="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+              className="text-blue-100 hover:text-white p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -189,7 +201,7 @@ export const AiAssistantDrawer: React.FC = () => {
           )}
 
           {/* Messages */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#F8FAFC]">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#F8FBFF]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -198,8 +210,8 @@ export const AiAssistantDrawer: React.FC = () => {
                 }`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0 border border-blue-200 mt-0.5">
-                    <Bot className="w-4 h-4" />
+                  <div className="w-7 h-7 rounded-full bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0 border border-[#D4E1F0] mt-0.5">
+                    <Sparkles className="w-3.5 h-3.5" />
                   </div>
                 )}
 
@@ -209,7 +221,7 @@ export const AiAssistantDrawer: React.FC = () => {
                       ? "bg-[#2563EB] text-white font-medium rounded-br-sm"
                       : msg.isError
                         ? "bg-red-50 text-[#DC2626] border border-red-200 rounded-bl-sm"
-                        : "bg-white text-[#0F172A] border border-[#E2E8F0] rounded-bl-sm shadow-xs"
+                        : "bg-[#FFFFFF] text-[#172B45] border border-[#D4E1F0] rounded-bl-sm shadow-xs"
                   }`}
                 >
                   {msg.text ? (
@@ -224,8 +236,8 @@ export const AiAssistantDrawer: React.FC = () => {
                 </div>
 
                 {msg.role === "user" && (
-                  <div className="w-7 h-7 rounded-lg bg-[#0F172A] text-white flex items-center justify-center shrink-0 mt-0.5">
-                    <User className="w-4 h-4" />
+                  <div className="w-7 h-7 rounded-full bg-[#172B45] text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <User className="w-3.5 h-3.5" />
                   </div>
                 )}
               </div>
@@ -234,14 +246,14 @@ export const AiAssistantDrawer: React.FC = () => {
           </div>
 
           {/* Suggested Chips */}
-          <div className="p-2.5 bg-white border-t border-[#E2E8F0] flex flex-wrap gap-1.5">
+          <div className="p-2.5 bg-[#FFFFFF] border-t border-[#D4E1F0] flex flex-wrap gap-1.5">
             {SUGGESTED_QUESTIONS.map((q) => (
               <button
                 type="button"
                 key={q}
                 onClick={() => handleSend(q)}
                 disabled={isStreaming}
-                className="text-[11px] bg-[#F8FAFC] hover:bg-blue-50 hover:text-[#2563EB] text-[#64748B] border border-[#E2E8F0] px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                className="text-[11px] bg-[#EAF2FC] hover:bg-[#DBEAFE] text-[#172B45] hover:text-[#2563EB] border border-[#D4E1F0] px-2.5 py-1 rounded-full transition-colors cursor-pointer"
               >
                 {q}
               </button>
@@ -254,7 +266,7 @@ export const AiAssistantDrawer: React.FC = () => {
               e.preventDefault();
               void handleSend();
             }}
-            className="p-3 bg-white border-t border-[#E2E8F0] flex items-center gap-2"
+            className="p-3 bg-[#FFFFFF] border-t border-[#D4E1F0] flex items-center gap-2"
           >
             <label htmlFor="ai-assistant-input" className="sr-only">
               Ask RideHub Assistant
@@ -264,9 +276,9 @@ export const AiAssistantDrawer: React.FC = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about refunds, HubX, or bookings..."
+              placeholder="Ask about routes, refunds, or KYC..."
               disabled={isStreaming}
-              className="flex-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus:border-[#2563EB]"
+              className="flex-1 bg-[#F8FBFF] border border-[#D4E1F0] rounded-xl px-3 py-2 text-xs text-[#172B45] placeholder:text-[#52677F] focus:outline-none focus:border-[#2563EB]"
             />
 
             {isStreaming ? (
