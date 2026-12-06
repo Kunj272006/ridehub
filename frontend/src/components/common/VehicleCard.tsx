@@ -1,6 +1,7 @@
 import React from "react";
 import type { Vehicle } from "../../types";
 import { formatINR } from "../../utils/formatters";
+import { handleVehicleImgError, resolveVehicleImageSrc } from "../../utils/vehicleMedia";
 import { Fuel, Gauge, ShieldCheck, ChevronRight, Bike, Car, MapPin } from "lucide-react";
 
 interface VehicleCardProps {
@@ -17,10 +18,10 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, onSelect, onQ
       {/* Vehicle Image */}
       <div className="relative aspect-16/10 overflow-hidden bg-slate-100">
         <img
-          src={vehicle.images[0] || "/vehicles/activa-6g.jpg"}
+          src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
           alt={`${vehicle.model} rental vehicle`}
+          onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-103"
-          loading="lazy"
         />
 
         {vehicle.dynamicPriceTag && (

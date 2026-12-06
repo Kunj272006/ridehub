@@ -10,6 +10,7 @@ import {
   PaymentMethod,
 } from "../types";
 import { apiRequest, ApiError } from "../api/client";
+import { PREVIEW_SHOPS, PREVIEW_VEHICLES } from "../data/previewCatalog";
 import { getDefaultSchedule } from "../utils/dateUtils";
 
 interface SendOtpResult {
@@ -102,17 +103,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         apiRequest<{ shops: Shop[]; dataSource?: string }>("/api/shops"),
         apiRequest<{ vehicles: Vehicle[]; dataSource?: string }>("/api/vehicles"),
       ]);
-      setShops(shopsRes.shops || []);
-      setVehicles(vehiclesRes.vehicles || []);
-      setDataSource(vehiclesRes.dataSource || shopsRes.dataSource || null);
+      const fetchedShops = shopsRes.shops || [];
+      const fetchedVehicles = vehiclesRes.vehicles || [];
+      if (fetchedVehicles.length === 0) {
+        setShops(PREVIEW_SHOPS);
+        setVehicles(PREVIEW_VEHICLES);
+        setDataSource("preview-showcase");
+      } else {
+        setShops(fetchedShops);
+        setVehicles(fetchedVehicles);
+        setDataSource(vehiclesRes.dataSource || shopsRes.dataSource || null);
+      }
     } catch (err: unknown) {
-      setShops([]);
-      setVehicles([]);
-      const message =
-        err instanceof ApiError
-          ? err.message
-          : "Unable to load vehicle marketplace from the server.";
-      setCatalogError(message);
+      // Frontend-first preview showcase when backend/DB is unreachable or not configured yet
+      if (
+        err instanceof ApiError &&
+        (err.status === 0 || err.status >= 500 || err.code === "NETWORK_ERROR")
+      ) {
+        setShops(PREVIEW_SHOPS);
+        setVehicles(PREVIEW_VEHICLES);
+        setDataSource("preview-showcase");
+        setCatalogError(null);
+      } else {
+        setShops([]);
+        setVehicles([]);
+        const message =
+          err instanceof ApiError
+            ? err.message
+            : "Unable to load vehicle marketplace from the server.";
+        setCatalogError(message);
+      }
     } finally {
       setCatalogLoading(false);
     }

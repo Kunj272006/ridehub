@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import { apiRequest, ApiError } from "../../api/client";
+import { getPreviewVehicleById } from "../../data/previewCatalog";
+import { handleVehicleImgError, resolveVehicleImageSrc } from "../../utils/vehicleMedia";
 import { formatINR } from "../../utils/formatters";
 import {
   DELIVERY_ZONES,
@@ -150,7 +152,17 @@ export const BookingFlowPage: React.FC = () => {
         setShop(res.shop);
       } catch (err: unknown) {
         if (!active) return;
-        setLoadError(err instanceof Error ? err.message : "Failed to load vehicle.");
+        const preview =
+          err instanceof ApiError && (err.status === 0 || err.status >= 500 || err.code === "NETWORK_ERROR")
+            ? getPreviewVehicleById(vehicleId)
+            : null;
+        if (preview) {
+          setVehicle(preview.vehicle);
+          setShop(preview.shop);
+          setLoadError(null);
+        } else {
+          setLoadError(err instanceof Error ? err.message : "Failed to load vehicle.");
+        }
       } finally {
         if (active) setLoadingVehicle(false);
       }
@@ -501,8 +513,9 @@ export const BookingFlowPage: React.FC = () => {
               <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={vehicle.images[0] || "/vehicles/activa-6g.jpg"}
+                    src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
                     alt={vehicle.model}
+                    onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
                     className="w-24 h-16 rounded-xl object-cover border border-[#E2E8F0] shrink-0"
                   />
                   <div className="min-w-0">
@@ -1038,8 +1051,9 @@ export const BookingFlowPage: React.FC = () => {
                   <h3 className="font-heading font-bold text-base text-[#0A213F]">Booking Details</h3>
                   <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                     <img
-                      src={vehicle.images[0] || "/vehicles/activa-6g.jpg"}
+                      src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
                       alt={vehicle.model}
+                      onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
                       className="w-full sm:w-36 h-24 rounded-xl object-cover border border-[#E2E8F0] shrink-0"
                     />
                     <div className="space-y-1 text-xs">

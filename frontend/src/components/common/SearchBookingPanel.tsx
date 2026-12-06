@@ -23,7 +23,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
   onSearch,
   className = "",
 }) => {
-  const { vehicles, shops, searchState, setSearchState } = useApp();
+  const { vehicles, shops, catalogLoading, searchState, setSearchState } = useApp();
 
   const [selectedType, setSelectedType] = useState<string>(searchState.vehicleType || "all");
   const [location, setLocation] = useState<string>(searchState.location || "Panaji, Goa");
@@ -420,9 +420,11 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
               className="w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               <span>Find Available Rides</span>
-              <span className="bg-white/20 text-white text-[11px] px-2 py-0.5 rounded tabular-nums font-bold">
-                {matchingCount}
-              </span>
+              {!catalogLoading && vehicles.length > 0 && (
+                <span className="bg-white/20 text-white text-[11px] px-2 py-0.5 rounded tabular-nums font-bold">
+                  {matchingCount}
+                </span>
+              )}
             </button>
           </div>
         </div>

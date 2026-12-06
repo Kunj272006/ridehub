@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { apiRequest } from "../../api/client";
+import { apiRequest, ApiError } from "../../api/client";
+import { getPreviewShopById } from "../../data/previewCatalog";
 import { Shop, Vehicle } from "../../types";
 import { TrustScoreCard } from "../../components/common/TrustScoreCard";
 import { VehicleCard } from "../../components/common/VehicleCard";
@@ -29,7 +30,17 @@ export const ShopProfilePage: React.FC = () => {
         setVehicles(res.vehicles || []);
       } catch (err: unknown) {
         if (!active) return;
-        setError(err instanceof Error ? err.message : "Failed to load garage profile.");
+        const preview =
+          err instanceof ApiError && (err.status === 0 || err.status >= 500 || err.code === "NETWORK_ERROR")
+            ? getPreviewShopById(id)
+            : null;
+        if (preview) {
+          setShop(preview.shop);
+          setVehicles(preview.vehicles);
+          setError(null);
+        } else {
+          setError(err instanceof Error ? err.message : "Failed to load garage profile.");
+        }
       } finally {
         if (active) setLoading(false);
       }

@@ -12,6 +12,7 @@ import { ShopkeeperInsight } from "../../types/ai";
 import { Booking, Shop, Vehicle, VehicleType } from "../../types";
 import { formatINR, formatDateTime } from "../../utils/formatters";
 import { pluralize } from "../../utils/dateUtils";
+import { handleVehicleImgError, resolveVehicleImageSrc } from "../../utils/vehicleMedia";
 import { Modal, ConfirmDialog } from "../../components/ui/Modal";
 import { EmptyState, ErrorState } from "../../components/ui/StateBlocks";
 import { PageBanner } from "../../components/common/PageBanner";
@@ -674,8 +675,9 @@ export const ShopkeeperDashboard: React.FC = () => {
                   <div>
                     <div className="aspect-16/10 bg-slate-100 relative overflow-hidden">
                       <img
-                        src={v.images?.[0] || "/vehicles/activa-6g.jpg"}
+                        src={resolveVehicleImageSrc(v.images?.[0], v.model, v.type)}
                         alt={v.model}
+                        onError={(e) => handleVehicleImgError(e, v.model, v.type)}
                         className="w-full h-full object-cover"
                       />
                       <span

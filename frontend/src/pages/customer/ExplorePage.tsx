@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
-import { apiRequest } from "../../api/client";
+import { apiRequest, ApiError } from "../../api/client";
+import { filterPreviewVehicles } from "../../data/previewCatalog";
+import { handleVehicleImgError, resolveVehicleImageSrc } from "../../utils/vehicleMedia";
 import { Vehicle, Shop } from "../../types";
 import { formatINR } from "../../utils/formatters";
 import { calculateClientPricing, formatDisplayDateTime, formatDurationLabel } from "../../utils/dateUtils";
@@ -74,6 +76,7 @@ export const ExplorePage: React.FC = () => {
   const [activeShopPin, setActiveShopPin] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [isPreviewFallback, setIsPreviewFallback] = useState<boolean>(false);
   const [isMapModalOpen, setIsMapModalOpen] = useState(false);
   const [isDetectingGps, setIsDetectingGps] = useState(false);
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
@@ -120,13 +123,40 @@ export const ExplorePage: React.FC = () => {
 
       setVehicles(vehRes.vehicles || []);
       setShops(shopRes.shops || []);
+      setIsPreviewFallback(false);
       setActiveShopPin((prev) =>
         shopRes.shops?.some((s) => s.id === prev) ? prev : shopRes.shops?.[0]?.id || null
       );
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to load marketplace listings.");
-      setVehicles([]);
-      setShops([]);
+      if (
+        err instanceof ApiError &&
+        (err.status === 0 || err.status >= 500 || err.code === "NETWORK_ERROR")
+      ) {
+        const preview = filterPreviewVehicles({
+          type: selectedType,
+          q: searchQuery,
+          location: selectedLocation,
+          hubxOnly: hubXOnly,
+          availableOnly,
+          fuel: fuelFilter,
+          transmission: transmissionFilter,
+          minTrust: minTrustScore,
+          maxPrice,
+          sort: sortBy,
+        });
+        setVehicles(preview.vehicles);
+        setShops(preview.shops);
+        setIsPreviewFallback(true);
+        setError(null);
+        setActiveShopPin((prev) =>
+          preview.shops.some((s) => s.id === prev) ? prev : preview.shops[0]?.id || null
+        );
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to load marketplace listings.");
+        setVehicles([]);
+        setShops([]);
+        setIsPreviewFallback(false);
+      }
     } finally {
       setLoading(false);
     }
@@ -596,6 +626,21 @@ export const ExplorePage: React.FC = () => {
               </div>
             </div>
 
+            {isPreviewFallback && !loading && !error && (
+              <div className="bg-blue-50/80 border border-blue-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0A213F]">
+                <span className="font-medium">
+                  <strong>Frontend Preview Mode:</strong> Displaying curated showcase fleet while backend database connects.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void loadFilteredMarketplace()}
+                  className="px-3 py-1.5 bg-[#1A6BFF] hover:bg-[#1557D6] text-white font-bold rounded-lg transition-colors cursor-pointer"
+                >
+                  Retry Live API
+                </button>
+              </div>
+            )}
+
             {loading ? (
               <LoadingSkeletonGrid count={3} />
             ) : error ? (
@@ -643,8 +688,9 @@ export const ExplorePage: React.FC = () => {
                           {/* Image Thumbnail with Verified Partner + Heart */}
                           <div className="sm:col-span-4 relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
                             <img
-                              src={vehicle.images[0] || "/vehicles/activa-6g.jpg"}
+                              src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
                               alt={vehicle.model}
+                              onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
                               className="w-full h-full object-cover"
                             />
                             {vehicle.shopIsHubX && (

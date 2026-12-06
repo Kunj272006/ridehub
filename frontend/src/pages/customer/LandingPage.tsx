@@ -48,7 +48,7 @@ const TESTIMONIALS = [
 ];
 
 export const LandingPage: React.FC = () => {
-  const { vehicles, catalogLoading, catalogError, refreshCatalog, searchState } = useApp();
+  const { vehicles, catalogLoading, catalogError, refreshCatalog, searchState, dataSource } = useApp();
   const navigate = useNavigate();
   const [storyOffset, setStoryOffset] = useState(0);
 
@@ -222,8 +222,15 @@ export const LandingPage: React.FC = () => {
       {/* 3. Verified Live Fleet Showcase (Real DB Inventory) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-          <div>
-            <span className="eyebrow-label block mb-1">INSPECTED PARTNER FLEET</span>
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="eyebrow-label block">INSPECTED PARTNER FLEET</span>
+              {dataSource === "preview-showcase" && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#1A6BFF] border border-blue-200">
+                  Preview Showcase
+                </span>
+              )}
+            </div>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0A213F]">
               Ready for immediate pickup
             </h2>
@@ -299,42 +306,62 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* Dual Phone Mockup Frame matching 1.png */}
-            <div className="lg:col-span-6 flex items-center justify-center gap-4 sm:gap-6">
-              <div className="w-40 sm:w-48 rounded-[28px] bg-[#0A213F] text-white p-4 border-4 border-[#071830] shadow-xl -rotate-3 hidden sm:flex flex-col items-center justify-center aspect-[9/16] space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1A6BFF] flex items-center justify-center">
-                  <MapPin size={24} className="text-white" />
+            <div className="lg:col-span-6 flex items-center justify-center gap-4 sm:gap-5 pt-2 lg:pt-0">
+              <div className="w-44 sm:w-52 rounded-[30px] bg-gradient-to-b from-[#0A213F] to-[#071830] text-white p-4 border-4 border-[#071830] shadow-xl -rotate-3 hidden sm:flex flex-col justify-between aspect-[9/16]">
+                <div className="mx-auto w-16 h-1.5 rounded-full bg-white/20" />
+                <div className="flex flex-col items-center text-center space-y-2.5">
+                  <div className="w-12 h-12 rounded-2xl bg-[#1A6BFF] flex items-center justify-center shadow-lg shadow-blue-600/30">
+                    <MapPin size={24} className="text-white" />
+                  </div>
+                  <p className="font-heading font-extrabold text-xl tracking-tight">RideHub</p>
+                  <p className="text-[11px] text-blue-200 leading-relaxed">
+                    Verified Self-Drive
+                    <br />
+                    Goa · Dehradun · Bengaluru
+                  </p>
                 </div>
-                <p className="font-heading font-bold text-lg tracking-tight">RideHub</p>
-                <p className="text-[10px] text-blue-200 text-center">Goa · Dehradun · Bengaluru</p>
+                <div className="mx-auto w-14 h-1 rounded-full bg-white/30" />
               </div>
 
-              <div className="w-56 sm:w-64 rounded-[28px] bg-white text-[#0A213F] p-4 border-4 border-[#0A213F] shadow-2xl rotate-2 space-y-3">
-                <div className="flex items-center justify-between text-[10px] font-bold text-[#64748B]">
-                  <span>09:41 AM</span>
-                  <span className="text-[#16A34A]">● Verified Session</span>
+              <div className="w-56 sm:w-60 rounded-[30px] bg-white text-[#0A213F] p-4 border-4 border-[#0A213F] shadow-2xl rotate-2 flex flex-col justify-between aspect-[9/16]">
+                <div className="space-y-3">
+                  <div className="mx-auto w-16 h-1.5 rounded-full bg-slate-200" />
+                  <div className="flex items-center justify-between text-[10px] font-bold text-[#64748B]">
+                    <span>9:41</span>
+                    <span className="text-[#16A34A]">● Verified Hub</span>
+                  </div>
+                  <p className="font-heading font-bold text-sm leading-snug pt-1">
+                    Hello, Traveler 👋
+                    <span className="block text-[#64748B] font-normal text-xs mt-0.5">
+                      Where are you heading?
+                    </span>
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <Link
+                      to="/rentals"
+                      className="p-3 rounded-xl bg-[#EFF6FF] border border-blue-200 text-center space-y-1 hover:bg-blue-100 transition-colors"
+                    >
+                      <Car size={18} className="mx-auto text-[#1A6BFF]" />
+                      <span className="block text-[11px] font-bold text-[#0A213F]">Rent Vehicle</span>
+                    </Link>
+                    <Link
+                      to="/rides"
+                      className="p-3 rounded-xl bg-green-50 border border-green-200 text-center space-y-1 hover:bg-green-100 transition-colors"
+                    >
+                      <KeyRound size={18} className="mx-auto text-[#16A34A]" />
+                      <span className="block text-[11px] font-bold text-[#0A213F]">My Rides</span>
+                    </Link>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+                    <span className="text-[10px] font-bold text-[#1A6BFF] uppercase tracking-wider block">
+                      Zero Hidden Fees
+                    </span>
+                    <p className="text-[11px] font-semibold text-[#0A213F] leading-snug">
+                      Digital walkaround &amp; instant UPI escrow refund.
+                    </p>
+                  </div>
                 </div>
-                <p className="font-heading font-bold text-sm leading-snug">
-                  Hello, Traveler 👋
-                  <span className="block text-[#64748B] font-normal text-xs mt-0.5">
-                    Where are you heading today?
-                  </span>
-                </p>
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <Link
-                    to="/rentals"
-                    className="p-3 rounded-xl bg-[#EFF6FF] border border-blue-200 text-center space-y-1 hover:bg-blue-100 transition-colors"
-                  >
-                    <Car size={18} className="mx-auto text-[#1A6BFF]" />
-                    <span className="block text-[11px] font-bold text-[#0A213F]">Rent Vehicle</span>
-                  </Link>
-                  <Link
-                    to="/rides"
-                    className="p-3 rounded-xl bg-green-50 border border-green-200 text-center space-y-1 hover:bg-green-100 transition-colors"
-                  >
-                    <KeyRound size={18} className="mx-auto text-[#16A34A]" />
-                    <span className="block text-[11px] font-bold text-[#0A213F]">My Rides</span>
-                  </Link>
-                </div>
+                <div className="mx-auto w-16 h-1 rounded-full bg-[#0A213F]/20" />
               </div>
             </div>
           </div>

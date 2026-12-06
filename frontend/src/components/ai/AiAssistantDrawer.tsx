@@ -144,11 +144,11 @@ export const AiAssistantDrawer: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#0F172A] hover:bg-slate-800 text-white px-4 py-3 rounded-full shadow-lg border border-slate-700 flex items-center gap-2 transition-transform hover:scale-103 cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#0F172A] hover:bg-slate-800 text-white w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full shadow-lg border border-slate-700 flex items-center justify-center gap-2 transition-transform hover:scale-103 cursor-pointer"
           aria-label="Open RideHub AI Assistant"
         >
           <Bot className="w-5 h-5 text-[#60A5FA]" />
-          <span className="font-heading font-bold text-xs">Ask AI</span>
+          <span className="hidden sm:inline font-heading font-bold text-xs">Ask AI</span>
         </button>
       )}
 

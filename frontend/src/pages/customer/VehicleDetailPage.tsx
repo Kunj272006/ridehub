@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
-import { apiRequest } from "../../api/client";
+import { apiRequest, ApiError } from "../../api/client";
+import { getPreviewVehicleById } from "../../data/previewCatalog";
+import { handleVehicleImgError, resolveVehicleImageSrc } from "../../utils/vehicleMedia";
 import { formatINR } from "../../utils/formatters";
 import {
   calculateClientPricing,
@@ -65,7 +67,17 @@ export const VehicleDetailPage: React.FC = () => {
         setShop(res.shop);
       } catch (err: unknown) {
         if (!active) return;
-        setError(err instanceof Error ? err.message : "Failed to load vehicle details.");
+        const preview =
+          err instanceof ApiError && (err.status === 0 || err.status >= 500 || err.code === "NETWORK_ERROR")
+            ? getPreviewVehicleById(id)
+            : null;
+        if (preview) {
+          setVehicle(preview.vehicle);
+          setShop(preview.shop);
+          setError(null);
+        } else {
+          setError(err instanceof Error ? err.message : "Failed to load vehicle details.");
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -162,8 +174,13 @@ export const VehicleDetailPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-3">
             <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-[#E2E8F0]">
               <img
-                src={vehicle.images[selectedImageIdx] || vehicle.images[0] || "/vehicles/activa-6g.jpg"}
+                src={resolveVehicleImageSrc(
+                  vehicle.images[selectedImageIdx] || vehicle.images[0],
+                  vehicle.model,
+                  vehicle.type
+                )}
                 alt={vehicle.model}
+                onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
                 className="w-full h-full object-cover"
               />
               {vehicle.dynamicPriceTag && (
@@ -206,7 +223,12 @@ export const VehicleDetailPage: React.FC = () => {
                         : "border-[#E2E8F0] opacity-75 hover:opacity-100"
                     }`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <img
+                      src={resolveVehicleImageSrc(img, vehicle.model, vehicle.type)}
+                      alt=""
+                      onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
+                      className="w-full h-full object-cover"
+                    />
                   </button>
                 ))}
               </div>
