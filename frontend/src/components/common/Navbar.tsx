@@ -115,8 +115,11 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Logo */}
           <div className="flex items-center gap-3 shrink-0">
-            <Link to="/" className="flex items-center gap-2 focus:outline-none">
-              <img src="/logo-white.svg" alt="RideHub Home" className="h-8 w-auto object-contain" />
+            <Link
+              to="/"
+              className="flex items-center focus:outline-none bg-[#F8FBFF]/95 hover:bg-white rounded-xl px-2.5 py-1 shadow-xs transition-colors"
+            >
+              <img src="/logo-ridehub.png" alt="RideHub Home" className="h-9 w-auto object-contain" />
             </Link>
             {activeRole === "partner" && (
               <span className="hidden sm:inline-flex items-center bg-[#1A6BFF] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase whitespace-nowrap">

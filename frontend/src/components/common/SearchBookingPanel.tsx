@@ -1,16 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   Car,
-  KeyRound,
   MapPin,
   Calendar,
-  Clock,
   ArrowRight,
   Crosshair,
   Map,
   ChevronDown,
   AlertCircle,
-  Bike,
   Loader2,
 } from "lucide-react";
 import { LocationMapPickerModal, POPULAR_HOTSPOTS } from "./LocationMapPickerModal";
@@ -36,8 +33,6 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
 }) => {
   const { searchState, setSearchState } = useApp();
 
-  const [modeTab, setModeTab] = useState<"ride" | "rental">("ride");
-  const [selectedType, setSelectedType] = useState<string>(searchState.vehicleType || "all");
   const [location, setLocation] = useState<string>(searchState.location || "");
   const [dropLocation, setDropLocation] = useState<string>(searchState.searchQuery || "");
   const [coords, setCoords] = useState<{ lat?: number; lng?: number }>({
@@ -47,8 +42,6 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
 
   const [pickupDate, setPickupDate] = useState<string>(() => formatIstDateInput(searchState.pickupAt));
   const [pickupTime, setPickupTime] = useState<string>(() => formatIstSlotLabel(searchState.pickupAt));
-  const [returnDate, setReturnDate] = useState<string>(() => formatIstDateInput(searchState.returnAt));
-  const [returnTime, setReturnTime] = useState<string>(() => formatIstSlotLabel(searchState.returnAt));
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -68,20 +61,6 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
     document.addEventListener("mousedown", onOutsideClick);
     return () => document.removeEventListener("mousedown", onOutsideClick);
   }, []);
-
-  const handlePickupChange = (nextDate: string, nextTime: string) => {
-    setPickupDate(nextDate);
-    setPickupTime(nextTime);
-    setFormError(null);
-
-    const pIso = combineIstDateAndTimeToIso(nextDate, nextTime);
-    const rIso = combineIstDateAndTimeToIso(returnDate, returnTime);
-    if (pIso && (!rIso || new Date(rIso) <= new Date(pIso))) {
-      const bumpedReturnIso = addHoursToIso(pIso, 24);
-      setReturnDate(formatIstDateInput(bumpedReturnIso));
-      setReturnTime(formatIstSlotLabel(bumpedReturnIso));
-    }
-  };
 
   const handleGpsDetect = () => {
     setIsDetectingGps(true);
@@ -126,7 +105,7 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
       return;
     }
 
-    if (modeTab === "ride" && !dropLocation.trim()) {
+    if (!dropLocation.trim()) {
       setFormError("Please enter your drop location to search rides.");
       return;
     }
@@ -137,32 +116,23 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
       return;
     }
 
-    const resolvedReturnAt =
-      modeTab === "ride"
-        ? addHoursToIso(pickupAt, 4)
-        : combineIstDateAndTimeToIso(returnDate, returnTime);
-
-    if (!resolvedReturnAt) {
-      setFormError("Please select a valid return date and time.");
-      return;
-    }
-
+    const resolvedReturnAt = addHoursToIso(pickupAt, 4);
     const check = validateScheduleRange(pickupAt, resolvedReturnAt);
     if (!check.valid) {
-      setFormError(check.error || "Return date & time must be after pickup.");
+      setFormError(check.error || "Please select a valid pickup date and time.");
       return;
     }
 
     setIsSubmitting(true);
     const nextState: SearchState = {
-      vehicleType: modeTab === "rental" ? selectedType : "all",
+      vehicleType: "all",
       location: location.trim(),
       lat: coords.lat,
       lng: coords.lng,
       pickupAt,
       returnAt: resolvedReturnAt,
       durationHours: check.durationHours,
-      searchQuery: modeTab === "ride" ? dropLocation.trim() : "",
+      searchQuery: dropLocation.trim(),
     };
     setSearchState(nextState);
     onSearch(nextState);
@@ -173,70 +143,19 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
     <div
       className={`animate-hero-fade animate-hero-delay-2 bg-[#F8FBFF] text-[#172B45] rounded-2xl border border-[#D4E1F0] shadow-2xl max-w-[780px] relative z-20 ${className}`}
     >
-      {/* Two Primary Tabs */}
-      <div role="tablist" aria-label="Booking mode" className="flex border-b border-[#D4E1F0] px-3 pt-2.5 gap-1.5">
-        <button
-          id="tab-book-ride"
-          type="button"
-          role="tab"
-          aria-selected={modeTab === "ride"}
-          aria-controls="panel-booking-form"
-          onClick={() => {
-            setModeTab("ride");
-            setFormError(null);
-          }}
-          className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 cursor-pointer ${
-            modeTab === "ride"
-              ? "border-[#2563EB] bg-[#DBEAFE] text-[#172B45]"
-              : "border-transparent text-[#52677F] hover:text-[#172B45] hover:bg-[#EAF2FC]"
-          }`}
-        >
-          <Car size={16} className={modeTab === "ride" ? "text-[#2563EB]" : "text-[#52677F]"} />
+      {/* Book a Ride Header */}
+      <div className="flex border-b border-[#D4E1F0] px-3 pt-2.5 gap-1.5">
+        <div className="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 border-[#2563EB] bg-[#DBEAFE] text-[#172B45]">
+          <Car size={16} className="text-[#2563EB]" />
           <span>Book a Ride</span>
-        </button>
-
-        <button
-          id="tab-rent-vehicle"
-          type="button"
-          role="tab"
-          aria-selected={modeTab === "rental"}
-          aria-controls="panel-booking-form"
-          onClick={() => {
-            setModeTab("rental");
-            setFormError(null);
-          }}
-          className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 cursor-pointer ${
-            modeTab === "rental"
-              ? "border-[#2563EB] bg-[#DBEAFE] text-[#172B45]"
-              : "border-transparent text-[#52677F] hover:text-[#172B45] hover:bg-[#EAF2FC]"
-          }`}
-        >
-          <KeyRound size={15} className={modeTab === "rental" ? "text-[#2563EB]" : "text-[#52677F]"} />
-          <span>Rent a Vehicle</span>
-        </button>
+        </div>
       </div>
 
       {/* Form Panel */}
-      <form
-        id="panel-booking-form"
-        role="tabpanel"
-        aria-labelledby={modeTab === "ride" ? "tab-book-ride" : "tab-rent-vehicle"}
-        onSubmit={handleSubmit}
-        noValidate
-        className="p-3.5 sm:p-4 space-y-3"
-      >
-        <div
-          className={
-            modeTab === "ride"
-              ? "flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row gap-2.5 items-stretch"
-              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 items-stretch"
-          }
-        >
-          {/* Pickup Location (Shared & Preserved Across Tabs) */}
-          <div
-            ref={locationRef}
-            className={`${modeTab === "ride" ? "lg:flex-1 lg:min-w-0" : "lg:col-span-3"} relative`}
-          >
+      <form onSubmit={handleSubmit} noValidate className="p-3.5 sm:p-4 space-y-3">
+        <div className="flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row gap-2.5 items-stretch">
+          {/* Pickup Location */}
+          <div ref={locationRef} className="lg:flex-1 lg:min-w-0 relative">
             <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2.5 transition-colors">
               <MapPin size={16} className="text-[#2563EB] shrink-0" />
               <div className="min-w-0 flex-1">
@@ -317,190 +236,86 @@ export const SearchBookingPanel: React.FC<SearchBookingPanelProps> = ({
             )}
           </div>
 
-          {modeTab === "ride" ? (
-            <>
-              {/* Ride Tab: Drop Location */}
-              <div className="lg:flex-1 lg:min-w-0">
-                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2.5 transition-colors">
-                  <MapPin size={16} className="text-[#52677F] shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor="hero-drop-location"
-                      className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
-                    >
-                      Drop Location
-                    </label>
-                    <input
-                      id="hero-drop-location"
-                      type="text"
-                      value={dropLocation}
-                      onChange={(e) => {
-                        setDropLocation(e.target.value);
-                        setFormError(null);
-                      }}
-                      placeholder="Where to?"
-                      className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#172B45] placeholder:text-[#52677F] focus:outline-none"
-                    />
-                  </div>
-                </div>
+          {/* Drop Location */}
+          <div className="lg:flex-1 lg:min-w-0">
+            <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2.5 transition-colors">
+              <MapPin size={16} className="text-[#52677F] shrink-0" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="hero-drop-location"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
+                >
+                  Drop Location
+                </label>
+                <input
+                  id="hero-drop-location"
+                  type="text"
+                  value={dropLocation}
+                  onChange={(e) => {
+                    setDropLocation(e.target.value);
+                    setFormError(null);
+                  }}
+                  placeholder="Where to?"
+                  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#172B45] placeholder:text-[#52677F] focus:outline-none"
+                />
               </div>
+            </div>
+          </div>
 
-              {/* Ride Tab: Date & Time */}
-              <div className="lg:w-[228px] lg:shrink-0">
-                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
-                  <Calendar size={15} className="text-[#52677F] shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
-                      Date &amp; Time
-                    </span>
-                    <div className="flex items-center gap-1 mt-0.5">
-                      <input
-                        id="hero-ride-date"
-                        aria-label="Pickup date"
-                        type="date"
-                        value={pickupDate}
-                        min={todayIst}
-                        onChange={(e) => handlePickupChange(e.target.value, pickupTime)}
-                        className="w-[108px] bg-transparent text-[11px] font-semibold text-[#172B45] focus:outline-none tabular-nums shrink-0"
-                      />
-                      <select
-                        id="hero-ride-time"
-                        aria-label="Pickup time"
-                        value={pickupTime}
-                        onChange={(e) => handlePickupChange(pickupDate, e.target.value)}
-                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-[11px] font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
-                      >
-                        {TIME_SLOTS.map((slot) => (
-                          <option key={`ride-${slot}`} value={slot}>
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
+          {/* Date & Time */}
+          <div className="lg:w-[228px] lg:shrink-0">
+            <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
+              <Calendar size={15} className="text-[#52677F] shrink-0" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
+                  Date &amp; Time
+                </span>
+                <div className="flex items-center gap-1 mt-0.5">
+                  <input
+                    id="hero-ride-date"
+                    aria-label="Pickup date"
+                    type="date"
+                    value={pickupDate}
+                    min={todayIst}
+                    onChange={(e) => {
+                      setPickupDate(e.target.value);
+                      setFormError(null);
+                    }}
+                    className="w-[108px] bg-transparent text-[11px] font-semibold text-[#172B45] focus:outline-none tabular-nums shrink-0"
+                  />
+                  <select
+                    id="hero-ride-time"
+                    aria-label="Pickup time"
+                    value={pickupTime}
+                    onChange={(e) => {
+                      setPickupTime(e.target.value);
+                      setFormError(null);
+                    }}
+                    className="bg-[#FFFFFF] border border-[#D4E1F0] text-[11px] font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
+                  >
+                    {TIME_SLOTS.map((slot) => (
+                      <option key={`ride-${slot}`} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
-            </>
-          ) : (
-            <>
-              {/* Rental Tab: Pickup Date & Time */}
-              <div className="lg:col-span-3">
-                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
-                  <Calendar size={15} className="text-[#52677F] shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
-                      Pickup Date &amp; Time
-                    </span>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <input
-                        id="hero-rental-pickup-date"
-                        aria-label="Rental pickup date"
-                        type="date"
-                        value={pickupDate}
-                        min={todayIst}
-                        onChange={(e) => handlePickupChange(e.target.value, pickupTime)}
-                        className="bg-transparent text-xs font-semibold text-[#172B45] focus:outline-none tabular-nums min-w-0"
-                      />
-                      <select
-                        id="hero-rental-pickup-time"
-                        aria-label="Rental pickup time"
-                        value={pickupTime}
-                        onChange={(e) => handlePickupChange(pickupDate, e.target.value)}
-                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-xs font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
-                      >
-                        {TIME_SLOTS.map((slot) => (
-                          <option key={`rent-p-${slot}`} value={slot}>
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Rental Tab: Return Date & Time */}
-              <div className="lg:col-span-3">
-                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
-                  <Clock size={15} className="text-[#52677F] shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap">
-                      Return Date &amp; Time
-                    </span>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <input
-                        id="hero-rental-return-date"
-                        aria-label="Rental return date"
-                        type="date"
-                        value={returnDate}
-                        min={pickupDate || todayIst}
-                        onChange={(e) => {
-                          setReturnDate(e.target.value);
-                          setFormError(null);
-                        }}
-                        className="bg-transparent text-xs font-semibold text-[#172B45] focus:outline-none tabular-nums min-w-0"
-                      />
-                      <select
-                        id="hero-rental-return-time"
-                        aria-label="Rental return time"
-                        value={returnTime}
-                        onChange={(e) => {
-                          setReturnTime(e.target.value);
-                          setFormError(null);
-                        }}
-                        className="bg-[#FFFFFF] border border-[#D4E1F0] text-xs font-semibold text-[#172B45] rounded px-1 py-0.5 focus:outline-none tabular-nums cursor-pointer"
-                      >
-                        {TIME_SLOTS.map((slot) => (
-                          <option key={`rent-r-${slot}`} value={slot}>
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Rental Tab: Vehicle Category */}
-              <div className="md:col-span-2 lg:col-span-3">
-                <div className="h-full min-h-[56px] px-3 py-2 rounded-xl bg-[#EAF2FC] hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] border border-[#D4E1F0] focus-within:border-[#2563EB] flex items-center gap-2 transition-colors">
-                  <Bike size={15} className="text-[#52677F] shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor="hero-vehicle-category"
-                      className="block text-[10px] font-semibold uppercase tracking-wider text-[#52677F] whitespace-nowrap"
-                    >
-                      Vehicle Category
-                    </label>
-                    <select
-                      id="hero-vehicle-category"
-                      value={selectedType}
-                      onChange={(e) => setSelectedType(e.target.value)}
-                      className="w-full bg-[#FFFFFF] border border-[#D4E1F0] text-xs sm:text-sm font-semibold text-[#172B45] rounded px-1.5 py-0.5 focus:outline-none cursor-pointer mt-0.5"
-                    >
-                      <option value="all">All Vehicles</option>
-                      <option value="scooty">Scooties</option>
-                      <option value="bike">Motorcycles</option>
-                      <option value="car">Cars &amp; SUVs</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
+            </div>
+          </div>
 
           {/* Primary Search CTA */}
-          <div className={`${modeTab === "ride" ? "md:col-span-2 lg:shrink-0" : "md:col-span-2 lg:col-span-12"}`}>
+          <div className="md:col-span-2 lg:shrink-0">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full lg:w-auto h-full min-h-[54px] px-5 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.99] disabled:opacity-60 text-white font-heading font-bold text-sm rounded-xl shadow-lg shadow-blue-950/30 flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+              className="w-full lg:w-auto h-full min-h-[56px] px-5 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.99] disabled:opacity-60 text-white font-heading font-bold text-sm rounded-xl shadow-lg shadow-blue-950/20 flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
             >
               {isSubmitting ? (
                 <Loader2 size={16} className="animate-spin" />
               ) : (
                 <>
-                  <span>{modeTab === "ride" ? "Search Rides" : "Find Vehicles"}</span>
+                  <span>Search Rides</span>
                   <ArrowRight size={16} />
                 </>
               )}
