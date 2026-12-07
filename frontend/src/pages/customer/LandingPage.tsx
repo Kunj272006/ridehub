@@ -5,9 +5,20 @@ import { HeroBackground } from "../../components/hero/HeroBackground";
 import { HeroContent } from "../../components/hero/HeroContent";
 import { TrustIndicators } from "../../components/hero/TrustIndicators";
 import { SearchBookingPanel } from "../../components/common/SearchBookingPanel";
-import { ArrowRight, ArrowLeft, Star, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  Star,
+  CheckCircle2,
+  Smartphone,
+  Zap,
+  ShieldCheck,
+  Headphones,
+  Bell,
+} from "lucide-react";
 import { RideHubAppPlayer } from "../../components/hero/RideHubAppAnimation";
 import { Reveal } from "../../components/common/Reveal";
+import { useToast } from "../../components/ui/ToastProvider";
 
 const TESTIMONIALS = [
   {
@@ -38,7 +49,9 @@ const TESTIMONIALS = [
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [storyOffset, setStoryOffset] = useState(0);
+  const [launchNotified, setLaunchNotified] = useState(false);
 
   const visibleTestimonials = [
     TESTIMONIALS[storyOffset % TESTIMONIALS.length],
@@ -141,103 +154,136 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Mobile Experience Showcase */}
+      {/* 3. Mobile App Coming Soon Showcase */}
       <Reveal delayMs={60}>
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className="rounded-3xl border border-[#D4E1F0] px-7 sm:px-12 py-10 sm:py-12 overflow-hidden relative shadow-sm"
-          style={{
-            background: "linear-gradient(135deg, #EAF2FC 0%, #F8FBFF 52%, #FFFFFF 100%)",
-          }}
-        >
-          {/* Subtle ambient radial glow behind phones */}
           <div
-            aria-hidden="true"
-            className="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full pointer-events-none opacity-75"
+            className="rounded-3xl border border-[#D4E1F0] px-7 sm:px-12 py-10 sm:py-12 overflow-hidden relative shadow-[0_14px_38px_rgba(15,23,42,0.06)]"
             style={{
-              background: "radial-gradient(circle, rgba(37,99,235,0.14) 0%, rgba(219,234,254,0) 70%)",
+              background: "linear-gradient(125deg, #F8FBFF 0%, #FFFFFF 55%, #EAF2FC 100%)",
             }}
-          />
+          >
+            {/* Subtle ambient glow behind dual phones */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full pointer-events-none opacity-80"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(37,99,235,0.12) 0%, rgba(219,234,254,0) 70%)",
+              }}
+            />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider">
-                Mobile Companion
-              </span>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider">
+                  <Smartphone size={13} />
+                  <span>Mobile App</span>
+                </span>
 
-              <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#172B45] leading-tight">
-                The <span className="text-[#2563EB]">RideHub</span> App Experience
-              </h2>
+                <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0F172A] leading-[1.1] tracking-tight">
+                  The <span className="text-[#2563EB]">RideHub</span> App
+                  <br />
+                  Coming Soon
+                </h2>
 
-              <p className="text-sm sm:text-base text-[#52677F] leading-relaxed max-w-md">
-                Book rides in seconds, verify your identity once, and track live pickups from hub to destination on mobile or desktop.
-              </p>
+                <p className="text-sm sm:text-base text-[#52677F] leading-relaxed max-w-lg">
+                  A dedicated mobile app is on the way. Soon you&apos;ll be able to book, track and manage your rides, anytime, anywhere.
+                </p>
 
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#172B45] font-medium pt-1">
-                {[
-                  "Real-time pickup countdown & live route tracking",
-                  "One-time paperless KYC & instant digital receipts",
-                  "24×7 roadside & trip support right in your pocket",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <CheckCircle2 size={16} className="text-[#16A34A] shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                <div className="flex flex-wrap items-center gap-5 sm:gap-7 pt-1">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Zap size={17} />
+                    </span>
+                    <div className="text-xs font-semibold text-[#172B45] leading-tight">
+                      <span className="block">Book Rides</span>
+                      <span>in Seconds</span>
+                    </div>
+                  </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/explore"
-                  className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-blue-600/20 transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Book a Ride</span>
-                  <ArrowRight size={15} />
-                </Link>
-                <Link
-                  to="/verify"
-                  className="px-5 py-2.5 bg-[#FFFFFF] hover:bg-[#EAF2FC] text-[#172B45] border border-[#D4E1F0] text-xs sm:text-sm font-semibold rounded-xl transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Verify KYC</span>
-                </Link>
-              </div>
-            </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                      <ShieldCheck size={17} />
+                    </span>
+                    <div className="text-xs font-semibold text-[#172B45] leading-tight">
+                      <span className="block">One-Time</span>
+                      <span>KYC</span>
+                    </div>
+                  </div>
 
-            <div className="lg:col-span-6 flex items-center justify-center lg:justify-end gap-5">
-              {/* Back Phone: Brand Splash + Route Pill */}
-              <div className="w-44 sm:w-48 rounded-[34px] bg-gradient-to-b from-[#172B45] to-[#0F172A] text-white p-4 border-[5px] border-[#0A1322] shadow-2xl -rotate-3 hidden sm:flex flex-col justify-between aspect-[9/17]">
-                <div className="mx-auto w-14 h-3 rounded-full bg-black/60" />
-                <div className="flex flex-col items-center text-center space-y-3">
-                  <img
-                    src="/logo-ridehub.png"
-                    alt="RideHub"
-                    className="h-14 w-auto object-contain"
-                  />
-                  <div className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-medium text-blue-100">
-                    Goa · Dehradun · Bengaluru
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Headphones size={17} />
+                    </span>
+                    <div className="text-xs font-semibold text-[#172B45] leading-tight">
+                      <span className="block">24×7</span>
+                      <span>Trip Support</span>
+                    </div>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="p-2.5 rounded-xl bg-white/10 border border-white/10 text-left">
-                    <p className="text-[9px] uppercase tracking-wider text-blue-200 font-semibold">
-                      Next Trip
-                    </p>
-                    <p className="text-[11px] font-bold text-white truncate">
-                      Dehradun → Mussoorie
-                    </p>
-                  </div>
-                  <div className="mx-auto w-14 h-1 rounded-full bg-white/25" />
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLaunchNotified(true);
+                      showToast("You're on the list for RideHub Mobile launch updates!", "success");
+                    }}
+                    className="px-5 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-[12px] shadow-[0_8px_20px_rgba(37,99,235,0.24)] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    {launchNotified ? <CheckCircle2 size={16} /> : <Bell size={16} />}
+                    <span>{launchNotified ? "Updates Enabled" : "Get Launch Updates"}</span>
+                  </button>
+
+                  <Link
+                    to="/explore"
+                    className="px-5 py-3 bg-[#FFFFFF] hover:bg-[#F0F6FF] text-[#172B45] border border-[#D4E1F0] text-xs sm:text-sm font-bold rounded-[12px] transition-colors inline-flex items-center gap-2"
+                  >
+                    <span>Learn More</span>
+                    <ArrowRight size={15} />
+                  </Link>
                 </div>
               </div>
 
-              {/* Front Phone: Remotion-Animated Live Ride Flow */}
-              <div className="w-52 sm:w-56 rounded-[34px] bg-[#FFFFFF] overflow-hidden border-[5px] border-[#172B45] shadow-2xl rotate-2 aspect-[9/17]">
-                <RideHubAppPlayer />
+              <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
+                <div className="relative flex items-center justify-center">
+                  {/* Back Left Phone: Dark Splash with White Logo & Blue Wave */}
+                  <div className="w-40 sm:w-44 rounded-[32px] bg-gradient-to-b from-[#0F2447] via-[#0B1933] to-[#071124] text-white border-[5px] border-[#111827] shadow-[0_24px_50px_rgba(15,23,42,0.32)] -rotate-3 hidden sm:flex flex-col justify-between aspect-[9/17.5] overflow-hidden relative -mr-6 sm:-mr-8 mb-3 pr-3">
+                    <div className="pt-3 flex justify-center">
+                      <span className="w-12 h-3 rounded-full bg-black/75" />
+                    </div>
+                    <div className="px-3 flex flex-col items-center justify-center z-10 -mt-3">
+                      <img
+                        src="/logo-ridehub.png"
+                        alt="RideHub"
+                        className="w-24 h-auto object-contain"
+                      />
+                    </div>
+                    <div className="relative h-14 w-full pointer-events-none">
+                      <svg viewBox="0 0 220 70" preserveAspectRatio="none" className="w-full h-full" aria-hidden="true">
+                        <path
+                          d="M0 30 C60 8, 130 48, 220 20 L220 75 L0 75 Z"
+                          fill="#1D4ED8"
+                          opacity="0.28"
+                        />
+                        <path
+                          d="M0 46 C75 24, 155 58, 220 38 L220 75 L0 75 Z"
+                          fill="#2563EB"
+                          opacity="0.22"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Front Right Phone: Light Screen with RideHub Logo & Coming Soon Pill */}
+                  <div className="relative z-10 w-48 sm:w-52 rounded-[34px] bg-[#FFFFFF] overflow-hidden border-[5px] border-[#1F2937] shadow-[0_28px_58px_rgba(15,23,42,0.22)] rotate-[3deg] aspect-[9/17.5]">
+                    <RideHubAppPlayer />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       </Reveal>
 
       {/* 4. Become a RideHub Partner */}
