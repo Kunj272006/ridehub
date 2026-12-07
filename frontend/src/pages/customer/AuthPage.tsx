@@ -328,9 +328,21 @@ export const AuthPage: React.FC = () => {
               ) : (
                 <form onSubmit={handleVerifyAndLogin} className="space-y-4">
                   {devOtpPreview && (
-                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
-                      <strong>Staging OTP Preview:</strong>{" "}
-                      <code className="font-mono font-bold text-sm">{devOtpPreview}</code>
+                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-center justify-between gap-2 flex-wrap">
+                      <div>
+                        <strong>Dev OTP Preview:</strong>{" "}
+                        <code className="font-mono font-bold text-sm">{devOtpPreview}</code>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOtpCode(devOtpPreview);
+                          setErrorMessage("");
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-amber-900 hover:bg-amber-800 text-white font-semibold cursor-pointer transition-colors"
+                      >
+                        Use Code
+                      </button>
                     </div>
                   )}
 
@@ -349,6 +361,13 @@ export const AuthPage: React.FC = () => {
                       autoComplete="one-time-code"
                       className="w-full px-3.5 py-3 bg-[#FFFFFF] border border-[#D4E1F0] rounded-[11px] text-base font-mono font-bold text-center tracking-widest text-[#172B45] focus:outline-none focus:border-[#2563EB] tabular-nums"
                     />
+                    {!devOtpPreview && (
+                      <p className="text-[11px] text-[#64748B]">
+                        Enter the 6-digit code sent to your mobile number, or enable{" "}
+                        <code className="font-mono">OTP_SMS_WEBHOOK_URL</code> / non-production{" "}
+                        <code className="font-mono">ALLOW_DEV_OTP_PREVIEW</code> on your backend.
+                      </p>
+                    )}
                   </div>
 
                   <button

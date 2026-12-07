@@ -559,4 +559,30 @@ describe("Booking Extensions, Cancellations, Partner CRUD, Admin Review & Prod D
       config.mongodbUri = prevUri;
     }
   });
+
+  it("blocks /api/auth/otp/send with 503 OTP_PROVIDER_UNCONFIGURED in production without SMS webhook", async () => {
+    const prevProd = config.isProduction;
+    const prevSms = config.smsWebhookUrl;
+    const prevDevOtp = config.allowDevOtpPreview;
+    try {
+      config.isProduction = true;
+      config.smsWebhookUrl = "";
+      config.allowDevOtpPreview = false;
+      const res = await request("/api/auth/otp/send", {
+        method: "POST",
+        body: JSON.stringify({
+          name: "Prod Tester",
+          email: "prod.tester@ridehub.in",
+          phone: "9193650251",
+        }),
+      });
+      expect(res.status).toBe(503);
+      expect(res.body.error.code).toBe("OTP_PROVIDER_UNCONFIGURED");
+      expect(res.body.devOtpPreview).toBeUndefined();
+    } finally {
+      config.isProduction = prevProd;
+      config.smsWebhookUrl = prevSms;
+      config.allowDevOtpPreview = prevDevOtp;
+    }
+  });
 });

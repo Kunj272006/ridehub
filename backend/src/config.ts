@@ -66,7 +66,10 @@ export const config = {
   otpTtlMs: 5 * 60 * 1000,
   otpCooldownMs: 30 * 1000,
   otpMaxAttempts: 5,
-  allowDevOtpPreview: !isProduction && process.env.ALLOW_DEV_OTP_PREVIEW === "true",
+  allowDevOtpPreview:
+    !isProduction &&
+    (process.env.ALLOW_DEV_OTP_PREVIEW === "true" ||
+      (!process.env.OTP_SMS_WEBHOOK_URL && process.env.ALLOW_DEV_OTP_PREVIEW !== "false")),
   allowDemoMode: !isProduction && process.env.ALLOW_DEMO_MODE === "true",
   smsWebhookUrl: (process.env.OTP_SMS_WEBHOOK_URL || "").trim(),
   paymentMode: (process.env.PAYMENT_MODE || (isProduction ? "sandbox_strict" : "sandbox")) as

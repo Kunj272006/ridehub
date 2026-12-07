@@ -48,5 +48,13 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     );
   }
 
+  if (res.status !== 204 && (!isJson || payload === null)) {
+    throw new ApiError(
+      0,
+      "NETWORK_ERROR",
+      "RideHub API service did not return a JSON response. Check that the backend server is reachable."
+    );
+  }
+
   return payload as T;
 }

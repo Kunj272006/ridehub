@@ -121,6 +121,15 @@ authRouter.post("/otp/send", otpSendLimiter, async (req: Request, res: Response,
       });
     }
 
+    if (config.isProduction && !config.smsWebhookUrl) {
+      return res.status(503).json({
+        error: {
+          code: "OTP_PROVIDER_UNCONFIGURED",
+          message: "SMS OTP gateway is not configured in production environment.",
+        },
+      });
+    }
+
     const store = getStore();
     const normalizedEmail = email.toLowerCase();
     const existingByPhone = await store.findUserByPhone(phoneResult.e164);
@@ -171,15 +180,6 @@ authRouter.post("/otp/send", otpSendLimiter, async (req: Request, res: Response,
       createdAt: now,
     };
 
-    if (config.isProduction && !config.smsWebhookUrl) {
-      return res.status(503).json({
-        error: {
-          code: "OTP_PROVIDER_UNCONFIGURED",
-          message: "SMS OTP gateway is not configured in production environment.",
-        },
-      });
-    }
-
     await store.saveOtpChallenge(challenge);
 
     if (config.smsWebhookUrl) {
@@ -195,7 +195,13 @@ authRouter.post("/otp/send", otpSendLimiter, async (req: Request, res: Response,
         });
       }
     } else {
-      logger.info({ phone: phoneResult.display }, "OTP challenge generated in non-production mode");
+      logger.info(
+        {
+          phone: phoneResult.display,
+          ...(config.allowDevOtpPreview ? { devOtp: otpCode } : {}),
+        },
+        "OTP challenge generated in non-production mode"
+      );
     }
 
     return res.json({
