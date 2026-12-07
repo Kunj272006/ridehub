@@ -11,7 +11,6 @@ import { AppProvider, useApp } from "./context/AppContext";
 import { ToastProvider } from "./components/ui/ToastProvider";
 import { Navbar } from "./components/common/Navbar";
 import { Footer } from "./components/ui/Footer";
-import { AiAssistantDrawer } from "./components/ai/AiAssistantDrawer";
 import { Role } from "./types";
 import { Loader2, ShieldAlert, ArrowLeft } from "lucide-react";
 
@@ -286,7 +285,6 @@ const AppShell: React.FC = () => {
       </main>
 
       <Footer />
-      <AiAssistantDrawer />
     </div>
   );
 };
