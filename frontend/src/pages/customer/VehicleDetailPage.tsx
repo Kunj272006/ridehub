@@ -158,7 +158,9 @@ export const VehicleDetailPage: React.FC = () => {
     <div className="pb-16 space-y-6">
       {/* Screen 13 Scenic Header Banner */}
       <PageBanner
+        eyebrow="Verified Rental Specification"
         title="Vehicle Details"
+        accentWord="Details"
         subtitle="Complete inspection logs, specifications, rental inclusions and verified reviews before you reserve."
         backTo="/explore"
         backLabel="Back to Results"
@@ -168,8 +170,8 @@ export const VehicleDetailPage: React.FC = () => {
           { label: vehicle.model },
         ]}
       >
-        {/* Top White Showcase Card matching Screen 13 */}
-        <div className="bg-white text-[#172B45] rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Top White Showcase Card */}
+        <div className="bg-white text-[#172B45] rounded-3xl border border-[#D4E1F0] p-5 sm:p-7 shadow-[0_18px_46px_rgba(15,23,42,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Gallery + 360 Walkaround Trigger */}
           <div className="lg:col-span-5 space-y-3">
             <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-[#E2E8F0]">
@@ -302,8 +304,8 @@ export const VehicleDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Embedded Booking & Rate Summary Box matching Screen 13 */}
-          <div className="lg:col-span-3 bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] space-y-4">
+          {/* Right Embedded Booking & Rate Summary Box */}
+          <div className="lg:col-span-3 bg-[#F8FBFF] rounded-2xl p-4 sm:p-5 border border-[#D4E1F0] space-y-4">
             <div>
               <div className="flex items-baseline gap-1.5">
                 <span className="font-heading font-extrabold text-2xl text-[#172B45] tabular-nums">
@@ -375,7 +377,7 @@ export const VehicleDetailPage: React.FC = () => {
               type="button"
               disabled={isUnavailable}
               onClick={() => navigate(`/book/${vehicle.id}`)}
-              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-heading font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_20px_rgba(37,99,235,0.22)]"
             >
               <span>{isUnavailable ? "Currently Unavailable" : "Book This Vehicle"}</span>
               {!isUnavailable && <ArrowRight size={15} />}
@@ -384,11 +386,11 @@ export const VehicleDetailPage: React.FC = () => {
         </div>
       </PageBanner>
 
-      {/* Bottom 3-Column Bento Grid: Information, Inclusions, Policy matching Screen 13 */}
+      {/* Bottom 3-Column Bento Grid: Information, Inclusions, Policy */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Vehicle Information */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-4">
             <h3 className="font-heading font-bold text-base text-[#172B45]">
               Vehicle Information
             </h3>
@@ -412,7 +414,7 @@ export const VehicleDetailPage: React.FC = () => {
           </div>
 
           {/* Card 2: Rental Inclusions */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-4">
             <h3 className="font-heading font-bold text-base text-[#172B45]">Rental Inclusions</h3>
             <ul className="space-y-3 text-xs text-[#172B45]">
               {[
@@ -430,7 +432,7 @@ export const VehicleDetailPage: React.FC = () => {
           </div>
 
           {/* Card 3: Rental Policy */}
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-4">
             <h3 className="font-heading font-bold text-base text-[#172B45]">Rental Policy</h3>
             <ul className="space-y-3 text-xs text-[#172B45]">
               <li className="flex items-start gap-2.5">
@@ -457,8 +459,8 @@ export const VehicleDetailPage: React.FC = () => {
 
         {/* Ratings, Reviews & Partner Garage Trust Audit */}
         {shop && (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+          <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4E1F0] pb-4">
               <div>
                 <h3 className="font-heading font-bold text-lg text-[#172B45]">
                   Partner Garage & Verified Reviews

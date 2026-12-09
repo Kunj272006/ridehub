@@ -483,9 +483,9 @@ export const ShopkeeperDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => void loadPartnerData()}
-              className="px-3.5 py-2 bg-white/15 hover:bg-white/25 border border-white/20 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-white hover:bg-[#F0F6FF] border border-[#D4E1F0] rounded-[10px] text-xs font-bold text-[#172B45] flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
             >
-              <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
+              <RefreshCw size={14} className={loading ? "animate-spin text-[#2563EB]" : "text-[#2563EB]"} /> Refresh
             </button>
             <button
               type="button"

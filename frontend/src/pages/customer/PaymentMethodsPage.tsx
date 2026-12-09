@@ -96,15 +96,15 @@ export const PaymentMethodsPage: React.FC = () => {
       backTo="/rides"
       backLabel="Back to My Rides"
     >
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-6">
+      <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-6">
         <div className="space-y-3">
           <h2 className="font-heading font-bold text-lg text-[#172B45]">My Payment Methods</h2>
           <div className="space-y-3">
             {methods.map((m) => (
               <div
                 key={m.id}
-                className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
-                  m.isDefault ? "bg-[#EAF2FC] border-[#2563EB]" : "bg-[#F8FAFC] border-[#E2E8F0]"
+                className={`p-4 rounded-2xl border flex items-center justify-between gap-3 transition-colors ${
+                  m.isDefault ? "bg-[#EAF2FC] border-[#2563EB]" : "bg-[#F8FBFF] border-[#D4E1F0]"
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">

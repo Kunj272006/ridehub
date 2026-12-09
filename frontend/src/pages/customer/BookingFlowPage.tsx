@@ -425,6 +425,7 @@ export const BookingFlowPage: React.FC = () => {
   return (
     <div className="pb-16 space-y-6">
       <PageBanner
+        eyebrow={currentStep < 5 ? "Secure Booking Funnel" : "Reservation Summary"}
         title={
           currentStep === 5 && confirmedBooking
             ? confirmedBooking.booking.status === "pending_partner_acceptance"
@@ -432,6 +433,7 @@ export const BookingFlowPage: React.FC = () => {
               : "Rental Booked Successfully!"
             : "Rental Checkout"
         }
+        accentWord={currentStep < 5 ? "Checkout" : undefined}
         subtitle={
           currentStep === 5
             ? "Your vehicle reservation and escrow payment summary are verified below."
@@ -443,7 +445,7 @@ export const BookingFlowPage: React.FC = () => {
         centerTitle={currentStep === 5}
       >
         {currentStep < 5 && (
-          <div className="bg-white text-[#172B45] rounded-2xl p-3.5 border border-[#E2E8F0] shadow-lg grid grid-cols-4 gap-2">
+          <div className="bg-[#F8FBFF] text-[#172B45] rounded-2xl p-3.5 border border-[#D4E1F0] shadow-[0_14px_34px_rgba(15,23,42,0.06)] grid grid-cols-4 gap-2">
             {[
               { num: 1, label: "Schedule" },
               { num: 2, label: "Delivery & Points" },
@@ -509,20 +511,20 @@ export const BookingFlowPage: React.FC = () => {
         {currentStep < 5 && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 space-y-5">
-              {/* Compact Vehicle & Renter Strip matching Screen 14 */}
-              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              {/* Compact Vehicle & Renter Strip */}
+              <div className="bg-white rounded-2xl border border-[#D4E1F0] p-4 sm:p-5 shadow-[0_6px_22px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
                     src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
                     alt={vehicle.model}
                     onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
-                    className="w-24 h-16 rounded-xl object-cover border border-[#E2E8F0] shrink-0"
+                    className="w-24 h-16 rounded-xl object-cover border border-[#D4E1F0] shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h1 className="font-heading font-bold text-base sm:text-lg text-[#172B45] truncate">
+                      <h2 className="font-heading font-bold text-base sm:text-lg text-[#172B45] truncate">
                         {vehicle.model}
-                      </h1>
+                      </h2>
                       <span className="verified-seal">Verified Partner</span>
                     </div>
                     <p className="text-xs text-[#64748B] truncate">
@@ -1040,7 +1042,17 @@ export const BookingFlowPage: React.FC = () => {
                     <Copy size={13} />
                   </button>
                 </div>
-                <span className="verified-seal">Confirmed</span>
+                <span
+                  className={
+                    confirmedBooking.booking.status === "pending_partner_acceptance"
+                      ? "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-[#D97706] border border-amber-200"
+                      : "verified-seal"
+                  }
+                >
+                  {confirmedBooking.booking.status === "pending_partner_acceptance"
+                    ? "Pending Partner"
+                    : "Confirmed"}
+                </span>
               </div>
             </div>
 

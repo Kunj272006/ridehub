@@ -185,8 +185,8 @@ export const ActiveRidesPage: React.FC = () => {
       }
     >
       <div className="space-y-6">
-        {/* Screen 7 Filter Tabs & Search Header */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* Filter Tabs & Search Header */}
+        <div className="bg-[#F8FBFF] rounded-2xl border border-[#D4E1F0] p-4 shadow-[0_6px_22px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {[
               { id: "all" as const, label: "All Rides", count: ongoingBookings.length + completedBookings.length + cancelledBookings.length },
@@ -198,10 +198,10 @@ export const ActiveRidesPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setGroupFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   groupFilter === tab.id
-                    ? "bg-[#2563EB] text-white"
-                    : "bg-[#F8FAFC] text-[#172B45] border border-[#E2E8F0] hover:bg-slate-100"
+                    ? "bg-[#2563EB] text-white shadow-xs"
+                    : "bg-white text-[#172B45] border border-[#D4E1F0] hover:bg-[#EAF2FC]"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -211,13 +211,13 @@ export const ActiveRidesPage: React.FC = () => {
           </div>
 
           <div className="relative min-w-[200px]">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#52677F]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search model, hub, or ID..."
-              className="w-full pl-8 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs"
+              className="w-full pl-8 pr-3 py-2 bg-white border border-[#D4E1F0] rounded-xl text-xs text-[#172B45] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
         </div>

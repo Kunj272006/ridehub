@@ -137,9 +137,9 @@ export const AdminDashboard: React.FC = () => {
             type="button"
             onClick={() => void loadOverview()}
             disabled={loading}
-            className="px-4 py-2 bg-white/15 hover:bg-white/25 border border-white/20 rounded-xl text-xs font-bold text-white flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 bg-white hover:bg-[#F0F6FF] border border-[#D4E1F0] rounded-[11px] text-xs font-bold text-[#172B45] flex items-center gap-2 cursor-pointer shadow-xs transition-colors"
           >
-            <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh Data
+            <RefreshCw size={14} className={loading ? "animate-spin text-[#2563EB]" : "text-[#2563EB]"} /> Refresh Data
           </button>
         }
       />

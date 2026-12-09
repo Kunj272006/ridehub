@@ -146,12 +146,19 @@ export const HubXLandingPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
       {/* Hero Banner */}
-      <section className="relative bg-[#0F172A] text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
+      <section className="relative bg-[#0F172A] text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-[0_18px_46px_rgba(15,23,42,0.14)]">
         <img
-          src="/images/hero-mountains.jpg"
-          alt=""
+          src="/images/hero-himalayan-rider.jpg"
+          alt="Motorcyclist riding across scenic Himalayan pass"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-55 pointer-events-none select-none"
+        />
+        <div
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.74) 55%, rgba(15,23,42,0.28) 100%)",
+          }}
         />
         <div className="max-w-3xl space-y-5 relative z-10">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-semibold text-blue-200">

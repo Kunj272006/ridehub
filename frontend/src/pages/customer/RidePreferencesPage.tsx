@@ -99,9 +99,9 @@ export const RidePreferencesPage: React.FC = () => {
           </div>
 
           {/* Seat Count */}
-          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
                 <Users size={18} />
               </div>
               <div>
@@ -114,7 +114,7 @@ export const RidePreferencesPage: React.FC = () => {
             <select
               value={prefs.seats}
               onChange={(e) => updatePref({ seats: e.target.value })}
-              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45]"
+              className="px-3.5 py-2 bg-white border border-[#D4E1F0] rounded-xl text-xs font-bold text-[#172B45]"
             >
               <option value="2">1–2 Riders (Two-Wheeler)</option>
               <option value="4">4 Passengers</option>
@@ -123,9 +123,9 @@ export const RidePreferencesPage: React.FC = () => {
           </div>
 
           {/* Price Range */}
-          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-50 text-[#16A34A] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
                 <IndianRupee size={18} />
               </div>
               <div>
@@ -136,7 +136,7 @@ export const RidePreferencesPage: React.FC = () => {
             <select
               value={prefs.priceRange}
               onChange={(e) => updatePref({ priceRange: e.target.value })}
-              className="px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45]"
+              className="px-3.5 py-2 bg-white border border-[#D4E1F0] rounded-xl text-xs font-bold text-[#172B45]"
             >
               <option value="300-800">₹300 – ₹800 / day</option>
               <option value="500-2000">₹500 – ₹2,000 / day</option>
@@ -144,26 +144,26 @@ export const RidePreferencesPage: React.FC = () => {
             </select>
           </div>
 
-          {/* Toggle Rows matching Screen 10 */}
+          {/* Toggle Rows */}
           {[
             {
               key: "rideSafety" as const,
               icon: ShieldCheck,
-              iconColor: "bg-rose-50 text-rose-600",
+              iconColor: "bg-[#DBEAFE] text-[#2563EB]",
               title: "Pre-Ride Walkaround Safety Prompt",
               sub: "Prompt guided photo capture at every vehicle pickup.",
             },
             {
               key: "notifications" as const,
               icon: Bell,
-              iconColor: "bg-amber-50 text-amber-600",
+              iconColor: "bg-[#DBEAFE] text-[#2563EB]",
               title: "Ride Countdown & Expiry Alerts",
               sub: "Notify ahead of scheduled return window.",
             },
             {
               key: "saveAsDefault" as const,
               icon: Star,
-              iconColor: "bg-indigo-50 text-indigo-600",
+              iconColor: "bg-[#DBEAFE] text-[#2563EB]",
               title: "Apply Category as Search Default",
               sub: "Sync selected category automatically across Explore.",
             },

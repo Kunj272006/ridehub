@@ -157,7 +157,7 @@ export const VerificationPage: React.FC = () => {
                 <span>Your documents stay protected</span>
               </div>
               <p className="text-[11px] text-[#475569] leading-relaxed">
-                Files are encrypted server-side and never written into browser `localStorage`. Garages never retain physical IDs.
+                Files are encrypted server-side and never written into browser storage. Garages never retain physical IDs.
               </p>
               <ul className="space-y-1 text-[11px] text-[#15803D] font-semibold pt-1">
                 <li>✓ +150 Loyalty Points on Approval</li>

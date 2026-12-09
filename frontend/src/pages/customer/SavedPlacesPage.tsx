@@ -101,10 +101,10 @@ export const SavedPlacesPage: React.FC = () => {
   };
 
   const renderIcon = (cat: SavedPlace["category"]) => {
-    if (cat === "home") return { icon: Home, bg: "bg-blue-50 text-[#2563EB]" };
-    if (cat === "work") return { icon: Briefcase, bg: "bg-indigo-50 text-indigo-600" };
-    if (cat === "college") return { icon: GraduationCap, bg: "bg-rose-50 text-rose-600" };
-    return { icon: MapPin, bg: "bg-green-50 text-[#16A34A]" };
+    if (cat === "home") return { icon: Home, bg: "bg-[#DBEAFE] text-[#2563EB]" };
+    if (cat === "work") return { icon: Briefcase, bg: "bg-[#EAF2FC] text-[#1D4ED8]" };
+    if (cat === "college") return { icon: GraduationCap, bg: "bg-[#DBEAFE] text-[#172B45]" };
+    return { icon: MapPin, bg: "bg-[#EAF2FC] text-[#2563EB]" };
   };
 
   return (
@@ -114,13 +114,13 @@ export const SavedPlacesPage: React.FC = () => {
       backTo="/rides"
       backLabel="Back to My Rides"
     >
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+      <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4E1F0] pb-4">
           <h2 className="font-heading font-bold text-lg text-[#172B45]">My Saved Places</h2>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-full flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-[10px] flex items-center gap-1.5 cursor-pointer shadow-[0_6px_16px_rgba(37,99,235,0.22)] transition-colors"
           >
             <Plus size={14} /> Add New Place
           </button>
@@ -133,7 +133,7 @@ export const SavedPlacesPage: React.FC = () => {
             return (
               <div
                 key={p.id}
-                className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-4 rounded-2xl bg-[#F8FBFF] border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#2563EB]/40 transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div

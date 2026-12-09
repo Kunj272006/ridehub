@@ -284,14 +284,16 @@ export const ExplorePage: React.FC = () => {
 
   return (
     <div className="pb-16">
-      {/* Screen 2 & 12 Mountain Banner + Compact Search Summary Bar */}
+      {/* Mountain Breeze Header + Compact Search Summary Bar */}
       <PageBanner
+        eyebrow="Verified Self-Drive Marketplace"
         title="Rental Vehicles"
+        accentWord="Vehicles"
         subtitle="Choose from verified cars, SUVs, motorcycles and scooters from trusted regional garages."
       >
-        <div className="bg-white text-[#172B45] rounded-2xl p-3.5 sm:p-4 border border-[#E2E8F0] shadow-lg grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div className="bg-[#F8FBFF] text-[#172B45] rounded-2xl p-3.5 sm:p-4 border border-[#D4E1F0] shadow-[0_14px_34px_rgba(15,23,42,0.06)] grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           {/* City Hub */}
-          <div className="md:col-span-3 flex items-center justify-between gap-2 px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl">
+          <div className="md:col-span-3 flex items-center justify-between gap-2 px-3 py-2.5 bg-[#FFFFFF] border border-[#D4E1F0] rounded-xl">
             <div className="flex items-center gap-2 min-w-0">
               <MapPin size={15} className="text-[#2563EB] shrink-0" />
               <span className="text-xs sm:text-sm font-bold truncate">
@@ -308,7 +310,7 @@ export const ExplorePage: React.FC = () => {
           </div>
 
           {/* Schedule Pill */}
-          <div className="md:col-span-4 flex items-center gap-2 px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs">
+          <div className="md:col-span-4 flex items-center gap-2 px-3 py-2.5 bg-[#FFFFFF] border border-[#D4E1F0] rounded-xl text-xs">
             <Calendar size={14} className="text-[#2563EB] shrink-0" />
             <span className="font-semibold text-[#172B45] truncate tabular-nums">
               {formatDisplayDateTime(pickupAt)} – {formatDisplayDateTime(returnAt)} (
@@ -323,7 +325,7 @@ export const ExplorePage: React.FC = () => {
             </label>
             <Search
               size={14}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#52677F]"
             />
             <input
               id="explore-search-input"
@@ -331,7 +333,7 @@ export const ExplorePage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search model or area..."
-              className="w-full pl-8 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-medium text-[#172B45] focus:outline-none focus:border-[#2563EB]"
+              className="w-full pl-8 pr-3 py-2.5 bg-[#FFFFFF] border border-[#D4E1F0] rounded-xl text-xs font-medium text-[#172B45] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
@@ -340,7 +342,7 @@ export const ExplorePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate("/rentals")}
-              className="flex-1 py-2 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Search size={13} />
               <span>Modify</span>
@@ -349,11 +351,11 @@ export const ExplorePage: React.FC = () => {
               type="button"
               onClick={handleDetectGps}
               aria-label="Use current GPS location"
-              className="p-2 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-xl text-[#172B45] cursor-pointer"
+              className="p-2.5 bg-[#FFFFFF] hover:bg-[#EAF2FC] border border-[#D4E1F0] rounded-xl text-[#172B45] cursor-pointer transition-colors"
             >
               <Crosshair
                 size={14}
-                className={isDetectingGps ? "animate-spin text-[#2563EB]" : "text-[#64748B]"}
+                className={isDetectingGps ? "animate-spin text-[#2563EB]" : "text-[#52677F]"}
               />
             </button>
           </div>
@@ -361,11 +363,11 @@ export const ExplorePage: React.FC = () => {
       </PageBanner>
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-6">
         {/* City Quick Switch Pills & Mobile Filter Trigger */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-[#64748B]">City Hubs:</span>
+            <span className="text-xs font-bold text-[#52677F]">City Hubs:</span>
             {["Panaji, Goa", "Calangute, Goa", "Dehradun", "Indiranagar, Bengaluru"].map(
               (hub) => {
                 const active = selectedLocation.toLowerCase().includes(hub.split(",")[0].toLowerCase());
@@ -374,10 +376,10 @@ export const ExplorePage: React.FC = () => {
                     key={hub}
                     type="button"
                     onClick={() => setSelectedLocation(hub)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       active
-                        ? "bg-[#172B45] text-white"
-                        : "bg-white hover:bg-slate-100 text-[#172B45] border border-[#E2E8F0]"
+                        ? "bg-[#2563EB] text-white shadow-[0_6px_14px_rgba(37,99,235,0.22)]"
+                        : "bg-white hover:bg-[#F0F6FF] text-[#172B45] border border-[#D4E1F0]"
                     }`}
                   >
                     {hub}
@@ -390,7 +392,7 @@ export const ExplorePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="lg:hidden px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-xl text-xs font-bold text-[#172B45] flex items-center gap-1.5 cursor-pointer"
+            className="lg:hidden px-3.5 py-2 bg-[#F8FBFF] border border-[#D4E1F0] rounded-xl text-xs font-bold text-[#172B45] flex items-center gap-1.5 cursor-pointer"
           >
             <SlidersHorizontal size={14} className="text-[#2563EB]" />
             <span>{mobileFiltersOpen ? "Hide Filters" : "Filters"}</span>
@@ -398,13 +400,13 @@ export const ExplorePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Filter Sidebar matching Screen 12 / Screen 2 */}
+          {/* Left Filter Sidebar (Mountain Breeze Panel) */}
           <aside
-            className={`lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-xs space-y-5 lg:sticky lg:top-20 ${
+            className={`lg:col-span-3 bg-[#F8FBFF] rounded-2xl border border-[#D4E1F0] p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] space-y-5 lg:sticky lg:top-20 ${
               mobileFiltersOpen ? "block" : "hidden lg:block"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#D4E1F0] pb-3">
               <h2 className="font-heading font-bold text-base text-[#172B45] flex items-center gap-2">
                 <SlidersHorizontal size={15} className="text-[#2563EB]" />
                 <span>Filters</span>
@@ -564,19 +566,19 @@ export const ExplorePage: React.FC = () => {
           {/* Center / Right Content Area */}
           <div className="lg:col-span-9 space-y-5">
             {/* Results Bar: Count, Category Pills, Sort & Map Toggle */}
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl border border-[#D4E1F0] p-4 shadow-[0_4px_18px_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <h2 className="font-heading font-bold text-lg text-[#172B45] tabular-nums">
                   {vehicles.length} {vehicles.length === 1 ? "Vehicle" : "Vehicles"} Available
                 </h2>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[#52677F]">
                   {selectedLocation} · {shops.length} verified partner{" "}
                   {shops.length === 1 ? "garage" : "garages"}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1 bg-[#F0F6FF] p-1 rounded-xl border border-[#E2E8F0]">
+                <div className="flex items-center gap-1 bg-[#F0F6FF] p-1 rounded-xl border border-[#D4E1F0]">
                   {[
                     { id: "all", label: "All" },
                     { id: "scooty", label: "Scooters" },
@@ -590,7 +592,7 @@ export const ExplorePage: React.FC = () => {
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                         selectedType === pill.id
                           ? "bg-[#2563EB] text-white"
-                          : "text-[#64748B] hover:text-[#172B45]"
+                          : "text-[#52677F] hover:text-[#172B45]"
                       }`}
                     >
                       {pill.label}
@@ -602,7 +604,7 @@ export const ExplorePage: React.FC = () => {
                   aria-label="Sort rental vehicles"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="px-3 py-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-semibold text-[#172B45]"
+                  className="px-3 py-1.5 bg-[#F8FBFF] border border-[#D4E1F0] rounded-xl text-xs font-semibold text-[#172B45]"
                 >
                   <option value="recommended">Sort: Recommended</option>
                   <option value="price_asc">Price: Low to High</option>
@@ -614,10 +616,10 @@ export const ExplorePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setViewMode((m) => (m === "list" ? "split" : "list"))}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
                     viewMode === "split"
                       ? "bg-[#172B45] border-[#172B45] text-white"
-                      : "bg-white border-[#E2E8F0] text-[#172B45] hover:bg-slate-50"
+                      : "bg-white border-[#D4E1F0] text-[#172B45] hover:bg-[#F0F6FF]"
                   }`}
                 >
                   <Layers size={13} />
@@ -683,15 +685,15 @@ export const ExplorePage: React.FC = () => {
                       return (
                         <article
                           key={vehicle.id}
-                          className="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-xs hover:shadow-md transition-all grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
+                          className="group bg-white rounded-2xl border border-[#D4E1F0] p-4 shadow-[0_4px_18px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_38px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-200 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
                         >
                           {/* Image Thumbnail with Verified Partner + Heart */}
-                          <div className="sm:col-span-4 relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
+                          <div className="sm:col-span-4 relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden bg-[#F0F6FF]">
                             <img
                               src={resolveVehicleImageSrc(vehicle.images[0], vehicle.model, vehicle.type)}
                               alt={vehicle.model}
                               onError={(e) => handleVehicleImgError(e, vehicle.model, vehicle.type)}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                             {vehicle.shopIsHubX && (
                               <span className="absolute bottom-2.5 left-2.5 bg-[#DCFCE7] text-[#15803D] border border-[#BBF7D0] px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-xs">
@@ -770,15 +772,15 @@ export const ExplorePage: React.FC = () => {
                           </div>
 
                           {/* Right Price + CTA */}
-                          <div className="sm:col-span-3 sm:border-l sm:border-[#E2E8F0] sm:pl-4 flex sm:flex-col items-center sm:items-end justify-between gap-3 w-full">
+                          <div className="sm:col-span-3 bg-[#F8FBFF] rounded-xl border border-[#D4E1F0] p-3.5 flex sm:flex-col items-center sm:items-end justify-between gap-3 w-full">
                             <div className="sm:text-right">
                               <div className="flex items-baseline sm:justify-end gap-1">
                                 <span className="font-heading font-extrabold text-xl text-[#172B45] tabular-nums">
                                   {formatINR(vehicle.pricePerDay)}
                                 </span>
-                                <span className="text-xs text-[#64748B]">/ day</span>
+                                <span className="text-xs text-[#52677F]">/ day</span>
                               </div>
-                              <p className="text-[11px] text-[#64748B] tabular-nums">
+                              <p className="text-[11px] text-[#52677F] tabular-nums">
                                 {formatINR(vehicle.pricePerHour)}/hr · Est.{" "}
                                 <strong className="text-[#172B45]">
                                   {formatINR(estQuote.baseAmount)}
@@ -794,7 +796,7 @@ export const ExplorePage: React.FC = () => {
                                 type="button"
                                 disabled={!isAvailable}
                                 onClick={() => navigate(`/book/${vehicle.id}`)}
-                                className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                                className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                               >
                                 <span>{isAvailable ? "Book Now" : "Reserved"}</span>
                                 <ArrowRight size={13} />
@@ -802,7 +804,7 @@ export const ExplorePage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => navigate(`/vehicle/${vehicle.id}`)}
-                                className="px-3 py-1.5 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-[#172B45] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                                className="px-3 py-1.5 bg-[#FFFFFF] hover:bg-[#EAF2FC] border border-[#D4E1F0] text-[#172B45] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                               >
                                 View Details
                               </button>
