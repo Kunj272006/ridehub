@@ -29,7 +29,7 @@ export const Reveal: React.FC<RevealProps> = ({ children, delayMs = 0, className
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -12px 0px" }
     );
 
     observer.observe(node);
@@ -40,9 +40,9 @@ export const Reveal: React.FC<RevealProps> = ({ children, delayMs = 0, className
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-5 scale-[0.985]"
-      } motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 ${className}`}
+      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+      } motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${className}`}
     >
       {children}
     </div>

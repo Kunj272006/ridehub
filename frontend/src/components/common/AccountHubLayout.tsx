@@ -156,7 +156,9 @@ export const AccountHubLayout: React.FC<AccountHubLayoutProps> = ({
             </div>
           </aside>
 
-          <div className="lg:col-span-9 min-w-0">{children}</div>
+          <div key={location.pathname} className="lg:col-span-9 min-w-0 animate-hero-fade">
+            {children}
+          </div>
         </div>
       </div>
     </div>

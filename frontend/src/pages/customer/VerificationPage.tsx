@@ -94,7 +94,7 @@ export const VerificationPage: React.FC = () => {
         }
       />
 
-      <div className="-mt-10 sm:-mt-12 relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="-mt-8 sm:-mt-10 relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_18px_46px_rgba(15,23,42,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Vertical Verification Stepper & Privacy Assurance matching Screen 13 Boards */}
           <aside className="lg:col-span-4 space-y-5 lg:border-r lg:border-[#E2E8F0] lg:pr-6">

@@ -1,26 +1,15 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Player } from "@remotion/player";
 
 const RideHubAppComposition: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  const logoSpring = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 110 },
-  });
-
-  const pillSpring = spring({
-    frame: Math.max(0, frame - 8),
-    fps,
-    config: { damping: 15, stiffness: 120 },
-  });
-
-  // Gentle breathing wave motion so the static screen feels quietly alive
-  const waveShift = Math.sin((frame / 180) * Math.PI * 2) * 8;
-  const pillOpacity = interpolate(frame, [0, 15], [0.85, 1], { extrapolateRight: "clamp" });
+  // Seamless 60fps full-period cycle (frame 0 matches frame 360 cleanly — zero loop pop)
+  const phase = (frame / 360) * Math.PI * 2;
+  const waveShift = Math.sin(phase) * 8;
+  const gentleFloat = Math.sin(phase) * 2;
+  const pillScale = 1 + Math.sin(phase) * 0.015;
 
   return (
     <AbsoluteFill
@@ -93,8 +82,7 @@ const RideHubAppComposition: React.FC = () => {
             width: "136px",
             height: "auto",
             objectFit: "contain",
-            transform: `scale(${0.94 + logoSpring * 0.06}) translateY(${(1 - logoSpring) * 6}px)`,
-            opacity: 0.7 + logoSpring * 0.3,
+            transform: `translate3d(0, ${gentleFloat}px, 0)`,
           }}
         />
 
@@ -111,8 +99,7 @@ const RideHubAppComposition: React.FC = () => {
             fontWeight: 700,
             letterSpacing: "-0.01em",
             boxShadow: "0 4px 12px rgba(37, 99, 235, 0.12)",
-            transform: `scale(${0.92 + pillSpring * 0.08})`,
-            opacity: pillOpacity,
+            transform: `scale(${pillScale})`,
           }}
         >
           Coming Soon
@@ -164,10 +151,10 @@ export const RideHubAppPlayer: React.FC = () => {
   return (
     <Player
       component={RideHubAppComposition}
-      durationInFrames={180}
+      durationInFrames={360}
       compositionWidth={230}
       compositionHeight={430}
-      fps={30}
+      fps={60}
       loop
       autoPlay
       controls={false}

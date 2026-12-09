@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import {
@@ -29,11 +29,13 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
   const currentRoute = location.pathname;
-  const isHomeRoute = currentRoute === "/";
   const isHeroRoute = [
     "/",
     "/rentals",
@@ -112,6 +114,44 @@ export const Navbar: React.FC = () => {
             { label: "For Partners", route: "/hubx", icon: Store },
           ];
 
+  const isDesktopLinkActive = (route: string) => {
+    if (route === "/") return currentRoute === "/";
+    if (route === "/rentals") {
+      return ["/rentals", "/explore", "/vehicle", "/book", "/shop"].some((p) =>
+        currentRoute.startsWith(p)
+      );
+    }
+    if (route === "/rides") {
+      return ["/rides", "/saved-places", "/payment-methods", "/preferences", "/rewards", "/verify"].some((p) =>
+        currentRoute.startsWith(p)
+      );
+    }
+    if (route === "/dashboard") return currentRoute === "/dashboard";
+    return currentRoute.startsWith(route);
+  };
+
+  const activeLinkIdx = navLinks.findIndex((link) => isDesktopLinkActive(link.route));
+
+  // Position and glide the active nav underline via GPU transform without triggering React re-renders
+  useLayoutEffect(() => {
+    const syncIndicator = () => {
+      const bar = indicatorRef.current;
+      const el = activeLinkIdx >= 0 ? linkRefs.current[activeLinkIdx] : null;
+      if (!bar) return;
+      if (!el) {
+        bar.style.opacity = "0";
+        return;
+      }
+      bar.style.opacity = "1";
+      bar.style.width = `${el.offsetWidth}px`;
+      bar.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+    };
+
+    syncIndicator();
+    window.addEventListener("resize", syncIndicator);
+    return () => window.removeEventListener("resize", syncIndicator);
+  }, [activeLinkIdx, currentRoute, activeRole, currentUser]);
+
   const handleLogout = async () => {
     await logout();
     setMobileMenuOpen(false);
@@ -123,12 +163,19 @@ export const Navbar: React.FC = () => {
     <header
       className={`${
         isHeroRoute
-          ? isScrolled
-            ? "fixed top-0 inset-x-0 bg-[#0F172A]/40 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.12)] text-white"
-            : "fixed top-0 inset-x-0 bg-transparent border-b border-transparent text-white"
+          ? "fixed top-0 inset-x-0 text-white"
           : "sticky top-0 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-[0_2px_12px_rgba(15,23,42,0.04)] text-[#172B45]"
-      } z-40 transition-all duration-300`}
+      } z-40`}
     >
+      {/* Pre-composited glass layer on hero routes: fades via GPU opacity instead of toggling backdrop-blur (eliminates scroll stutter) */}
+      {isHeroRoute && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 bg-[#0F172A]/45 backdrop-blur-md border-b border-white/20 shadow-[0_4px_24px_rgba(15,23,42,0.12)] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity] ${
+            isScrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
       <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center h-16 gap-3">
           {/* Logo */}
@@ -164,44 +211,30 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          {/* Center Desktop Navigation (>= 1024px) matching 1.png-15.png */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center justify-self-center gap-5 min-w-0 h-full">
-            {navLinks.map((link) => {
-              const isActive =
-                link.route === "/"
-                  ? currentRoute === "/"
-                  : link.route === "/rentals"
-                    ? ["/rentals", "/explore", "/vehicle", "/book", "/shop"].some((p) =>
-                        currentRoute.startsWith(p)
-                      )
-                    : link.route === "/rides"
-                      ? ["/rides", "/saved-places", "/payment-methods", "/preferences", "/rewards", "/verify"].some((p) =>
-                          currentRoute.startsWith(p)
-                        )
-                      : link.route === "/dashboard"
-                        ? currentRoute === "/dashboard"
-                        : currentRoute.startsWith(link.route);
+          {/* Center Desktop Navigation (>= 1024px) */}
+          <nav
+            ref={navRef}
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center justify-self-center gap-5 min-w-0 h-full relative"
+          >
+            {navLinks.map((link, idx) => {
+              const isActive = idx === activeLinkIdx;
               return (
                 <Link
                   key={link.route}
+                  ref={(el) => {
+                    linkRefs.current[idx] = el;
+                  }}
                   to={link.route}
-                  className={
-                    isHeroRoute && !isHomeRoute
-                      ? `px-3.5 py-1.5 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                          isActive
-                            ? "bg-[#2563EB] text-white font-semibold shadow-[0_6px_16px_rgba(37,99,235,0.34)]"
-                            : "text-white/90 hover:text-white hover:bg-white/10"
-                        }`
-                      : `h-full px-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
-                          isHeroRoute
-                            ? isActive
-                              ? "border-[#3B82F6] text-white font-semibold"
-                              : "border-transparent text-slate-200/90 hover:text-white"
-                            : isActive
-                              ? "border-[#2563EB] text-[#2563EB] font-semibold"
-                              : "border-transparent text-[#334155] hover:text-[#172B45]"
-                        }`
-                  }
+                  className={`h-full px-1.5 text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap ${
+                    isHeroRoute
+                      ? isActive
+                        ? "text-white"
+                        : "text-slate-200/85 hover:text-white"
+                      : isActive
+                        ? "text-[#2563EB]"
+                        : "text-[#334155] hover:text-[#172B45]"
+                  }`}
                 >
                   <span>{link.label}</span>
                   {"badge" in link && link.badge && (
@@ -220,6 +253,14 @@ export const Navbar: React.FC = () => {
                 </Link>
               );
             })}
+            <span
+              ref={indicatorRef}
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full transition-[transform,width,opacity,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isHeroRoute ? "bg-[#3B82F6]" : "bg-[#2563EB]"
+              }`}
+              style={{ opacity: 0 }}
+            />
           </nav>
 
           {/* Desktop Right Controls */}

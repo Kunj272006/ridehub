@@ -45,63 +45,37 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     );
   };
 
-  const backdropMask = children
-    ? "linear-gradient(to bottom, #000000 0%, #000000 calc(100% - 64px), rgba(0,0,0,0.88) calc(100% - 48px), rgba(0,0,0,0.58) calc(100% - 30px), rgba(0,0,0,0.22) calc(100% - 14px), transparent 100%)"
-    : "linear-gradient(to bottom, #000000 0%, #000000 calc(100% - 76px), rgba(0,0,0,0.90) calc(100% - 58px), rgba(0,0,0,0.64) calc(100% - 40px), rgba(0,0,0,0.32) calc(100% - 24px), rgba(0,0,0,0.08) calc(100% - 10px), transparent 100%)";
-
-  const featherMask = "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 45%, #000000 100%)";
-
   return (
-    <div className="relative overflow-hidden bg-[#F8FAFC] text-white">
-      {/* Masked Scenic Backdrop fading smoothly into #F8FAFC canvas without harsh overlay seams */}
+    <div className="relative overflow-hidden bg-[#0A1930] text-white">
+      {/* Panoramic Himalayan Highway Photography matching Homepage & Scenic Design System */}
+      <img
+        src="/images/scenic-banner.jpg"
+        alt=""
+        loading="eager"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-[center_74%] pointer-events-none select-none"
+      />
+
+      {/* Deep Navy Left-to-Right Cinematic Scrim for Crisp Typography + Vibrant Right Mountain Sky */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#0A1930] pointer-events-none select-none"
-        style={{
-          maskImage: backdropMask,
-          WebkitMaskImage: backdropMask,
-        }}
-      >
-        {/* Panoramic Himalayan Highway Photography matching Homepage & Scenic Design System */}
-        <img
-          src="/images/scenic-banner.jpg"
-          alt=""
-          className="w-full h-full object-cover object-[center_78%]"
-        />
-
-        {/* Deep Navy Left-to-Right Cinematic Scrim for Crisp Typography + Vibrant Right Mountain Sky */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(95deg, rgba(8,22,44,0.88) 0%, rgba(12,31,61,0.52) 46%, rgba(15,23,42,0.10) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-24"
-          style={{
-            background: "linear-gradient(180deg, rgba(7,18,38,0.55) 0%, rgba(7,18,38,0) 100%)",
-          }}
-        />
-      </div>
-
-      {/* Atmospheric Edge Blur + Subtle Mist Cushion so road texture softens natively into #F8FAFC */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-x-0 bottom-0 pointer-events-none backdrop-blur-[5px] ${
-          children ? "h-12 sm:h-14" : "h-16 sm:h-20"
-        }`}
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(248,250,252,0) 0%, rgba(241,245,251,0.38) 55%, rgba(248,250,252,0.86) 100%)",
-          maskImage: featherMask,
-          WebkitMaskImage: featherMask,
+            "linear-gradient(95deg, rgba(8,22,44,0.88) 0%, rgba(12,31,61,0.52) 46%, rgba(15,23,42,0.10) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-24 pointer-events-none"
+        style={{
+          background: "linear-gradient(180deg, rgba(7,18,38,0.55) 0%, rgba(7,18,38,0) 100%)",
         }}
       />
 
       <div
         className={`relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 pt-24 sm:pt-28 ${
-          children ? "pb-14 sm:pb-16" : "pb-24 sm:pb-28"
+          children ? "pb-12 sm:pb-14" : "pb-24 sm:pb-28"
         }`}
       >
         {(backTo || (breadcrumbs && breadcrumbs.length > 0)) && (
@@ -135,7 +109,8 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         )}
 
         <div
-          className={`flex flex-col sm:flex-row ${
+          key={title}
+          className={`animate-hero-fade flex flex-col sm:flex-row ${
             centerTitle ? "items-center text-center justify-center" : "sm:items-end justify-between"
           } gap-4`}
         >
