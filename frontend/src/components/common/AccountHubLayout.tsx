@@ -76,7 +76,7 @@ export const AccountHubLayout: React.FC<AccountHubLayoutProps> = ({
         rightBadge={rightBadge}
       />
 
-      <div className="-mt-10 sm:-mt-12 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6">
+      <div className="-mt-8 sm:-mt-10 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Elevated Left Account Navigation Card with Subtle Mountain Silhouette Footer */}
           <aside className="lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden relative flex flex-col">
