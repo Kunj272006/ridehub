@@ -71,6 +71,17 @@ export const PageBanner: React.FC<PageBannerProps> = ({
           background: "linear-gradient(180deg, rgba(7,18,38,0.55) 0%, rgba(7,18,38,0) 100%)",
         }}
       />
+      {/* Seamless white/slate bottom fade into #F8FAFC matching Homepage HeroBackground */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-x-0 bottom-0 pointer-events-none z-[5] ${
+          children ? "h-16 sm:h-20" : "h-24 sm:h-28"
+        }`}
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(248,250,252,0) 0%, rgba(248,250,252,0.42) 48%, rgba(248,250,252,0.92) 84%, #F8FAFC 100%)",
+        }}
+      />
 
       <div
         className={`relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 pt-24 sm:pt-28 ${
