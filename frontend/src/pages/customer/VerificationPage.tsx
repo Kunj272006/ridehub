@@ -63,10 +63,12 @@ export const VerificationPage: React.FC = () => {
   };
 
   return (
-    <div className="pb-16 space-y-6">
-      {/* Screen 13 Verification Mountain Banner */}
+    <div className="pb-16">
+      {/* Verification Scenic Mountain Banner */}
       <PageBanner
+        eyebrow="Identity & Licence Vault"
         title="Verify Your Documents"
+        accentWord="Documents"
         subtitle="Quick paperless identity and licence check to unlock verified self-drive pickups across India."
         backTo="/explore"
         backLabel="Back to Results"
@@ -85,15 +87,15 @@ export const VerificationPage: React.FC = () => {
               <AlertCircle size={13} /> Rejected — Re-upload Needed
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 backdrop-blur-md text-white px-3.5 py-1.5 rounded-full text-xs font-semibold">
               Action Required Before Pickup
             </span>
           )
         }
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="-mt-10 sm:-mt-12 relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_18px_46px_rgba(15,23,42,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Vertical Verification Stepper & Privacy Assurance matching Screen 13 Boards */}
           <aside className="lg:col-span-4 space-y-5 lg:border-r lg:border-[#E2E8F0] lg:pr-6">
             <div className="space-y-3">

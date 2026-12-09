@@ -110,6 +110,7 @@ export const SavedPlacesPage: React.FC = () => {
   return (
     <AccountHubLayout
       title="Saved Places"
+      accentWord="Places"
       subtitle="Keep your favorite pickup neighborhoods ready for faster bookings."
       backTo="/rides"
       backLabel="Back to My Rides"

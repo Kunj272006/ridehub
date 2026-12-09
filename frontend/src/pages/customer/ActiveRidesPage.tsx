@@ -16,6 +16,11 @@ import {
   Star,
   Gauge,
   Search,
+  Layers,
+  Calendar,
+  XCircle,
+  ChevronRight,
+  Bike,
 } from "lucide-react";
 
 export const ActiveRidesPage: React.FC = () => {
@@ -175,7 +180,8 @@ export const ActiveRidesPage: React.FC = () => {
   return (
     <AccountHubLayout
       title="My Rides"
-      subtitle="Track active rental countdowns, inspect pickup walkarounds, extend rides, and review receipts."
+      accentWord="Rides"
+      subtitle="Track, manage and review your rides, all in one place."
       rightBadge={
         ongoingBookings.length > 0 ? (
           <span className="verified-seal">
@@ -184,41 +190,48 @@ export const ActiveRidesPage: React.FC = () => {
         ) : undefined
       }
     >
-      <div className="space-y-6">
-        {/* Filter Tabs & Search Header */}
-        <div className="bg-[#F8FBFF] rounded-2xl border border-[#D4E1F0] p-4 shadow-[0_6px_22px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="space-y-5">
+        {/* Filter Tabs & Search Header matching Reference Design */}
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-2.5 sm:px-3.5 shadow-[0_12px_34px_rgba(15,23,42,0.07)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { id: "all" as const, label: "All Rides", count: ongoingBookings.length + completedBookings.length + cancelledBookings.length },
-              { id: "upcoming" as const, label: "Upcoming", count: ongoingBookings.length },
-              { id: "past" as const, label: "Past", count: completedBookings.length },
-              { id: "cancelled" as const, label: "Cancelled", count: cancelledBookings.length },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setGroupFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  groupFilter === tab.id
-                    ? "bg-[#2563EB] text-white shadow-xs"
-                    : "bg-white text-[#172B45] border border-[#D4E1F0] hover:bg-[#EAF2FC]"
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className="text-[10px] opacity-85 tabular-nums">({tab.count})</span>
-              </button>
-            ))}
+              { id: "all" as const, label: "All Rides", icon: Layers, count: ongoingBookings.length + completedBookings.length + cancelledBookings.length },
+              { id: "upcoming" as const, label: "Upcoming", icon: Calendar, count: ongoingBookings.length },
+              { id: "past" as const, label: "Past", icon: CheckCircle2, count: completedBookings.length },
+              { id: "cancelled" as const, label: "Cancelled", icon: XCircle, count: cancelledBookings.length },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              const active = groupFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setGroupFilter(tab.id)}
+                  className={`px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                    active
+                      ? "bg-[#2563EB] text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]"
+                      : "bg-transparent text-[#172B45] hover:bg-[#F0F6FF]"
+                  }`}
+                >
+                  <TabIcon size={13} className={active ? "text-white" : "text-[#52677F]"} />
+                  <span>{tab.label}</span>
+                  <span className="text-[11px] opacity-85 tabular-nums">({tab.count})</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="relative min-w-[200px]">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#52677F]" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search model, hub, or ID..."
-              className="w-full pl-8 pr-3 py-2 bg-white border border-[#D4E1F0] rounded-xl text-xs text-[#172B45] focus:outline-none focus:border-[#2563EB]"
-            />
+          <div className="flex items-center gap-3 lg:border-l lg:border-[#E2E8F0] lg:pl-3">
+            <div className="relative flex-1 lg:w-64">
+              <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#52677F]" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search model, hub, or booking ID..."
+                className="w-full pl-9 pr-4 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-full text-xs text-[#172B45] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"
+              />
+            </div>
           </div>
         </div>
 
@@ -399,33 +412,49 @@ export const ActiveRidesPage: React.FC = () => {
         </div>
       ) : (
         <EmptyState
-          icon={<Clock size={24} />}
+          variant="scenic"
+          scenicImage="/images/journey-weekend.jpg"
+          icon={<Bike size={22} />}
           title="No Active or Upcoming Rides"
-          description="Explore verified vehicles across Goa, Dehradun, and Bengaluru to start a reservation."
+          description="You haven't booked any rides yet. Explore verified vehicles across Goa, Dehradun, and Bengaluru."
           actionLabel="Explore Available Fleet"
           onAction={() => navigate("/explore")}
         />
         )
       ) : null}
 
-      {/* History (Screen 7 Past & Cancelled Sections) */}
+      {/* History (Elevated Card Panel matching Reference Design) */}
       {(groupFilter === "all" || groupFilter === "past" || groupFilter === "cancelled") && (
-      <div className="space-y-4">
-        <h2 className="font-heading font-bold text-lg text-[#172B45]">
-          {groupFilter === "cancelled"
-            ? `Cancelled Rides (${cancelledBookings.length})`
-            : groupFilter === "past"
-              ? `Past Completed Rides (${completedBookings.length})`
-              : `Past & Cancelled Bookings (${pastBookings.length})`}
-        </h2>
-        {pastBookings.length === 0 ? (
-          <p className="text-sm text-[#64748B]">No completed or cancelled rides yet.</p>
-        ) : (
-          <div className="space-y-3">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:px-6 shadow-[0_6px_22px_rgba(15,23,42,0.05)] space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#172B45] flex items-center justify-center shrink-0">
+              <Clock size={18} />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-heading font-bold text-base text-[#172B45]">
+                {groupFilter === "cancelled"
+                  ? `Cancelled Rides (${cancelledBookings.length})`
+                  : groupFilter === "past"
+                    ? `Past Completed Rides (${completedBookings.length})`
+                    : `Past & Cancelled Bookings (${pastBookings.length})`}
+              </h2>
+              {pastBookings.length === 0 && (
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  No completed or cancelled rides yet.
+                </p>
+              )}
+            </div>
+          </div>
+          <ChevronRight size={17} className="text-[#64748B] shrink-0" />
+        </div>
+
+        {pastBookings.length > 0 && (
+          <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
             {pastBookings.map((b) => (
               <div
                 key={b.id}
-                className="bg-white rounded-xl p-4 border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="bg-[#F8FBFF] rounded-xl p-4 border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div>
                   <h3 className="font-heading font-bold text-sm text-[#0F172A]">

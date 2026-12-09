@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertCircle, Database, RefreshCw, SearchX } from "lucide-react";
+import { AlertCircle, ArrowRight, Database, RefreshCw, SearchX } from "lucide-react";
 
 interface EmptyStateProps {
   icon?: React.ReactNode;
@@ -7,6 +7,8 @@ interface EmptyStateProps {
   description: string;
   actionLabel?: string;
   onAction?: () => void;
+  variant?: "default" | "scenic";
+  scenicImage?: string;
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
@@ -15,26 +17,73 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   description,
   actionLabel,
   onAction,
-}) => (
-  <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center space-y-3 shadow-xs">
-    <div className="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] flex items-center justify-center mx-auto">
-      {icon || <SearchX size={24} />}
-    </div>
-    <h3 className="font-heading font-bold text-lg text-[#0F172A]">{title}</h3>
-    <p className="text-sm text-[#64748B] max-w-md mx-auto">{description}</p>
-    {actionLabel && onAction && (
-      <div className="pt-2">
-        <button
-          type="button"
-          onClick={onAction}
-          className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
-        >
-          {actionLabel}
-        </button>
+  variant = "default",
+  scenicImage = "/images/journey-weekend.jpg",
+}) => {
+  if (variant === "scenic") {
+    return (
+      <div className="relative overflow-hidden rounded-3xl bg-[#0B192E] text-white p-7 sm:p-10 min-h-[260px] flex flex-col justify-center shadow-[0_18px_44px_rgba(15,23,42,0.16)] border border-[#1E293B]">
+        <img
+          src={scenicImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(8,22,44,0.94) 0%, rgba(12,30,58,0.82) 48%, rgba(15,23,42,0.22) 100%)",
+          }}
+        />
+        <div className="relative z-10 max-w-md space-y-3.5">
+          <div className="w-11 h-11 rounded-xl bg-white/12 border border-white/20 backdrop-blur-sm text-white flex items-center justify-center">
+            {icon || <SearchX size={21} />}
+          </div>
+          <h3 className="font-heading font-extrabold text-2xl sm:text-[28px] leading-tight text-white">
+            {title}
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{description}</p>
+          {actionLabel && onAction && (
+            <div className="pt-1.5">
+              <button
+                type="button"
+                onClick={onAction}
+                className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-full transition-colors cursor-pointer inline-flex items-center gap-2 shadow-[0_10px_24px_rgba(37,99,235,0.35)]"
+              >
+                <span>{actionLabel}</span>
+                <ArrowRight size={15} />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
-    )}
-  </div>
-);
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-2xl border border-[#D4E1F0] p-10 text-center space-y-3 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+      <div className="w-12 h-12 rounded-xl bg-[#F0F6FF] border border-[#D4E1F0] text-[#2563EB] flex items-center justify-center mx-auto">
+        {icon || <SearchX size={24} />}
+      </div>
+      <h3 className="font-heading font-bold text-lg text-[#172B45]">{title}</h3>
+      <p className="text-sm text-[#52677F] max-w-md mx-auto">{description}</p>
+      {actionLabel && onAction && (
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={onAction}
+            className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-[0_6px_16px_rgba(37,99,235,0.22)]"
+          >
+            <span>{actionLabel}</span>
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface ErrorStateProps {
   title?: string;

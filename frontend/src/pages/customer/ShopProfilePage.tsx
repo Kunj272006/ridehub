@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { apiRequest, ApiError } from "../../api/client";
 import { getPreviewShopById } from "../../data/previewCatalog";
 import { Shop, Vehicle } from "../../types";
 import { TrustScoreCard } from "../../components/common/TrustScoreCard";
+import { PageBanner } from "../../components/common/PageBanner";
 import { VehicleCard } from "../../components/common/VehicleCard";
 import { EmptyState, ErrorState, LoadingSkeletonGrid } from "../../components/ui/StateBlocks";
-import { ArrowLeft, MapPin, CheckCircle2, Star } from "lucide-react";
+import { MapPin, CheckCircle2, Star } from "lucide-react";
 
 export const ShopProfilePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -72,51 +73,50 @@ export const ShopProfilePage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <Link
-        to="/explore"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-100 bg-white px-3.5 py-2 rounded-lg border border-[#E2E8F0]"
-      >
-        <ArrowLeft size={14} /> Back to Marketplace
-      </Link>
+    <div className="pb-16">
+      <PageBanner
+        eyebrow={shop.isHubX ? "HubX Certified Partner" : "Verified Partner Hub"}
+        title={shop.name}
+        subtitle={shop.tagline}
+        backTo="/explore"
+        backLabel="Back to Marketplace"
+      />
 
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {shop.isHubX && (
-              <span className="bg-[#0F172A] text-white text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">
-                HubX Certified
+      <div className="-mt-10 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_18px_44px_rgba(15,23,42,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {shop.isHubX && (
+                <span className="bg-[#0F172A] text-white text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">
+                  HubX Certified
+                </span>
+              )}
+              <span className="verified-seal">
+                <CheckCircle2 size={12} /> {shop.verifiedStatus || "Verified"}
               </span>
-            )}
-            <span className="verified-seal">
-              <CheckCircle2 size={12} /> {shop.verifiedStatus || "Verified"}
-            </span>
+            </div>
+
+            <p className="text-xs text-[#64748B] flex items-center gap-1.5">
+              <MapPin size={14} className="text-[#2563EB]" />
+              <span>{shop.address}</span>
+            </p>
+
+            <div className="flex flex-wrap gap-2 pt-2">
+              {shop.features.map((feat) => (
+                <span
+                  key={feat}
+                  className="text-xs bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1 rounded-lg font-medium"
+                >
+                  ✓ {feat}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">{shop.name}</h1>
-          <p className="text-sm text-[#64748B]">{shop.tagline}</p>
-
-          <p className="text-xs text-[#64748B] flex items-center gap-1.5">
-            <MapPin size={14} className="text-[#2563EB]" />
-            <span>{shop.address}</span>
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {shop.features.map((feat) => (
-              <span
-                key={feat}
-                className="text-xs bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] px-3 py-1 rounded-lg font-medium"
-              >
-                ✓ {feat}
-              </span>
-            ))}
+          <div className="lg:col-span-5">
+            <TrustScoreCard trust={shop.trust} isHubX={shop.isHubX} />
           </div>
         </div>
-
-        <div className="lg:col-span-5">
-          <TrustScoreCard trust={shop.trust} isHubX={shop.isHubX} />
-        </div>
-      </div>
 
       {/* Garage Fleet */}
       <section className="space-y-4">
@@ -166,6 +166,7 @@ export const ShopProfilePage: React.FC = () => {
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 };

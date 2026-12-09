@@ -27,6 +27,7 @@ export const RewardsPage: React.FC = () => {
   return (
     <AccountHubLayout
       title="Rewards & Partner Hotel Perks"
+      accentWord="Perks"
       subtitle={`Scoped to ${currentUser.name} (${currentUser.phone}). Earn 1 point per ₹10 spent at HubX certified garages.`}
       backTo="/rides"
       backLabel="Back to My Rides"
@@ -76,7 +77,9 @@ export const RewardsPage: React.FC = () => {
 
         {coupons.length === 0 ? (
           <EmptyState
-            icon={<Hotel size={24} />}
+            variant="scenic"
+            scenicImage="/images/journey-longdrive.jpg"
+            icon={<Hotel size={22} />}
             title="No Hotel Vouchers Unlocked Yet"
             description="Complete a verified rental with any HubX partner garage to unlock partner hotel stay vouchers."
           />

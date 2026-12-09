@@ -5,9 +5,9 @@ import { apiRequest } from "../../api/client";
 import { Shop, SubscriptionPlanName } from "../../types";
 import { formatINR } from "../../utils/formatters";
 import { useToast } from "../../components/ui/ToastProvider";
+import { PageBanner } from "../../components/common/PageBanner";
 import {
   Check,
-  Store,
   ShieldCheck,
   Sparkles,
   TrendingUp,
@@ -144,66 +144,47 @@ export const HubXLandingPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-      {/* Hero Banner */}
-      <section className="relative bg-[#0F172A] text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-[0_18px_46px_rgba(15,23,42,0.14)]">
-        <img
-          src="/images/hero-himalayan-rider.jpg"
-          alt="Motorcyclist riding across scenic Himalayan pass"
-          className="absolute inset-0 w-full h-full object-cover object-right opacity-55 pointer-events-none select-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(95deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.74) 55%, rgba(15,23,42,0.28) 100%)",
-          }}
-        />
-        <div className="max-w-3xl space-y-5 relative z-10">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-semibold text-blue-200">
-            <Store size={14} /> HubX Partner Operating System
-          </div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-            Manage Your Rental Fleet With Zero Double-Bookings & Escrow Deposit Protection
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Replace WhatsApp spreadsheets and lost deposits with server-enforced conflict locks, Aadhaar-verified renters, AI-assisted dynamic pricing, and 30-day risk-free onboarding.
-          </p>
+    <div className="pb-16">
+      <PageBanner
+        eyebrow="HubX Partner Operating System"
+        title="Manage Your Fleet With Escrow Protection"
+        accentWord="Escrow Protection"
+        subtitle="Replace WhatsApp spreadsheets and lost deposits with server-enforced conflict locks, verified renters, dynamic pricing, and 30-day risk-free onboarding."
+      >
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {isPartner ? (
+            <button
+              type="button"
+              onClick={() => navigate("/dashboard")}
+              className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-full shadow-[0_10px_24px_rgba(37,99,235,0.34)] transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <span>Open Partner Control Desk</span>
+              <ArrowRight size={16} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                if (!currentUser) {
+                  navigate(`/auth?redirect=${encodeURIComponent("/hubx")}`);
+                } else {
+                  setShowApplyForm(true);
+                }
+              }}
+              className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-full shadow-[0_10px_24px_rgba(37,99,235,0.34)] transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <span>{currentUser ? "Apply for Verified HubX Account" : "Sign In to Apply as Partner"}</span>
+              <ArrowRight size={16} />
+            </button>
+          )}
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            {isPartner ? (
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard")}
-                className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                <span>Open Partner Control Desk</span>
-                <ArrowRight size={16} />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  if (!currentUser) {
-                    navigate(`/auth?redirect=${encodeURIComponent("/hubx")}`);
-                  } else {
-                    setShowApplyForm(true);
-                  }
-                }}
-                className="px-6 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                <span>{currentUser ? "Apply for Verified HubX Account" : "Sign In to Apply as Partner"}</span>
-                <ArrowRight size={16} />
-              </button>
-            )}
-
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-200 px-3 py-2">
-              <Lock size={14} className="text-[#93C5FD]" /> Partner portals require role approval
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-200 px-3 py-2 bg-white/10 border border-white/15 backdrop-blur-md rounded-full">
+            <Lock size={13} className="text-[#93C5FD]" /> Partner portals require role approval
+          </span>
         </div>
-      </section>
+      </PageBanner>
+
+      <div className="-mt-8 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
       {/* Value Pillars */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -423,6 +404,7 @@ export const HubXLandingPage: React.FC = () => {
           )}
         </section>
       )}
+      </div>
     </div>
   );
 };

@@ -92,6 +92,7 @@ export const PaymentMethodsPage: React.FC = () => {
   return (
     <AccountHubLayout
       title="Payment Methods"
+      accentWord="Methods"
       subtitle="Manage saved UPI handles cleanly — RideHub never stores raw card numbers or CVVs."
       backTo="/rides"
       backLabel="Back to My Rides"

@@ -33,7 +33,25 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
 
   const currentRoute = location.pathname;
-  const isHeroRoute = currentRoute === "/";
+  const isHomeRoute = currentRoute === "/";
+  const isHeroRoute = [
+    "/",
+    "/rentals",
+    "/explore",
+    "/vehicle",
+    "/book",
+    "/rides",
+    "/my-rides",
+    "/saved-places",
+    "/payment-methods",
+    "/preferences",
+    "/rewards",
+    "/verify",
+    "/hubx",
+    "/dashboard",
+    "/admin",
+    "/shop",
+  ].some((p) => (p === "/" ? currentRoute === "/" : currentRoute.startsWith(p)));
 
   useEffect(() => {
     const onScroll = () => {
@@ -157,7 +175,7 @@ export const Navbar: React.FC = () => {
                         currentRoute.startsWith(p)
                       )
                     : link.route === "/rides"
-                      ? ["/rides", "/saved-places", "/payment-methods", "/preferences"].some((p) =>
+                      ? ["/rides", "/saved-places", "/payment-methods", "/preferences", "/rewards", "/verify"].some((p) =>
                           currentRoute.startsWith(p)
                         )
                       : link.route === "/dashboard"
@@ -167,15 +185,23 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.route}
                   to={link.route}
-                  className={`h-full px-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
-                    isHeroRoute
-                      ? isActive
-                        ? "border-[#3B82F6] text-white font-semibold"
-                        : "border-transparent text-slate-200/90 hover:text-white"
-                      : isActive
-                        ? "border-[#2563EB] text-[#2563EB] font-semibold"
-                        : "border-transparent text-[#334155] hover:text-[#172B45]"
-                  }`}
+                  className={
+                    isHeroRoute && !isHomeRoute
+                      ? `px-3.5 py-1.5 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                          isActive
+                            ? "bg-[#2563EB] text-white font-semibold shadow-[0_6px_16px_rgba(37,99,235,0.34)]"
+                            : "text-white/90 hover:text-white hover:bg-white/10"
+                        }`
+                      : `h-full px-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap border-b-2 ${
+                          isHeroRoute
+                            ? isActive
+                              ? "border-[#3B82F6] text-white font-semibold"
+                              : "border-transparent text-slate-200/90 hover:text-white"
+                            : isActive
+                              ? "border-[#2563EB] text-[#2563EB] font-semibold"
+                              : "border-transparent text-[#334155] hover:text-[#172B45]"
+                        }`
+                  }
                 >
                   <span>{link.label}</span>
                   {"badge" in link && link.badge && (

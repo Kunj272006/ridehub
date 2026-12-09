@@ -131,20 +131,21 @@ export const AdminDashboard: React.FC = () => {
       <PageBanner
         eyebrow="Server-Verified Administrator"
         title="RideHub Operations Console"
+        accentWord="Console"
         subtitle="Verify renter KYC submissions, approve partner garages, and monitor cross-city bookings."
         rightBadge={
           <button
             type="button"
             onClick={() => void loadOverview()}
             disabled={loading}
-            className="px-4 py-2 bg-white hover:bg-[#F0F6FF] border border-[#D4E1F0] rounded-[11px] text-xs font-bold text-[#172B45] flex items-center gap-2 cursor-pointer shadow-xs transition-colors"
+            className="px-4 py-2 bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md rounded-full text-xs font-bold text-white flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <RefreshCw size={14} className={loading ? "animate-spin text-[#2563EB]" : "text-[#2563EB]"} /> Refresh Data
+            <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh Data
           </button>
         }
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="-mt-8 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
       {/* Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -39,52 +39,52 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     return (
       <>
         {before}
-        <span className="text-[#2563EB]">{accentWord}</span>
+        <span className="text-[#3B82F6]">{accentWord}</span>
         {after}
       </>
     );
   };
 
   return (
-    <div
-      className="relative overflow-hidden border-b border-[#D4E1F0]/70 text-[#172B45]"
-      style={{
-        background:
-          "linear-gradient(135deg, #F0F6FF 0%, #EAF2FC 48%, #F8FAFC 100%)",
-      }}
-    >
-      {/* Subtle misty Himalayan atmospheric wash matching the homepage hero palette */}
+    <div className="relative overflow-hidden bg-[#0A1930] text-white">
+      {/* Panoramic Himalayan Highway Photography matching Homepage & Scenic Design System */}
       <img
         src="/images/hero-himalayan-rider.jpg"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.07] pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover object-[78%_38%] pointer-events-none select-none"
+      />
+
+      {/* Deep Navy Left-to-Right Cinematic Scrim for Crisp Typography + Vibrant Right Mountain Sky */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(95deg, rgba(8,22,44,0.92) 0%, rgba(12,31,61,0.72) 48%, rgba(15,23,42,0.22) 100%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute -top-24 right-8 w-[340px] h-[340px] rounded-full pointer-events-none opacity-80"
+        className="absolute inset-x-0 top-0 h-24 pointer-events-none"
         style={{
-          background:
-            "radial-gradient(circle, rgba(37,99,235,0.12) 0%, rgba(219,234,254,0) 70%)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-10 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(248,250,252,0) 0%, rgba(248,250,252,1) 100%)",
+          background: "linear-gradient(180deg, rgba(7,18,38,0.55) 0%, rgba(7,18,38,0) 100%)",
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10">
+      <div
+        className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 ${
+          children ? "pb-10 sm:pb-12" : "pb-16 sm:pb-20"
+        }`}
+      >
         {(backTo || (breadcrumbs && breadcrumbs.length > 0)) && (
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#52677F] mb-3.5">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-200 mb-4">
             {backTo && (
               <Link
                 to={backTo}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 hover:bg-white border border-[#D4E1F0] text-[#172B45] transition-colors font-semibold shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white transition-colors font-semibold"
               >
-                <ArrowLeft size={13} className="text-[#2563EB]" />
+                <ArrowLeft size={13} />
                 <span>{backLabel}</span>
               </Link>
             )}
@@ -92,13 +92,13 @@ export const PageBanner: React.FC<PageBannerProps> = ({
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5">
                 {breadcrumbs.map((bc, idx) => (
                   <React.Fragment key={bc.label}>
-                    {idx > 0 && <span className="text-[#94A3B8]">›</span>}
+                    {idx > 0 && <span className="text-slate-400">›</span>}
                     {bc.to ? (
-                      <Link to={bc.to} className="hover:text-[#2563EB] transition-colors font-medium">
+                      <Link to={bc.to} className="hover:text-white transition-colors font-medium text-slate-200">
                         {bc.label}
                       </Link>
                     ) : (
-                      <span className="text-[#172B45] font-semibold">{bc.label}</span>
+                      <span className="text-white font-semibold">{bc.label}</span>
                     )}
                   </React.Fragment>
                 ))}
@@ -112,22 +112,25 @@ export const PageBanner: React.FC<PageBannerProps> = ({
             centerTitle ? "items-center text-center justify-center" : "sm:items-end justify-between"
           } gap-4`}
         >
-          <div className={`space-y-2 ${centerTitle ? "max-w-2xl mx-auto" : "max-w-3xl"}`}>
+          <div className={`space-y-2.5 ${centerTitle ? "max-w-2xl mx-auto" : "max-w-3xl"}`}>
             {successBadge && (
-              <div className="w-14 h-14 rounded-full bg-[#16A34A] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-emerald-100">
+              <div className="w-14 h-14 rounded-full bg-[#16A34A] text-white flex items-center justify-center mx-auto mb-3 shadow-lg ring-4 ring-white/20">
                 <Check size={28} strokeWidth={3} />
               </div>
             )}
             {eyebrow && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em]">
-                {eyebrow}
-              </span>
+              <div className={`flex items-center gap-3 ${centerTitle ? "justify-center" : ""}`}>
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#93C5FD]">
+                  {eyebrow}
+                </span>
+                <span className="w-7 h-[2px] rounded-full bg-[#2563EB] inline-block" aria-hidden="true" />
+              </div>
             )}
-            <h1 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#172B45] tracking-[-0.025em] leading-[1.12]">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-[-0.025em] leading-[1.08] drop-shadow-xs">
               {renderTitle()}
             </h1>
             {subtitle && (
-              <p className="text-xs sm:text-sm lg:text-[15px] text-[#52677F] leading-relaxed">
+              <p className="text-xs sm:text-sm lg:text-[15px] text-slate-200/90 leading-relaxed max-w-2xl">
                 {subtitle}
               </p>
             )}
@@ -135,7 +138,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
           {rightBadge && !centerTitle && <div className="shrink-0">{rightBadge}</div>}
         </div>
 
-        {children && <div className="mt-6">{children}</div>}
+        {children && <div className="mt-7">{children}</div>}
       </div>
     </div>
   );

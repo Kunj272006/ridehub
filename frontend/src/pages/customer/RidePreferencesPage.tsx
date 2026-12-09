@@ -63,6 +63,7 @@ export const RidePreferencesPage: React.FC = () => {
   return (
     <AccountHubLayout
       title="Ride Preferences"
+      accentWord="Preferences"
       subtitle="Customize your default vehicle category, safety checks, and alerts."
       backTo="/rides"
       backLabel="Back to My Rides"
