@@ -48,6 +48,7 @@ export const ActiveRidesPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [groupFilter, setGroupFilter] = useState<"all" | "upcoming" | "past" | "cancelled">("all");
+  const [historyOpenOverride, setHistoryOpenOverride] = useState<boolean | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Date.now()), 1000);
@@ -413,7 +414,7 @@ export const ActiveRidesPage: React.FC = () => {
       ) : (
         <EmptyState
           variant="scenic"
-          scenicImage="/images/journey-weekend.jpg"
+          scenicImage="/images/empty-road-scenic.jpg"
           icon={<Bike size={22} />}
           title="No Active or Upcoming Rides"
           description="You haven't booked any rides yet. Explore verified vehicles across Goa, Dehradun, and Bengaluru."
@@ -423,65 +424,93 @@ export const ActiveRidesPage: React.FC = () => {
         )
       ) : null}
 
-      {/* History (Elevated Card Panel matching Reference Design) */}
-      {(groupFilter === "all" || groupFilter === "past" || groupFilter === "cancelled") && (
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:px-6 shadow-[0_6px_22px_rgba(15,23,42,0.05)] space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#172B45] flex items-center justify-center shrink-0">
-              <Clock size={18} />
-            </div>
-            <div className="min-w-0">
-              <h2 className="font-heading font-bold text-base text-[#172B45]">
-                {groupFilter === "cancelled"
-                  ? `Cancelled Rides (${cancelledBookings.length})`
-                  : groupFilter === "past"
-                    ? `Past Completed Rides (${completedBookings.length})`
-                    : `Past & Cancelled Bookings (${pastBookings.length})`}
-              </h2>
-              {pastBookings.length === 0 && (
-                <p className="text-xs text-[#64748B] mt-0.5">
-                  No completed or cancelled rides yet.
-                </p>
-              )}
-            </div>
-          </div>
-          <ChevronRight size={17} className="text-[#64748B] shrink-0" />
-        </div>
-
-        {pastBookings.length > 0 && (
-          <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
-            {pastBookings.map((b) => (
-              <div
-                key={b.id}
-                className="bg-[#F8FBFF] rounded-xl p-4 border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div>
-                  <h3 className="font-heading font-bold text-sm text-[#0F172A]">
-                    {b.vehicle?.model || "Vehicle"} · <span className="font-mono text-xs text-[#64748B]">{b.id}</span>
-                  </h3>
-                  <p className="text-xs text-[#64748B] tabular-nums">
-                    {formatDateTime(b.pickupAt)} · Paid {formatINR(b.total)} ·{" "}
-                    <span className="uppercase font-semibold">{b.status}</span>
-                  </p>
+      {/* History (Elevated Interactive Card Panel matching Reference Design) */}
+      {(groupFilter === "all" || groupFilter === "past" || groupFilter === "cancelled") && (() => {
+        const isHistoryExpanded = historyOpenOverride ?? pastBookings.length > 0;
+        return (
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:px-6 shadow-[0_6px_22px_rgba(15,23,42,0.05)] space-y-4">
+            <button
+              type="button"
+              onClick={() => setHistoryOpenOverride(!isHistoryExpanded)}
+              aria-expanded={isHistoryExpanded}
+              className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#172B45] flex items-center justify-center shrink-0">
+                  <Clock size={18} />
                 </div>
-                <div className="text-xs sm:text-right">
-                  {b.status === "cancelled" && typeof b.refundAmount === "number" ? (
-                    <span className="text-[#2563EB] font-semibold tabular-nums">
-                      Refunded {formatINR(b.refundAmount)} ({b.refundPercentage}%)
-                    </span>
-                  ) : (
-                    <span className="text-[#16A34A] font-semibold tabular-nums">
-                      Deposit {formatINR(b.deposit)} Released
-                    </span>
+                <div className="min-w-0">
+                  <h2 className="font-heading font-bold text-base text-[#172B45]">
+                    {groupFilter === "cancelled"
+                      ? `Cancelled Rides (${cancelledBookings.length})`
+                      : groupFilter === "past"
+                        ? `Past Completed Rides (${completedBookings.length})`
+                        : `Past & Cancelled Bookings (${pastBookings.length})`}
+                  </h2>
+                  {pastBookings.length === 0 && (
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                      No completed or cancelled rides yet.
+                    </p>
                   )}
                 </div>
               </div>
-            ))}
+              <ChevronRight
+                size={17}
+                className={`text-[#64748B] group-hover:text-[#172B45] shrink-0 transition-transform duration-200 ${
+                  isHistoryExpanded ? "rotate-90" : ""
+                }`}
+              />
+            </button>
+
+            {isHistoryExpanded && pastBookings.length === 0 && (
+              <div className="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#52677F]">
+                <p>
+                  Completed rides, digital deposit release receipts, and cancellation refund breakdowns are archived here automatically.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate("/explore")}
+                  className="text-[#2563EB] hover:text-[#1D4ED8] font-semibold shrink-0 cursor-pointer"
+                >
+                  Browse Vehicles
+                </button>
+              </div>
+            )}
+
+            {isHistoryExpanded && pastBookings.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
+                {pastBookings.map((b) => (
+                  <div
+                    key={b.id}
+                    className="bg-[#F8FBFF] rounded-xl p-4 border border-[#D4E1F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div>
+                      <h3 className="font-heading font-bold text-sm text-[#0F172A]">
+                        {b.vehicle?.model || "Vehicle"} · <span className="font-mono text-xs text-[#64748B]">{b.id}</span>
+                      </h3>
+                      <p className="text-xs text-[#64748B] tabular-nums">
+                        {formatDateTime(b.pickupAt)} · Paid {formatINR(b.total)} ·{" "}
+                        <span className="uppercase font-semibold">{b.status}</span>
+                      </p>
+                    </div>
+                    <div className="text-xs sm:text-right">
+                      {b.status === "cancelled" && typeof b.refundAmount === "number" ? (
+                        <span className="text-[#2563EB] font-semibold tabular-nums">
+                          Refunded {formatINR(b.refundAmount)} ({b.refundPercentage}%)
+                        </span>
+                      ) : (
+                        <span className="text-[#16A34A] font-semibold tabular-nums">
+                          Deposit {formatINR(b.deposit)} Released
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      )}
+        );
+      })()}
 
       {/* Extend Modal */}
       <Modal

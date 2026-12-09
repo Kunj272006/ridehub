@@ -49,10 +49,10 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     <div className="relative overflow-hidden bg-[#0A1930] text-white">
       {/* Panoramic Himalayan Highway Photography matching Homepage & Scenic Design System */}
       <img
-        src="/images/hero-himalayan-rider.jpg"
+        src="/images/scenic-banner.jpg"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-[78%_38%] pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover object-[center_64%] pointer-events-none select-none"
       />
 
       {/* Deep Navy Left-to-Right Cinematic Scrim for Crisp Typography + Vibrant Right Mountain Sky */}
@@ -61,7 +61,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(95deg, rgba(8,22,44,0.92) 0%, rgba(12,31,61,0.72) 48%, rgba(15,23,42,0.22) 100%)",
+            "linear-gradient(95deg, rgba(8,22,44,0.88) 0%, rgba(12,31,61,0.52) 46%, rgba(15,23,42,0.10) 100%)",
         }}
       />
       <div
@@ -74,7 +74,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
 
       <div
         className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 ${
-          children ? "pb-10 sm:pb-12" : "pb-16 sm:pb-20"
+          children ? "pb-12 sm:pb-14" : "pb-20 sm:pb-24"
         }`}
       >
         {(backTo || (breadcrumbs && breadcrumbs.length > 0)) && (

@@ -78,7 +78,7 @@ export const RewardsPage: React.FC = () => {
         {coupons.length === 0 ? (
           <EmptyState
             variant="scenic"
-            scenicImage="/images/journey-longdrive.jpg"
+            scenicImage="/images/empty-road-scenic.jpg"
             icon={<Hotel size={22} />}
             title="No Hotel Vouchers Unlocked Yet"
             description="Complete a verified rental with any HubX partner garage to unlock partner hotel stay vouchers."

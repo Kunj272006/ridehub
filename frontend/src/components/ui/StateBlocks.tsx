@@ -18,23 +18,23 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   actionLabel,
   onAction,
   variant = "default",
-  scenicImage = "/images/journey-weekend.jpg",
+  scenicImage = "/images/empty-road-scenic.jpg",
 }) => {
   if (variant === "scenic") {
     return (
-      <div className="relative overflow-hidden rounded-3xl bg-[#0B192E] text-white p-7 sm:p-10 min-h-[260px] flex flex-col justify-center shadow-[0_18px_44px_rgba(15,23,42,0.16)] border border-[#1E293B]">
+      <div className="relative overflow-hidden rounded-3xl bg-[#0B192E] text-white p-7 sm:p-10 min-h-[290px] sm:min-h-[305px] flex flex-col justify-center shadow-[0_18px_44px_rgba(15,23,42,0.16)] border border-[#1E293B]">
         <img
           src={scenicImage}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover object-[center_58%] opacity-95 pointer-events-none select-none"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(95deg, rgba(8,22,44,0.94) 0%, rgba(12,30,58,0.82) 48%, rgba(15,23,42,0.22) 100%)",
+              "linear-gradient(95deg, rgba(8,22,44,0.92) 0%, rgba(12,30,58,0.68) 45%, rgba(15,23,42,0.12) 100%)",
           }}
         />
         <div className="relative z-10 max-w-md space-y-3.5">
