@@ -487,7 +487,7 @@ export const BookingFlowPage: React.FC = () => {
         )}
       </PageBanner>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-6">
         {currentUser && currentUser.docsStatus !== "Verified" && currentStep < 5 && (
           <div className="p-4 rounded-2xl bg-[#EAF2FC] border border-[#DBEAFE] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5 text-xs text-[#172B45]">

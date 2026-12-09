@@ -145,7 +145,7 @@ export const AdminDashboard: React.FC = () => {
         }
       />
 
-      <div className="-mt-8 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="-mt-8 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 space-y-8">
 
       {/* Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

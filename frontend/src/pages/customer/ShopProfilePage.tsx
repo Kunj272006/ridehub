@@ -54,7 +54,7 @@ export const ShopProfilePage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-6">
         <LoadingSkeletonGrid count={3} />
       </div>
     );
@@ -82,7 +82,7 @@ export const ShopProfilePage: React.FC = () => {
         backLabel="Back to Marketplace"
       />
 
-      <div className="-mt-10 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="-mt-10 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 space-y-8">
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_18px_44px_rgba(15,23,42,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center gap-2">

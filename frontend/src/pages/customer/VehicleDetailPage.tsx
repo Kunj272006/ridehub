@@ -90,7 +90,7 @@ export const VehicleDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-10">
         <LoadingSkeletonGrid count={2} />
       </div>
     );
@@ -387,7 +387,7 @@ export const VehicleDetailPage: React.FC = () => {
       </PageBanner>
 
       {/* Bottom 3-Column Bento Grid: Information, Inclusions, Policy */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Vehicle Information */}
           <div className="bg-white rounded-2xl border border-[#D4E1F0] p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] space-y-4">

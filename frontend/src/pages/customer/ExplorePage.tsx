@@ -363,7 +363,7 @@ export const ExplorePage: React.FC = () => {
       </PageBanner>
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-6 pt-6">
         {/* City Quick Switch Pills & Mobile Filter Trigger */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">

@@ -292,7 +292,7 @@ export const RentalsLandingPage: React.FC = () => {
 
       {/* 4 Compact Value Pillars matching Homepage Trust Strip */}
       <Reveal delayMs={40}>
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6">
           <div className="bg-[#F8FBFF] rounded-2xl border border-[#D4E1F0] px-6 py-5 grid grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
@@ -336,7 +336,7 @@ export const RentalsLandingPage: React.FC = () => {
       </Reveal>
 
       {/* Browse by Vehicle Class — matching Homepage Travel Discovery cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-5">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -410,7 +410,7 @@ export const RentalsLandingPage: React.FC = () => {
       {/* Live Fleet Spotlight */}
       {featuredVehicles.length > 0 && (
         <Reveal delayMs={60}>
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          <section className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="eyebrow-label block mb-1">READY FOR PICKUP</span>

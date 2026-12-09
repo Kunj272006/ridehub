@@ -76,10 +76,10 @@ export const AccountHubLayout: React.FC<AccountHubLayoutProps> = ({
         rightBadge={rightBadge}
       />
 
-      <div className="-mt-10 sm:-mt-12 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="-mt-10 sm:-mt-12 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Elevated Left Account Navigation Card with Subtle Mountain Silhouette Footer */}
-          <aside className="lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden relative lg:sticky lg:top-20">
+          <aside className="lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_40px_rgba(15,23,42,0.08)] overflow-hidden relative flex flex-col">
             {currentUser && (
               <Link
                 to="/verify"
@@ -137,7 +137,7 @@ export const AccountHubLayout: React.FC<AccountHubLayoutProps> = ({
             </nav>
 
             {/* Subtle Icy Mountain Silhouette Accent matching Reference Screen */}
-            <div className="h-14 w-full relative pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <div className="mt-auto h-14 w-full relative pointer-events-none select-none overflow-hidden" aria-hidden="true">
               <svg
                 viewBox="0 0 300 60"
                 preserveAspectRatio="none"

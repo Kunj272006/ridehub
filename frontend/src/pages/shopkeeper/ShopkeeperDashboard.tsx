@@ -498,7 +498,7 @@ export const ShopkeeperDashboard: React.FC = () => {
         }
       />
 
-      <div className="-mt-8 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="-mt-8 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 space-y-6">
 
       {/* Horizontal Scrollable Sub-Nav */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">

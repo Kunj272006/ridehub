@@ -193,8 +193,8 @@ export const ActiveRidesPage: React.FC = () => {
     >
       <div className="space-y-5">
         {/* Filter Tabs & Search Header matching Reference Design */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-2.5 sm:px-3.5 shadow-[0_12px_34px_rgba(15,23,42,0.07)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-2.5 sm:px-4 shadow-[0_12px_34px_rgba(15,23,42,0.07)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="w-full lg:flex-1 flex flex-wrap items-center justify-between lg:justify-start lg:gap-4 xl:gap-6 lg:pr-4 gap-1.5">
             {[
               { id: "all" as const, label: "All Rides", icon: Layers, count: ongoingBookings.length + completedBookings.length + cancelledBookings.length },
               { id: "upcoming" as const, label: "Upcoming", icon: Calendar, count: ongoingBookings.length },
@@ -222,8 +222,8 @@ export const ActiveRidesPage: React.FC = () => {
             })}
           </div>
 
-          <div className="flex items-center gap-3 lg:border-l lg:border-[#E2E8F0] lg:pl-3">
-            <div className="relative flex-1 lg:w-64">
+          <div className="flex items-center gap-3 lg:border-l lg:border-[#E2E8F0] lg:pl-4 shrink-0">
+            <div className="relative w-full lg:w-72 xl:w-80">
               <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#52677F]" />
               <input
                 type="text"

@@ -184,7 +184,7 @@ export const HubXLandingPage: React.FC = () => {
         </div>
       </PageBanner>
 
-      <div className="-mt-8 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="-mt-8 relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 space-y-12">
 
       {/* Value Pillars */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">

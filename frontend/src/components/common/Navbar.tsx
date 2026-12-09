@@ -130,9 +130,9 @@ export const Navbar: React.FC = () => {
       } z-40 transition-all duration-300`}
     >
       <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
-        <div className="flex items-center justify-between h-16 gap-3">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center h-16 gap-3">
           {/* Logo */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 lg:justify-self-start">
             <Link to="/" className="flex items-center focus:outline-none">
               <img
                 src={isHeroRoute ? "/logo-ridehub.png" : "/logo-ridehub-dark.png"}
@@ -165,7 +165,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Center Desktop Navigation (>= 1024px) matching 1.png-15.png */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5 min-w-0 h-full">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center justify-self-center gap-5 min-w-0 h-full">
             {navLinks.map((link) => {
               const isActive =
                 link.route === "/"
@@ -223,7 +223,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Right Controls */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center justify-self-end gap-3 shrink-0">
             {currentUser ? (
               <div className="relative flex items-center gap-2.5">
                 <Link

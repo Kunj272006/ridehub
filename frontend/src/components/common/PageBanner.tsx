@@ -52,7 +52,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
         src="/images/scenic-banner.jpg"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-[center_64%] pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover object-[center_74%] pointer-events-none select-none"
       />
 
       {/* Deep Navy Left-to-Right Cinematic Scrim for Crisp Typography + Vibrant Right Mountain Sky */}
@@ -73,8 +73,8 @@ export const PageBanner: React.FC<PageBannerProps> = ({
       />
 
       <div
-        className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 ${
-          children ? "pb-12 sm:pb-14" : "pb-20 sm:pb-24"
+        className={`relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 pt-24 sm:pt-28 ${
+          children ? "pb-12 sm:pb-14" : "pb-24 sm:pb-28"
         }`}
       >
         {(backTo || (breadcrumbs && breadcrumbs.length > 0)) && (
